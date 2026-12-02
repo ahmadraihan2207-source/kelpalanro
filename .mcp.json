@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "figcraft": {
+      "command": "cmd.exe",
+      "args": ["/c", "npx", "-y", "figcraft", "mcp"]
+    }
+  }
+}
+

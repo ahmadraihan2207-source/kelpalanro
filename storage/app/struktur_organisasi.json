@@ -1,0 +1,252 @@
+{
+    "lurah": {
+        "id": "lurah",
+        "title": "LURAH",
+        "name": "KHAERUL IHWAN, S.KOM., M.AP.",
+        "nip": "197707242006041015",
+        "photo": "",
+        "badge": "Pimpinan Wilayah",
+        "signature": "/storage/ttd/ttd_lurah_1796198452.png"
+    },
+    "sekretariat": {
+        "seklur": {
+            "id": "seklur",
+            "title": "SEKRETARIS LURAH",
+            "name": "SULFAN, S.HUT",
+            "nip": "Sekretaris Kelurahan Palanro",
+            "photo": ""
+        },
+        "staff": [
+            {
+                "id": "st_seklur_1",
+                "name": "HERAWATI SYAMSUDDIN, S.SOS",
+                "role": "Staff Administrasi Umum",
+                "photo": "/storage/staf/LFpOWOmznvDD0rx3gs1H9KTiAea4IrMCG1dqeIk4.jpg"
+            },
+            {
+                "id": "st_seklur_2",
+                "name": "ANDI MUHAMMAD SINRANG",
+                "role": "Staff Pelayanan Publik",
+                "photo": "/storage/staf/y0tNtveTf27PC6F87jeIyGz8t1JHTZ1yJa3vIZdJ.jpg"
+            }
+        ],
+        "operator": {
+            "id": "op_seklur",
+            "title": "OPERATOR",
+            "name": "SRI PARWATI ABDULLAH, A.MD. KEP",
+            "role": "Operator Sistem & Data Kependudukan",
+            "photo": "/storage/staf/vYGenh2FKLc1NJYCgq8QlNRzbd4vvFCAl9YO6z1p.jpg"
+        }
+    },
+    "seksi": [
+        {
+            "id": "seksi_tapem",
+            "title": "KEPALA SEKSI TATA PEMERINTAHAN",
+            "shortTitle": "SEKSI PEMERINTAHAN",
+            "kasi": {
+                "name": "SARRAPA, S.Sos",
+                "nip": "19800416 200901 2 004",
+                "photo": "/images/sample/kasi_tapem_sarrapa.jpg",
+                "signature": "/storage/ttd/ttd_seksi-tapem_1795445078.png"
+            },
+            "staff": [
+                {
+                    "id": "st_tapem_1",
+                    "name": "YUHANISU, S.SOS",
+                    "role": "Staff Tata Pemerintahan",
+                    "photo": "/storage/staf/AMWZ2Ix2RYxuo7v6i7aCPw5ssD3XcFfcfFbTBAiX.jpg"
+                },
+                {
+                    "id": "st_tapem_2",
+                    "name": "KASMIN, S.SOS",
+                    "role": "Staff Tata Pemerintahan",
+                    "photo": "/storage/staf/ZweMft9HtzZvYL02WXrNYxhcsNB5YTeubtyHYV5H.jpg"
+                },
+                {
+                    "id": "st_tapem_3",
+                    "name": "MIRNASARI USMAN, S.S",
+                    "role": "Staff Tata Pemerintahan",
+                    "photo": "/storage/staf/rwLznGagCrpIjrxi064wIfo2rqjy9YgqsDnlUsKM.jpg"
+                }
+            ]
+        },
+        {
+            "id": "seksi_ppm",
+            "title": "KEPALA SEKSI PPM",
+            "shortTitle": "SEKSI PPM (Pemberdayaan)",
+            "kasi": {
+                "name": "(KEPALA SEKSI PPM)",
+                "photo": "/images/sample/kasi_ppm.jpg"
+            },
+            "staff": [
+                {
+                    "id": "st_ppm_1",
+                    "name": "HARTINA, S.H",
+                    "role": "Staff Pemberdayaan Masyarakat",
+                    "photo": "/storage/staf/4CFWNspznTH1YWGlmgxutDdy3oCkZplkHNdxUflv.jpg"
+                },
+                {
+                    "id": "st_ppm_2",
+                    "name": "NUR ANNA, S.E",
+                    "role": "Staff Pemberdayaan Masyarakat",
+                    "photo": "/storage/staf/uoUXZHOPRpSX2h7KEHvxwSbr1DEIIFOpXgny6moF.jpg"
+                }
+            ]
+        },
+        {
+            "id": "seksi_trantib",
+            "title": "KEPALA SEKSI TRANTIB",
+            "shortTitle": "SEKSI KETENTRAMAN & KETERTIBAN",
+            "kasi": {
+                "name": "(KEPALA SEKSI TRANTIB)",
+                "photo": "/images/sample/kasi_trantib.jpg"
+            },
+            "staff": [
+                {
+                    "id": "st_trantib_1",
+                    "name": "MUNAWARAH",
+                    "role": "Staff Ketentraman & Ketertiban",
+                    "photo": "/storage/staf/bAzRPMOiKQ6a9SUJMopmOCPfDhwetkfJ9iyz6WeM.jpg"
+                },
+                {
+                    "id": "st_trantib_2",
+                    "name": "NURWAHIDA, S.KM",
+                    "role": "Staff Ketentraman & Ketertiban",
+                    "photo": "/storage/staf/SI9fjoMS1QH4iVBYOoZd2mkDZdPya5oImdBjtfw5.jpg"
+                }
+            ]
+        }
+    ],
+    "lingkungan": [
+        {
+            "id": "lingk_utara",
+            "title": "KEPALA LINGKUNGAN",
+            "shortTitle": "Lingkungan Palanro Utara",
+            "kaling": {
+                "name": "MUHAMMAD IRHAM YAKUB",
+                "photo": "/images/sample/kaling_irham.jpg",
+                "nip": "19850612 201001 1 008"
+            },
+            "rts": [
+                {
+                    "id": "rt_utara_1",
+                    "no": "RT 01",
+                    "name": "MUH. RUSDI",
+                    "photo": "/images/sample/rt_rusdi.jpg",
+                    "nip": "19790321 200502 1 003"
+                },
+                {
+                    "id": "rt_utara_2",
+                    "no": "RT 02",
+                    "name": "KASMAWATI",
+                    "photo": "/images/sample/rt_kasmawati.jpg"
+                },
+                {
+                    "id": "rt_utara_3",
+                    "no": "RT 03",
+                    "name": "YUSRIANI",
+                    "photo": "/images/sample/rt_yusriani.jpg"
+                },
+                {
+                    "id": "rt_utara_4",
+                    "no": "RT 04",
+                    "name": "WAHYULLAH RUSTAM",
+                    "photo": "/images/sample/rt_wahyullah.jpg"
+                }
+            ]
+        },
+        {
+            "id": "lingk_selatan",
+            "title": "KEPALA LINGKUNGAN PALANRO SELATAN",
+            "shortTitle": "Lingkungan Palanro Selatan",
+            "kaling": {
+                "name": "RAMLI. P",
+                "photo": "/images/sample/kaling_ramli.jpg"
+            },
+            "rts": [
+                {
+                    "id": "rt_selatan_1",
+                    "no": "RT 01",
+                    "name": "SRIANTI",
+                    "photo": "/images/sample/rt_srianti.jpg"
+                },
+                {
+                    "id": "rt_selatan_2",
+                    "no": "RT 02",
+                    "name": "DARMAN ARSYAM",
+                    "photo": "/images/sample/rt_darman.jpg"
+                },
+                {
+                    "id": "rt_selatan_3",
+                    "no": "RT 03",
+                    "name": "MUSHAF",
+                    "photo": "/images/sample/rt_mushaf.jpg"
+                },
+                {
+                    "id": "rt_selatan_4",
+                    "no": "RT 04",
+                    "name": "MATTINGARA",
+                    "photo": "/images/sample/rt_mattingara.jpg"
+                }
+            ]
+        },
+        {
+            "id": "lingk_kampungbaru",
+            "title": "KEPALA LINGKUNGAN KAMPUNG BARU",
+            "shortTitle": "Lingkungan Kampung Baru",
+            "kaling": {
+                "name": "SULTAN BANDE, B.Sc",
+                "photo": "/images/sample/kaling_sultan.jpg"
+            },
+            "rts": [
+                {
+                    "id": "rt_kb_1",
+                    "no": "RT 01",
+                    "name": "MUH. NUNG",
+                    "photo": "/images/sample/rt_nung.jpg"
+                },
+                {
+                    "id": "rt_kb_2",
+                    "no": "RT 02",
+                    "name": "RAHMAWATI",
+                    "photo": "/images/sample/rt_rahmawati.jpg"
+                },
+                {
+                    "id": "rt_kb_3",
+                    "no": "RT 03",
+                    "name": "MUAMALAH",
+                    "photo": "/images/sample/rt_muamalah.jpg"
+                }
+            ]
+        },
+        {
+            "id": "lingk_pekkae",
+            "title": "KEPALA LINGKUNGAN PEKKAE",
+            "shortTitle": "Lingkungan Pekkae",
+            "kaling": {
+                "name": "BAHARUDDIN NILA",
+                "photo": "/images/sample/kaling_baharuddin.jpg"
+            },
+            "rts": [
+                {
+                    "id": "rt_pekkae_1",
+                    "no": "RT 01",
+                    "name": "ERWIN",
+                    "photo": "/images/sample/rt_erwin.jpg"
+                },
+                {
+                    "id": "rt_pekkae_2",
+                    "no": "RT 02",
+                    "name": "FITRIANI",
+                    "photo": "/images/sample/rt_fitriani.jpg"
+                },
+                {
+                    "id": "rt_pekkae_3",
+                    "no": "RT 03",
+                    "name": "HASNAENI",
+                    "photo": "/images/sample/rt_hasnaeni.jpg"
+                }
+            ]
+        }
+    ]
+}

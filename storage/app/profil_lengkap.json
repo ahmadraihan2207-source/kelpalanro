@@ -1,0 +1,146 @@
+{
+    "hero": {
+        "badge": "Profil Resmi Pemerintah Kelurahan",
+        "judul": "Mengenal Kelurahan Palanro & Tata Kelola Pelayanan",
+        "sub_judul": "Pusat pemerintahan Kecamatan Mallusetasi, Kabupaten Barru. Berkomitmen menghadirkan birokrasi yang melayani, transparan, terpadu, dan berorientasi pada kemaslahatan masyarakat."
+    },
+    "sambutan": {
+        "nama": "Khaerul Ihwan, S.Kom., M.AP.",
+        "nip": "197707242006041015",
+        "jabatan": "Kepala Kelurahan Palanro, Kec. Mallusetasi",
+        "foto": "/images/lurah.jpg",
+        "badge": "Amanat Pimpinan Wilayah",
+        "judul": "Melayani dengan Ketulusan, Memajukan Palanro Bersama Warga",
+        "sub_judul": "Komitmen integritas birokrasi, transformasi persuratan mandiri bebas calo, dan kebersamaan membangun 4 Lingkungan Kelurahan Palanro.",
+        "falsafah_label": "Falsafah Bugis Barru",
+        "falsafah_teks": "\"Mali siparappe, rebba sipatokkong, malilu sipakainge\"",
+        "falsafah_arti": "(Hanyut saling mengait, rebah saling menegakkan, khilaf saling mengingatkan)",
+        "teks": "Assalamu’alaikum Warahmatullahi Wabarakatuh, Salam Sejahtera, dan Tabe’ Tapada Salama’ untuk seluruh warga masyarakat Kelurahan Palanro yang kami muliakan.\n\nPuji dan syukur senantiasa kita panjatkan ke hadirat Allah SWT, Tuhan Yang Maha Esa. Atas limpahan rahmat dan karunia-Nya, kita terus diberi kekuatan dan kesehatan dalam mengabdi dan membangun Kelurahan Palanro, gerbang kebanggaan di pesisir Kecamatan Mallusetasi, Kabupaten Barru.\n\nKelurahan Palanro memiliki anugerah luar biasa—terbentang dari ketangguhan para nelayan pesisir Selat Makassar, geliat denyut ekonomi pasar sentral dan para pelaku UMKM, hingga persaudaraan erat yang terjalin di empat lingkungan kita: Palanro Utara, Palanro Selatan, Pekkae, dan Madello.\n\nDi era keterbukaan dan kemajuan teknologi saat ini, kami bertekad merombak paradigma lama birokrasi. Pelayanan publik tidak boleh lagi lambat, berbelit-belit, apalagi membebani masyarakat. Melalui portal mandiri resmi ini, warga dapat mengurus administrasi persuratan kapan saja tanpa calo, memantau transparansi tindak lanjut aduan, dan mengakses informasi pembangunan dengan mudah dan terbuka.\n\nKami senantiasa memegang teguh falsafah luhur leluhur tanah Bugis Barru: \"Mali siparappe, rebba sipatokkong, malilu sipakainge\" (jika hanyut saling mengaitkan, jika rebah saling menegakkan, dan jika khilaf saling mengingatkan), serta nilai luhur \"Sipakatau, Sipakalebbi, Sipakainge\". Kemajuan Palanro bukanlah hasil kerja seorang lurah semata, melainkan buah dari sinergi, ketulusan gotong royong, dan kepedulian seluruh elemen masyarakat.\n\nPintu kantor kami, saluran aduan kami, dan hati kami senantiasa terbuka menerima saran yang membangun. Seluruh layanan administrasi di Kelurahan Palanro adalah 100% Bebas Biaya (Gratis) dan bersih dari pungutan liar. Mari bersama kita wujudkan Palanro yang maju, tertib, sejahtera, dan bermartabat.\n\nWassalamu’alaikum Warahmatullahi Wabarakatuh.",
+        "stat_mode": "auto",
+        "stat_penduduk": "5.420+ Jiwa",
+        "stat_penduduk_sub": "Total Penduduk Terdata",
+        "stat_kk": "1.385+ KK",
+        "stat_kk_sub": "Kepala Keluarga Terdaftar",
+        "stat_luas": "8,45 km²",
+        "stat_luas_sub": "Luas Wilayah Administratif",
+        "stat_lingkungan": "4 Lingkungan / 16 RT",
+        "stat_lingkungan_sub": "Palanro Utara, Selatan, Pekkae, Madello",
+        "stat_fasilitas": "12 Sarana Ibadah & 8 Posyandu",
+        "stat_fasilitas_sub": "Fasilitas Sosial Kemasyarakatan",
+        "stat_badge_1_judul": "5.420+ Jiwa",
+        "stat_badge_1_sub": "Total Penduduk Terdata",
+        "stat_badge_2_judul": "4 Lingkungan / 16 RT",
+        "stat_badge_2_sub": "8,45 km² Luas Wilayah",
+        "signature": "/storage/ttd/ttd_lurah_1796198452.png"
+    },
+    "visi_misi": {
+        "visi": "MEWUJUDKAN KELURAHAN PALANRO YANG MAJU, SEJAHTERA, MANDIRI, BERDAYA SAING MENUJU KUALITAS PELAYANAN PRIMA, YANG BERLANDASKAN NILAI-NILAI KEAGAMAAN",
+        "sub_visi": "Indikator Visi: Maju, Sejahtera, Mandiri, Berdaya Saing, Berkualitas, dan Berlandaskan Nilai-Nilai Keagamaan.",
+        "misi": [
+            {
+                "id": 1,
+                "judul": "Pemerintahan Kelurahan yang Baik",
+                "deskripsi": "Mewujudkan pemerintahan kelurahan yang baik.",
+                "icon": "fa-solid fa-landmark"
+            },
+            {
+                "id": 2,
+                "judul": "Pemberdayaan Sumber Daya Lokal",
+                "deskripsi": "Memberdayakan potensi kelurahan berbasis sumber daya lokal.",
+                "icon": "fa-solid fa-seedling"
+            },
+            {
+                "id": 3,
+                "judul": "Sarana dan Prasarana Wilayah",
+                "deskripsi": "Mewujudkan sarana dan prasarana wilayah kelurahan.",
+                "icon": "fa-solid fa-road"
+            },
+            {
+                "id": 4,
+                "judul": "Kualitas SDM & Motivasi Kerja",
+                "deskripsi": "Meningkatkan kualitas SDM dan motivasi kerja aparat kelurahan.",
+                "icon": "fa-solid fa-users-gear"
+            },
+            {
+                "id": 5,
+                "judul": "Kualitas Pelayanan Masyarakat",
+                "deskripsi": "Meningkatkan manajemen peningkatan kualitas pelayanan masyarakat.",
+                "icon": "fa-solid fa-hand-holding-heart"
+            },
+            {
+                "id": 6,
+                "judul": "Nilai-Nilai Keagamaan",
+                "deskripsi": "Meningkatkan kualitas nilai-nilai keagamaan.",
+                "icon": "fa-solid fa-mosque"
+            }
+        ]
+    },
+    "faq": [
+        {
+            "id": 1,
+            "tanya": "Bagaimana cara mengajukan surat keterangan (SKU, Domisili, dll.) secara online?",
+            "jawab": "Warga dapat mendaftar atau masuk ke akun melalui tombol \"Masuk\" atau \"Daftar Warga\" di menu atas. Setelah masuk, pilih menu Layanan Surat, tentukan jenis surat yang dibutuhkan, lengkapi formulir biodata, dan unggah berkas pendukung (KTP/KK). Notifikasi verifikasi akan diperbarui secara transparan di dashboard Anda.",
+            "icon": "fa-solid fa-file-invoice"
+        },
+        {
+            "id": 2,
+            "tanya": "Apakah pembuatan surat atau pengaduan warga dipungut biaya?",
+            "jawab": "100% Bebas Biaya (Gratis). Seluruh pengurusan dokumen administrasi kependudukan dan penyampaian aduan masyarakat di Kelurahan Palanro tidak dikenakan biaya apa pun. Kami menolak segala bentuk gratifikasi maupun pungutan liar (pungli).",
+            "icon": "fa-solid fa-hand-holding-dollar"
+        },
+        {
+            "id": 3,
+            "tanya": "Berapa lama estimasi waktu verifikasi surat hingga selesai diterbitkan?",
+            "jawab": "Jika berkas persyaratan yang diunggah sudah lengkap dan sesuai, estimasi verifikasi hingga surat ditandatangani adalah maksimal 1x24 jam kerja (Senin s.d. Jumat).",
+            "icon": "fa-solid fa-stopwatch"
+        },
+        {
+            "id": 4,
+            "tanya": "Kapan jam operasional kantor kelurahan untuk layanan tatap muka?",
+            "jawab": "Kantor Kelurahan Palanro buka pada hari Senin sampai Jumat, pukul 07.30 s.d. 16.00 WITA (Istirahat: 12.00 - 12.40 WITA, Jumat: 12.00 - 13.00 WITA). Hari Sabtu, Minggu, dan Libur Nasional kantor tutup, namun permohonan daring melalui website ini tetap dapat dikirimkan 24 jam.",
+            "icon": "fa-solid fa-clock"
+        },
+        {
+            "id": 5,
+            "tanya": "Bagaimana jika saya ingin melaporkan keluhan lingkungan yang butuh penanganan segera?",
+            "jawab": "Gunakan fitur Pengaduan Warga Online dengan melampirkan foto kendala serta lokasi detail. Anda juga dapat menghubungi layanan darurat WhatsApp posko siaga kelurahan melalui tombol kontak yang tersedia di footer halaman.",
+            "icon": "fa-solid fa-bullhorn"
+        },
+        {
+            "id": 6,
+            "tanya": "Apakah surat keterangan yang sudah jadi dapat diunduh langsung?",
+            "jawab": "Ya. Surat keterangan yang telah diverifikasi dan disetujui oleh Kepala Kelurahan akan diterbitkan dalam format PDF resmi dengan tanda tangan serta stempel digital yang dapat Anda unduh dan cetak secara mandiri, atau dapat diambil langsung lembar aslinya di loket kelurahan bila diperlukan stempel basah.",
+            "icon": "fa-solid fa-print"
+        }
+    ],
+    "geografis": {
+        "nama_kantor": "Kantor Kelurahan Palanro",
+        "alamat": "Jl. Veteran No. 01, Palanro, Kec. Mallusetasi, Kab. Barru, Sulawesi Selatan 90753",
+        "telepon": "(0427) 123456",
+        "email": "kelurahanpalanro@barrukab.go.id",
+        "jam_layanan": "Senin s.d. Jumat: 07.30 - 16.00 WITA",
+        "maps_link": "https://maps.google.com/?q=Kantor+Kelurahan+Palanro+Mallusetasi+Barru",
+        "maps_iframe": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15909.28424213708!2d119.6105!3d-4.2865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d95b58327a3c30f%3A0x6b1b4b9b7e73e04!2sPalanro%2C%20Mallusetasi%2C%20Barru%20Regency%2C%20South%20Sulawesi!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
+    },
+    "wilayah": {
+        "judul": "Karakteristik & Potensi 4 Lingkungan Kelurahan Palanro",
+        "deskripsi": "Setiap lingkungan di Palanro memiliki keunikan sosial, letak geografis, serta kontribusi penting bagi pergerakan kemajuan wilayah.",
+        "lingkungan_1_nama": "Lingkungan Palanro Utara",
+        "lingkungan_1_sub": "Pesisir & Sentra Nelayan Selat Makassar",
+        "lingkungan_1_deskripsi": "Kawasan bahari tangguh dengan dermaga perahu nelayan, budidaya tambak, serta aktivitas perikanan laut yang menopang kedaulatan pangan bahari Barru.",
+        "lingkungan_2_nama": "Lingkungan Palanro Selatan",
+        "lingkungan_2_sub": "Jantung Perdagangan & Pasar Sentral",
+        "lingkungan_2_deskripsi": "Denyut perekonomian utama yang dihuni oleh para pelaku UMKM, pedagang pasar tradisional Palanro, deretan pertokoan, serta perputaran komersial kecamatan.",
+        "lingkungan_3_nama": "Lingkungan Pekkae",
+        "lingkungan_3_sub": "Koridor Mobilitas & Poros Trans-Sulawesi",
+        "lingkungan_3_deskripsi": "Simpul transit transportasi antar-kabupaten, sentra layanan pendidikan, fasilitas rumah ibadah, serta keterhubungan cepat menuju pusat ibu kota kabupaten.",
+        "lingkungan_4_nama": "Lingkungan Madello",
+        "lingkungan_4_sub": "Kawasan Hijau, Pertanian & Tambak",
+        "lingkungan_4_deskripsi": "Membentang hamparan sawah produktif dan tambak ikan air payau, permukiman warga yang rukun, serta menjadi lumbung ketahanan pangan lokal yang asri."
+    },
+    "sejarah": {
+        "judul": "Sejarah Kelurahan Palanro",
+        "sub_judul": "Dari Kelurahan Persiapan (1993) hingga Kelurahan Definitif di Kecamatan Mallusetasi, Kabupaten Barru.",
+        "narasi": "Pada tahun 1993 Kelurahan Palanro mendapat pengakuan secara hukum dari Pemerintah Kabupaten Barru, sebagai Kelurahan yang berdiri sendiri dengan status sebagai KELURAHAN PERSIAPAN PALANRO dan sebagai Lurah pertama adalah MAMMA HUSAIN.\n\nPada tahun 1997 Kelurahan Palanro menjadi Kelurahan yang definitif dan MAMMA HUSAIN masih dipercayakan oleh Pemerintah Kabupaten Barru menjadi Lurah Palanro sampai tahun 1999.\n\nPada tahun 1999 Lurah Palanro MAMMA HUSAIN berakhir masa jabatannya dan digantikan oleh Lurah yang baru yaitu ANDI ACHMAD periode 1999 – 2010; Tahun 2010 Lurah Palanro yang kedua berakhir masa jabatannya dan digantikan oleh S. RIFATULLAH AKIL, S.STP, MM, sampai sekarang."
+    }
+}

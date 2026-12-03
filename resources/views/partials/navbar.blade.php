@@ -1,17 +1,17 @@
 <!-- Navbar Reusable Komponen -->
 <header class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         
         <!-- Brand & Identitas Kelurahan -->
-        <a href="{{ route('home') }}#hero" class="flex items-center space-x-3 group">
-            <div class="w-10 h-10 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-200">
+        <a href="{{ route('home') }}#hero" class="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+            <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-200">
                 <img src="{{ asset('images/logo-barru.png') }}" alt="Logo Kabupaten Barru" class="w-full h-full object-contain">
             </div>
-            <div class="text-left">
-                <span class="text-sm font-bold text-slate-900 tracking-tight block leading-tight">
+            <div class="text-left min-w-0">
+                <span class="text-xs sm:text-sm font-bold text-slate-900 tracking-tight block leading-tight truncate">
                     Kelurahan Palanro
                 </span>
-                <span class="text-[10px] text-slate-400 font-medium tracking-wide uppercase block">
+                <span class="text-[9px] sm:text-[10px] text-slate-400 font-medium tracking-wide uppercase block truncate">
                     Kec. Mallusetasi, Kab. Barru
                 </span>
             </div>
@@ -44,7 +44,7 @@
         </nav>
 
         <!-- Aksi Masuk & Daftar & Mobile Hamburger -->
-        <div class="flex items-center space-x-2">
+        <div class="flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0">
             @auth
                 @if(Auth::user()->role === 'admin')
                     <a href="{{ route('admin.dashboard') }}" 
@@ -78,12 +78,12 @@
                 </form>
             @else
                 <a href="{{ route('login') }}" 
-                    class="text-xs font-semibold text-slate-700 hover:text-sky-600 px-3 py-2 rounded-xl transition">
+                    class="text-xs font-semibold text-slate-700 hover:text-sky-600 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl transition whitespace-nowrap">
                     Masuk
                 </a>
                 <a href="{{ route('register') }}" 
-                    class="text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 px-3.5 py-2 rounded-xl shadow-xs transition duration-150">
-                    Daftar Warga
+                    class="text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-xs transition duration-150 whitespace-nowrap">
+                    Daftar<span class="hidden sm:inline"> Warga</span>
                 </a>
             @endauth
 

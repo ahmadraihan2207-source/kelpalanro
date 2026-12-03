@@ -5,7 +5,7 @@
 @section('content')
 
     <!-- SECTION 1: HERO SECTION FULL-WIDTH DENGAN ANIMASI AOS -->
-    <section id="hero" class="w-full min-h-[calc(100vh-4rem)] flex items-center bg-gradient-to-b from-sky-50/60 via-white to-slate-50/80 py-10 lg:py-14 px-4 sm:px-8 lg:px-12 xl:px-16 relative overflow-hidden">
+    <section id="hero" class="w-full min-h-[calc(100vh-4rem)] flex items-center bg-gradient-to-b from-sky-50/60 via-white to-slate-50/80 py-6 sm:py-10 lg:py-14 px-4 sm:px-8 lg:px-12 xl:px-16 relative overflow-hidden">
         
         <!-- Foto Tugu Mallusetasi (Tanpa Pemandangan, Menyatu Bersih dengan Latar) -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
@@ -17,11 +17,11 @@
         <div class="w-full max-w-[1400px] mx-auto relative z-10">
             
             <!-- Running / Highlight Announcement Ticker -->
-            <div data-aos="fade-down" data-aos-duration="600" class="mb-6 inline-flex items-center space-x-2.5 bg-white/95 border border-sky-200/80 px-3.5 py-1.5 rounded-full shadow-xs text-xs font-semibold text-sky-800">
-                <i class="fa-solid fa-bullhorn text-sky-600 text-xs"></i>
-                <span class="text-sky-600 font-bold uppercase tracking-wider text-[10px]">Website Resmi</span>
-                <span class="text-slate-300">|</span>
-                <span class="text-slate-700 truncate max-w-xs sm:max-w-md lg:max-w-xl">{{ $runningAnnouncement }}</span>
+            <div data-aos="fade-down" data-aos-duration="600" class="mb-5 sm:mb-6 inline-flex max-w-full items-center gap-2 sm:gap-2.5 bg-white/95 border border-sky-200/80 px-3 sm:px-3.5 py-1.5 rounded-full shadow-xs text-xs font-semibold text-sky-800 overflow-hidden">
+                <i class="fa-solid fa-bullhorn text-sky-600 text-xs flex-shrink-0"></i>
+                <span class="text-sky-600 font-bold uppercase tracking-wider text-[10px] whitespace-nowrap flex-shrink-0">Website Resmi</span>
+                <span class="text-slate-300 flex-shrink-0">|</span>
+                <span class="text-slate-700 truncate min-w-0 flex-1 sm:flex-initial sm:max-w-md lg:max-w-xl">{{ $runningAnnouncement }}</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

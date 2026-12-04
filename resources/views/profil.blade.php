@@ -503,18 +503,18 @@
                         </div>
 
                         <!-- Foto Lurah Frame -->
-                        <div class="relative w-full h-80 sm:h-96 rounded-2xl bg-white border border-sky-100 overflow-hidden shadow-2xs">
+                        <div class="relative w-56 sm:w-64 aspect-[5/6] mx-auto rounded-2xl bg-white border-2 border-sky-500/80 overflow-hidden shadow-sm">
                             <img src="{{ !empty($profilData['sambutan']['foto']) ? $profilData['sambutan']['foto'] : (!empty($struktur['lurah']['photo']) ? $struktur['lurah']['photo'] : asset('images/lurah.jpg')) }}" 
                                  alt="{{ $profilData['sambutan']['nama'] ?? ($struktur['lurah']['name'] ?? 'Khaerul Ihwan, S.Kom., M.AP.') }} - Lurah Palanro" 
-                                 class="w-full h-full object-contain object-top pt-2 pb-14 group-hover:scale-105 transition duration-500">
-                            
-                            <!-- Bottom Overlay Ribbon -->
-                            <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-slate-900/85 backdrop-blur-xs text-white py-1.5 px-3 rounded-xl text-center border border-white/10 shadow-xs">
-                                <span class="text-[10px] uppercase tracking-widest text-sky-300 font-bold block">Jabatan Resmi</span>
-                                <span class="text-xs font-extrabold text-white">
-                                    {{ $profilData['sambutan']['jabatan'] ?? 'Kepala Kelurahan Palanro' }}
-                                </span>
-                            </div>
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        </div>
+
+                        <!-- Badge Jabatan Resmi -->
+                        <div class="mt-3 bg-slate-900 text-white py-1.5 px-3 rounded-xl text-center border border-slate-800 shadow-2xs">
+                            <span class="text-[10px] uppercase tracking-widest text-sky-300 font-bold block">Jabatan Resmi</span>
+                            <span class="text-xs font-extrabold text-white">
+                                {{ $profilData['sambutan']['jabatan'] ?? 'Kepala Kelurahan Palanro' }}
+                            </span>
                         </div>
 
                         <!-- Identitas Nama & NIP -->

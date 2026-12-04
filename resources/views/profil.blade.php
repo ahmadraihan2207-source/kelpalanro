@@ -29,42 +29,42 @@
                     {{ $profilData['hero']['sub_judul'] ?? 'Pusat pemerintahan Kecamatan Mallusetasi, Kabupaten Barru. Berkomitmen menghadirkan birokrasi yang melayani, transparan, terpadu, dan berorientasi pada kemaslahatan masyarakat.' }}
                 </p>
 
-                <!-- PENCARIAN CEPAT PROFIL KELURAHAN -->
-                <div data-aos="fade-up" data-aos-delay="250" class="mt-6 w-full relative">
-                    <div class="relative flex items-center p-1.5 bg-white border border-slate-200/90 rounded-2xl shadow-sm focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-100 transition">
-                        <div class="pl-3.5 pr-2 text-sky-600">
-                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                <!-- PENCARIAN CEPAT (KIRI) & TOMBOL OFFCANVAS AKSES CEPAT (KANAN) -->
+                <div data-aos="fade-up" data-aos-delay="250" class="mt-6 w-full flex items-center gap-2 sm:gap-3 relative">
+                    <div class="relative flex-1 min-w-0">
+                        <div class="relative flex items-center p-1.5 bg-white border border-slate-200/90 rounded-2xl shadow-sm focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-100 transition h-11">
+                            <div class="pl-3 sm:pl-3.5 pr-2 text-sky-600">
+                                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                            </div>
+                            <input type="text" 
+                                   id="profil-global-search" 
+                                   oninput="handleProfilGlobalSearch(this.value)" 
+                                   onfocus="handleProfilGlobalSearch(this.value)"
+                                   placeholder="Cari pejabat, staf, visi misi, layanan surat, FAQ, wilayah, kontak..." 
+                                   class="w-full text-xs sm:text-sm bg-transparent border-none text-slate-800 placeholder:text-slate-400 focus:outline-none font-medium">
+                            <button type="button" 
+                                    id="btn-clear-profil-search" 
+                                    onclick="clearProfilGlobalSearch()" 
+                                    class="hidden px-2.5 text-slate-400 hover:text-slate-600 text-xs transition">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
                         </div>
-                        <input type="text" 
-                               id="profil-global-search" 
-                               oninput="handleProfilGlobalSearch(this.value)" 
-                               onfocus="handleProfilGlobalSearch(this.value)"
-                               placeholder="Cari pejabat, staf, visi misi, layanan surat, FAQ, wilayah, kontak..." 
-                               class="w-full text-xs sm:text-sm bg-transparent border-none text-slate-800 placeholder:text-slate-400 focus:outline-none font-medium">
-                        <button type="button" 
-                                id="btn-clear-profil-search" 
-                                onclick="clearProfilGlobalSearch()" 
-                                class="hidden px-2.5 text-slate-400 hover:text-slate-600 text-xs transition">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
+
+                        <!-- Live Results Dropdown Popup -->
+                        <div id="profil-search-dropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl z-50 overflow-hidden divide-y divide-slate-100 max-h-80 overflow-y-auto">
+                            <!-- Konten saran pencarian dibuat dinamis via JavaScript -->
+                        </div>
                     </div>
 
-                    <!-- Live Results Dropdown Popup -->
-                    <div id="profil-search-dropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl z-50 overflow-hidden divide-y divide-slate-100 max-h-80 overflow-y-auto">
-                        <!-- Konten saran pencarian dibuat dinamis via JavaScript -->
-                    </div>
-
-                    <!-- Tombol Buka Offcanvas Akses Cepat -->
-                    <div class="mt-3 flex items-center justify-between gap-2">
-                        <button type="button"
-                                onclick="openAksesCepatOffcanvas()"
-                                aria-controls="akses-cepat-offcanvas"
-                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-sky-300 hover:bg-sky-50/70 text-xs font-bold text-slate-700 hover:text-sky-700 shadow-2xs transition cursor-pointer">
-                            <i class="fa-solid fa-bars-staggered text-sky-600"></i>
-                            <span>Akses Cepat Menu Profil</span>
-                            <span class="text-[10px] font-semibold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full">6 Bagian</span>
-                        </button>
-                    </div>
+                    <!-- Tombol Buka Offcanvas Akses Cepat di Sebelah Kanan -->
+                    <button type="button"
+                            onclick="openAksesCepatOffcanvas()"
+                            aria-controls="akses-cepat-offcanvas"
+                            class="inline-flex items-center justify-center gap-2 px-3 sm:px-4 h-11 rounded-2xl bg-white border border-slate-200/90 hover:border-sky-300 hover:bg-sky-50/70 text-xs font-bold text-slate-700 hover:text-sky-700 shadow-sm transition cursor-pointer shrink-0 whitespace-nowrap">
+                        <i class="fa-solid fa-bars-staggered text-sky-600"></i>
+                        <span>Akses Cepat</span>
+                        <span class="hidden sm:inline text-[10px] font-semibold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full">6 Bagian</span>
+                    </button>
                 </div>
             </div>
         </div>

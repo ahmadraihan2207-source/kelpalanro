@@ -64,28 +64,28 @@
 
                         <!-- Baris 1: 3 Orang -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
-                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center h-full flex flex-col items-center">
-                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
+                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition-[border-color,box-shadow] duration-300">
+                                <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                     <i class="fa-solid fa-user text-2xl mb-1"></i>
                                     <span class="text-[10px] font-bold uppercase tracking-wider">Foto 1</span>
                                 </div>
-                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Ahmad Raihan Noor Azhar</h3>
+                                <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Ahmad Raihan Noor Azhar</h3>
                             </div>
 
-                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center h-full flex flex-col items-center">
-                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
+                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition-[border-color,box-shadow] duration-300">
+                                <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                     <i class="fa-solid fa-user text-2xl mb-1"></i>
                                     <span class="text-[10px] font-bold uppercase tracking-wider">Foto 2</span>
                                 </div>
-                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Jurnalia Altirsa Madeten</h3>
+                                <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Jurnalia Altirsa Madeten</h3>
                             </div>
 
-                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center h-full flex flex-col items-center">
-                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
+                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition-[border-color,box-shadow] duration-300">
+                                <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                     <i class="fa-solid fa-user text-2xl mb-1"></i>
                                     <span class="text-[10px] font-bold uppercase tracking-wider">Foto 3</span>
                                 </div>
-                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 3</h3>
+                                <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 3</h3>
                             </div>
                         </div>
 
@@ -97,34 +97,34 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
+                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 4</span>
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 4</h3>
+                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 4</h3>
                                 </div>
                             </div>
 
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
+                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 5</span>
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 5</h3>
+                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 5</h3>
                                 </div>
                             </div>
 
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
+                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 6</span>
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 6</h3>
+                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 6</h3>
                                 </div>
                             </div>
                         </div>
@@ -137,23 +137,23 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl w-full mx-auto">
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
+                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 7</span>
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 7</h3>
+                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 7</h3>
                                 </div>
                             </div>
 
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
+                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 8</span>
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 8</h3>
+                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 8</h3>
                                 </div>
                             </div>
                         </div>
@@ -348,14 +348,28 @@
 @push('styles')
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <style>
+    .tim-3d-card {
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+    .tim-3d-card:hover .tim-3d-pop {
+        transform: translateZ(20px);
+    }
+    .tim-3d-pop {
+        transition: transform 0.25s ease-out;
+    }
     .galeri-3d-swiper .swiper-slide {
-        transition: opacity 0.35s ease;
+        transition: opacity 0.35s ease, box-shadow 0.35s ease;
         opacity: 0.55;
     }
     .galeri-3d-swiper .swiper-slide-active {
         opacity: 1;
         border-color: rgba(56, 189, 248, 0.75);
         box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.25);
+    }
+    .galeri-3d-swiper .swiper-slide-active:hover {
+        border-color: rgba(125, 211, 252, 0.95);
+        box-shadow: 0 30px 60px -12px rgba(14, 165, 233, 0.45);
     }
     .galeri-3d-pagination .swiper-pagination-bullet {
         width: 8px;
@@ -377,6 +391,23 @@
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.tim-3d-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                const rotateY = x * 16;
+                const rotateX = -y * 16;
+                card.style.transition = 'transform 0.08s ease-out, border-color 0.3s, box-shadow 0.3s';
+                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.04, 1.04, 1.04)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s';
+                card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+
         if (typeof Swiper === 'undefined') return;
         new Swiper('.galeri-3d-swiper', {
             effect: 'coverflow',

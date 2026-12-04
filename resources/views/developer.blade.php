@@ -177,91 +177,109 @@
                     </p>
                 </div>
 
-                <div class="relative bg-gradient-to-b from-slate-900 to-sky-950 rounded-3xl p-5 sm:p-8 overflow-hidden select-none">
-                    <!-- Stage 3D Coverflow -->
-                    <div id="galeri-3d-stage"
-                         class="relative h-72 sm:h-80 md:h-96 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
-                         style="perspective: 1200px;">
+                <div class="relative bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 rounded-3xl p-5 sm:p-8 lg:p-10 overflow-hidden select-none border border-slate-800 shadow-2xl">
+                    <!-- Ambient Glow -->
+                    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-sky-500/20 blur-3xl rounded-full"></div>
 
-                        <!-- Slide 1 -->
-                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
-                             data-index="0">
-                            <div class="w-full h-full bg-gradient-to-br from-sky-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
-                                <i class="fa-regular fa-image text-4xl mb-2 text-sky-300"></i>
-                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 1</span>
-                            </div>
-                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
-                                <span class="text-xs font-extrabold block">Penerimaan Mahasiswa KKNT</span>
-                                <span class="text-[10px] text-sky-300">Kantor Kelurahan Palanro</span>
-                            </div>
-                        </div>
+                    <!-- Swiper 3D Coverflow -->
+                    <div class="swiper galeri-3d-swiper w-full py-6 sm:py-8">
+                        <div class="swiper-wrapper items-center">
 
-                        <!-- Slide 2 -->
-                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
-                             data-index="1">
-                            <div class="w-full h-full bg-gradient-to-br from-emerald-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
-                                <i class="fa-regular fa-image text-4xl mb-2 text-emerald-300"></i>
-                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 2</span>
+                            <!-- Slide 1 -->
+                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
+                                <div class="w-full h-full bg-gradient-to-br from-sky-700 via-sky-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                                        <i class="fa-regular fa-image text-3xl text-sky-300"></i>
+                                    </div>
+                                    <span class="text-xs font-extrabold uppercase tracking-widest text-sky-200">Foto Galeri 1</span>
+                                </div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-sky-200 border border-white/15">
+                                    01 / 05
+                                </span>
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
+                                    <span class="text-xs sm:text-sm font-black block">Penerimaan Mahasiswa KKNT</span>
+                                    <span class="text-[11px] text-sky-300 font-medium">Kantor Kelurahan Palanro</span>
+                                </div>
                             </div>
-                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
-                                <span class="text-xs font-extrabold block">Perancangan Sistem Layanan</span>
-                                <span class="text-[10px] text-emerald-300">Pengembangan Website Kelurahan</span>
-                            </div>
-                        </div>
 
-                        <!-- Slide 3 -->
-                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
-                             data-index="2">
-                            <div class="w-full h-full bg-gradient-to-br from-indigo-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
-                                <i class="fa-regular fa-image text-4xl mb-2 text-indigo-300"></i>
-                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 3</span>
+                            <!-- Slide 2 -->
+                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
+                                <div class="w-full h-full bg-gradient-to-br from-emerald-700 via-emerald-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                                        <i class="fa-regular fa-image text-3xl text-emerald-300"></i>
+                                    </div>
+                                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-200">Foto Galeri 2</span>
+                                </div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-emerald-200 border border-white/15">
+                                    02 / 05
+                                </span>
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
+                                    <span class="text-xs sm:text-sm font-black block">Perancangan Sistem Layanan</span>
+                                    <span class="text-[11px] text-emerald-300 font-medium">Pengembangan Website Kelurahan</span>
+                                </div>
                             </div>
-                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
-                                <span class="text-xs font-extrabold block">Pelatihan Perangkat Kelurahan</span>
-                                <span class="text-[10px] text-indigo-300">Pengelolaan Panel Admin</span>
-                            </div>
-                        </div>
 
-                        <!-- Slide 4 -->
-                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
-                             data-index="3">
-                            <div class="w-full h-full bg-gradient-to-br from-amber-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
-                                <i class="fa-regular fa-image text-4xl mb-2 text-amber-300"></i>
-                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 4</span>
+                            <!-- Slide 3 -->
+                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
+                                <div class="w-full h-full bg-gradient-to-br from-indigo-700 via-indigo-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                                        <i class="fa-regular fa-image text-3xl text-indigo-300"></i>
+                                    </div>
+                                    <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-200">Foto Galeri 3</span>
+                                </div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-indigo-200 border border-white/15">
+                                    03 / 05
+                                </span>
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
+                                    <span class="text-xs sm:text-sm font-black block">Pelatihan Perangkat Kelurahan</span>
+                                    <span class="text-[11px] text-indigo-300 font-medium">Pengelolaan Panel Admin</span>
+                                </div>
                             </div>
-                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
-                                <span class="text-xs font-extrabold block">Sosialisasi Layanan Digital</span>
-                                <span class="text-[10px] text-amber-300">Bersama Warga Kelurahan Palanro</span>
-                            </div>
-                        </div>
 
-                        <!-- Slide 5 -->
-                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
-                             data-index="4">
-                            <div class="w-full h-full bg-gradient-to-br from-rose-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
-                                <i class="fa-regular fa-image text-4xl mb-2 text-rose-300"></i>
-                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 5</span>
+                            <!-- Slide 4 -->
+                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
+                                <div class="w-full h-full bg-gradient-to-br from-amber-700 via-amber-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                                        <i class="fa-regular fa-image text-3xl text-amber-300"></i>
+                                    </div>
+                                    <span class="text-xs font-extrabold uppercase tracking-widest text-amber-200">Foto Galeri 4</span>
+                                </div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-amber-200 border border-white/15">
+                                    04 / 05
+                                </span>
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
+                                    <span class="text-xs sm:text-sm font-black block">Sosialisasi Layanan Digital</span>
+                                    <span class="text-[11px] text-amber-300 font-medium">Bersama Warga Kelurahan Palanro</span>
+                                </div>
                             </div>
-                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
-                                <span class="text-xs font-extrabold block">Dokumentasi Tim KKNT</span>
-                                <span class="text-[10px] text-rose-300">KKNT UNDIPA Makassar 2026</span>
+
+                            <!-- Slide 5 -->
+                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
+                                <div class="w-full h-full bg-gradient-to-br from-rose-700 via-rose-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                                        <i class="fa-regular fa-image text-3xl text-rose-300"></i>
+                                    </div>
+                                    <span class="text-xs font-extrabold uppercase tracking-widest text-rose-200">Foto Galeri 5</span>
+                                </div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-rose-200 border border-white/15">
+                                    05 / 05
+                                </span>
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
+                                    <span class="text-xs sm:text-sm font-black block">Dokumentasi Tim KKNT</span>
+                                    <span class="text-[11px] text-rose-300 font-medium">KKNT UNDIPA Makassar 2026</span>
+                                </div>
                             </div>
+
                         </div>
                     </div>
 
                     <!-- Kontrol Navigasi Slide 3D -->
-                    <div class="mt-4 flex items-center justify-center gap-3">
-                        <button type="button" onclick="geserGaleri3D(-1)" aria-label="Slide Sebelumnya" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center justify-center transition cursor-pointer">
+                    <div class="mt-2 flex items-center justify-center gap-4 relative z-20">
+                        <button type="button" id="galeri-prev-btn" aria-label="Slide Sebelumnya" class="w-10 h-10 rounded-full bg-white/10 hover:bg-sky-500 text-white border border-white/20 flex items-center justify-center transition cursor-pointer shadow-lg">
                             <i class="fa-solid fa-chevron-left text-xs"></i>
                         </button>
-                        <div class="flex items-center gap-1.5" id="galeri-3d-dots">
-                            <button type="button" onclick="setGaleri3D(0)" class="galeri-dot w-6 h-2 rounded-full bg-sky-400 transition-all cursor-pointer"></button>
-                            <button type="button" onclick="setGaleri3D(1)" class="galeri-dot w-2 h-2 rounded-full bg-white/30 transition-all cursor-pointer"></button>
-                            <button type="button" onclick="setGaleri3D(2)" class="galeri-dot w-2 h-2 rounded-full bg-white/30 transition-all cursor-pointer"></button>
-                            <button type="button" onclick="setGaleri3D(3)" class="galeri-dot w-2 h-2 rounded-full bg-white/30 transition-all cursor-pointer"></button>
-                            <button type="button" onclick="setGaleri3D(4)" class="galeri-dot w-2 h-2 rounded-full bg-white/30 transition-all cursor-pointer"></button>
-                        </div>
-                        <button type="button" onclick="geserGaleri3D(1)" aria-label="Slide Berikutnya" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center justify-center transition cursor-pointer">
+                        <div class="galeri-3d-pagination !w-auto flex items-center gap-1.5"></div>
+                        <button type="button" id="galeri-next-btn" aria-label="Slide Berikutnya" class="w-10 h-10 rounded-full bg-white/10 hover:bg-sky-500 text-white border border-white/20 flex items-center justify-center transition cursor-pointer shadow-lg">
                             <i class="fa-solid fa-chevron-right text-xs"></i>
                         </button>
                     </div>
@@ -327,104 +345,71 @@
     </section>
 @endsection
 
+@push('styles')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+    .galeri-3d-swiper .swiper-slide {
+        transition: opacity 0.35s ease;
+        opacity: 0.55;
+    }
+    .galeri-3d-swiper .swiper-slide-active {
+        opacity: 1;
+        border-color: rgba(56, 189, 248, 0.75);
+        box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.25);
+    }
+    .galeri-3d-pagination .swiper-pagination-bullet {
+        width: 8px;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.35);
+        opacity: 1;
+        transition: all 0.25s ease;
+        margin: 0 !important;
+    }
+    .galeri-3d-pagination .swiper-pagination-bullet-active {
+        width: 24px;
+        border-radius: 9999px;
+        background: #38bdf8;
+    }
+</style>
+@endpush
+
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-    (function initGaleri3DCoverflow() {
-        const stage = document.getElementById('galeri-3d-stage');
-        const slides = Array.from(document.querySelectorAll('.galeri-3d-slide'));
-        const dots = Array.from(document.querySelectorAll('.galeri-dot'));
-        if (!stage || !slides.length) return;
-
-        let active = 0;
-        let autoTimer = null;
-        let startX = 0;
-        let isDragging = false;
-        const total = slides.length;
-
-        function render() {
-            const sideShift = window.innerWidth < 640 ? 185 : (window.innerWidth < 768 ? 270 : 320);
-            const farShift = sideShift + 140;
-
-            slides.forEach((slide, i) => {
-                let offset = i - active;
-                if (offset > total / 2) offset -= total;
-                if (offset < -total / 2) offset += total;
-
-                const abs = Math.abs(offset);
-                if (abs === 0) {
-                    slide.style.transform = 'translateX(0px) translateZ(60px) rotateY(0deg) scale(1)';
-                    slide.style.opacity = '1';
-                    slide.style.zIndex = '30';
-                } else if (abs === 1) {
-                    const dir = offset > 0 ? 1 : -1;
-                    slide.style.transform = `translateX(${dir * sideShift}px) translateZ(-60px) rotateY(${-dir * 26}deg) scale(0.84)`;
-                    slide.style.opacity = '0.78';
-                    slide.style.zIndex = '20';
-                } else {
-                    const dir = offset > 0 ? 1 : -1;
-                    slide.style.transform = `translateX(${dir * farShift}px) translateZ(-160px) rotateY(${-dir * 38}deg) scale(0.68)`;
-                    slide.style.opacity = '0';
-                    slide.style.zIndex = '10';
-                }
-            });
-
-            dots.forEach((dot, i) => {
-                if (i === active) {
-                    dot.classList.remove('w-2', 'bg-white/30');
-                    dot.classList.add('w-6', 'bg-sky-400');
-                } else {
-                    dot.classList.remove('w-6', 'bg-sky-400');
-                    dot.classList.add('w-2', 'bg-white/30');
-                }
-            });
-        }
-
-        window.addEventListener('resize', render);
-
-        function startAuto() {
-            if (autoTimer) clearInterval(autoTimer);
-            autoTimer = setInterval(() => {
-                active = (active + 1) % total;
-                render();
-            }, 3500);
-        }
-
-        window.geserGaleri3D = function(step) {
-            active = (active + step + total) % total;
-            render();
-            startAuto();
-        };
-
-        window.setGaleri3D = function(idx) {
-            active = idx;
-            render();
-            startAuto();
-        };
-
-        slides.forEach((slide, idx) => {
-            slide.addEventListener('click', () => {
-                if (idx !== active) {
-                    window.setGaleri3D(idx);
-                }
-            });
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof Swiper === 'undefined') return;
+        new Swiper('.galeri-3d-swiper', {
+            effect: 'coverflow',
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            loop: true,
+            speed: 650,
+            slideToClickedSlide: true,
+            autoplay: {
+                delay: 3200,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            coverflowEffect: {
+                rotate: 26,
+                stretch: -16,
+                depth: 180,
+                modifier: 1.2,
+                slideShadows: true,
+            },
+            pagination: {
+                el: '.galeri-3d-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '#galeri-next-btn',
+                prevEl: '#galeri-prev-btn',
+            },
+            keyboard: {
+                enabled: true,
+            },
         });
-
-        stage.addEventListener('pointerdown', (e) => {
-            isDragging = true;
-            startX = e.clientX;
-        });
-
-        window.addEventListener('pointerup', (e) => {
-            if (!isDragging) return;
-            isDragging = false;
-            const diff = e.clientX - startX;
-            if (Math.abs(diff) > 35) {
-                window.geserGaleri3D(diff < 0 ? 1 : -1);
-            }
-        });
-
-        render();
-        startAuto();
-    })();
+    });
 </script>
 @endpush

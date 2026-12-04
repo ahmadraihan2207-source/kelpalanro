@@ -85,14 +85,7 @@
         </div>
 
         <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 space-y-2 sm:space-y-0 gap-2">
-            <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-center sm:text-left">
-                <span>© {{ date('Y') }} <strong>{{ $kontakFooter['nama_kantor'] ?? 'Pemerintah Kelurahan Palanro' }}</strong>. Hak Cipta Dilindungi.</span>
-                <span class="hidden sm:inline text-slate-300">•</span>
-                <a href="{{ route('developer') }}" class="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-sky-600 transition">
-                    <i class="fa-solid fa-code text-sky-600 text-[10px]"></i>
-                    <span>Powered by <strong class="text-slate-700 hover:text-sky-600">KKNT UNDIPA Makassar 2026</strong></span>
-                </a>
-            </div>
+            <span>© {{ date('Y') }} <strong>{{ $kontakFooter['nama_kantor'] ?? 'Pemerintah Kelurahan Palanro' }}</strong>. Hak Cipta Dilindungi.</span>
             <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px]">
                 <a href="https://palsibas-ai.web.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-sky-600 font-bold text-emerald-700">
                     <i class="fa-solid fa-globe text-[10px]"></i>

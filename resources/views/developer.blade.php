@@ -64,28 +64,28 @@
 
                         <!-- Baris 1: 3 Orang -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
-                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center h-full flex flex-col items-center">
+                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                     <i class="fa-solid fa-user text-2xl mb-1"></i>
                                     <span class="text-[10px] font-bold uppercase tracking-wider">Foto 1</span>
                                 </div>
-                                <h3 class="text-sm font-black text-slate-900">Ahmad Raihan</h3>
+                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Ahmad Raihan Noor Azhar</h3>
                             </div>
 
-                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center h-full flex flex-col items-center">
+                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                     <i class="fa-solid fa-user text-2xl mb-1"></i>
                                     <span class="text-[10px] font-bold uppercase tracking-wider">Foto 2</span>
                                 </div>
-                                <h3 class="text-sm font-black text-slate-900">Nama Anggota 2</h3>
+                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Jurnalia Altirsa Madeten</h3>
                             </div>
 
-                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center h-full flex flex-col items-center">
+                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                     <i class="fa-solid fa-user text-2xl mb-1"></i>
                                     <span class="text-[10px] font-bold uppercase tracking-wider">Foto 3</span>
                                 </div>
-                                <h3 class="text-sm font-black text-slate-900">Nama Anggota 3</h3>
+                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 3</h3>
                             </div>
                         </div>
 
@@ -95,36 +95,36 @@
 
                         <!-- Baris 2: 3 Orang -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
-                            <div class="flex flex-col items-center">
+                            <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 4</span>
                                     </div>
-                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 4</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 4</h3>
                                 </div>
                             </div>
 
-                            <div class="flex flex-col items-center">
+                            <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 5</span>
                                     </div>
-                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 5</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 5</h3>
                                 </div>
                             </div>
 
-                            <div class="flex flex-col items-center">
+                            <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 6</span>
                                     </div>
-                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 6</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 6</h3>
                                 </div>
                             </div>
                         </div>
@@ -135,25 +135,25 @@
 
                         <!-- Baris 3: 2 Orang -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl w-full mx-auto">
-                            <div class="flex flex-col items-center">
+                            <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 7</span>
                                     </div>
-                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 7</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 7</h3>
                                 </div>
                             </div>
 
-                            <div class="flex flex-col items-center">
+                            <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                <div class="w-full flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center flex flex-col items-center">
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
                                         <i class="fa-solid fa-user text-2xl mb-1"></i>
                                         <span class="text-[10px] font-bold uppercase tracking-wider">Foto 8</span>
                                     </div>
-                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 8</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 8</h3>
                                 </div>
                             </div>
                         </div>

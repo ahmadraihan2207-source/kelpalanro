@@ -601,30 +601,39 @@
                             </div>
                         </div>
 
-                        <!-- Foto Lurah Frame (Rotate Kiri, Kanan, Depan) -->
-                        <div class="relative w-56 sm:w-64 aspect-[5/6] mx-auto rounded-2xl bg-white border-2 border-sky-500/80 overflow-hidden shadow-sm">
-                            @php
-                                $lurahAlt = ($profilData['sambutan']['nama'] ?? ($struktur['lurah']['name'] ?? 'Khaerul Ihwan, S.Kom., M.AP.')) . ' - Lurah Palanro';
-                            @endphp
-                            <img src="{{ asset('images/lurah-kiri.jpg') }}"
-                                 alt="{{ $lurahAlt }} (Kiri)"
-                                 data-lurah-pose="0"
-                                 class="lurah-pose-img absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out opacity-100">
-                            <img src="{{ asset('images/lurah-kanan.jpg') }}"
-                                 alt="{{ $lurahAlt }} (Kanan)"
-                                 data-lurah-pose="1"
-                                 class="lurah-pose-img absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out opacity-0">
-                            <img src="{{ asset('images/lurah-depan.jpg') }}"
-                                 alt="{{ $lurahAlt }} (Depan)"
-                                 data-lurah-pose="2"
-                                 class="lurah-pose-img absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out opacity-0">
-                        </div>
+                        <!-- Foto Lurah Frame (3D Geser Kiri / Depan / Kanan) -->
+                        <div id="lurah-3d-stage"
+                             class="relative w-56 sm:w-64 aspect-[5/6] mx-auto select-none cursor-grab active:cursor-grabbing touch-pan-y"
+                             style="perspective: 900px;"
+                             title="Geser ke kiri atau kanan untuk memutar 3D">
+                            <div id="lurah-3d-card"
+                                 class="relative w-full h-full rounded-2xl bg-white border-2 border-sky-500/80 overflow-hidden shadow-sm will-change-transform"
+                                 style="transform-style: preserve-3d; transition: transform 0.25s ease-out;">
+                                @php
+                                    $lurahAlt = ($profilData['sambutan']['nama'] ?? ($struktur['lurah']['name'] ?? 'Khaerul Ihwan, S.Kom., M.AP.')) . ' - Lurah Palanro';
+                                @endphp
+                                <img src="{{ asset('images/lurah-kiri.jpg') }}"
+                                     alt="{{ $lurahAlt }} (Kiri)"
+                                     draggable="false"
+                                     data-lurah-pose="kiri"
+                                     class="lurah-pose-img absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none opacity-0 transition-opacity duration-150">
+                                <img src="{{ asset('images/lurah-depan.jpg') }}"
+                                     alt="{{ $lurahAlt }} (Depan)"
+                                     draggable="false"
+                                     data-lurah-pose="depan"
+                                     class="lurah-pose-img absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none opacity-100 transition-opacity duration-150">
+                                <img src="{{ asset('images/lurah-kanan.jpg') }}"
+                                     alt="{{ $lurahAlt }} (Kanan)"
+                                     draggable="false"
+                                     data-lurah-pose="kanan"
+                                     class="lurah-pose-img absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none opacity-0 transition-opacity duration-150">
 
-                        <!-- Kontrol Pose Kiri / Kanan / Depan -->
-                        <div class="mt-2.5 flex items-center justify-center gap-1.5" aria-label="Pilih sudut foto Lurah">
-                            <button type="button" onclick="setLurahPose(0)" data-lurah-dot="0" class="lurah-pose-dot px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white border border-sky-600 transition cursor-pointer">Kiri</button>
-                            <button type="button" onclick="setLurahPose(1)" data-lurah-dot="1" class="lurah-pose-dot px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:border-sky-300 transition cursor-pointer">Kanan</button>
-                            <button type="button" onclick="setLurahPose(2)" data-lurah-dot="2" class="lurah-pose-dot px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:border-sky-300 transition cursor-pointer">Depan</button>
+                                <!-- Petunjuk Geser 3D -->
+                                <div class="absolute bottom-2 right-2 pointer-events-none inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900/70 backdrop-blur-xs text-white text-[10px] font-bold border border-white/15">
+                                    <i class="fa-solid fa-arrows-left-right text-[9px] text-sky-300"></i>
+                                    <span>3D Geser</span>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Badge Jabatan Resmi -->
@@ -1728,53 +1737,72 @@
         }
     });
 
-    // Auto-rotate foto Pak Lurah: Kiri -> Kanan -> Depan
-    let lurahPoseIdx = 0;
-    let lurahPoseTimer = null;
+    // Interactive 3D Drag/Swipe Viewer untuk Foto Pak Lurah (Kiri <-> Depan <-> Kanan)
+    (function initLurah3DViewer() {
+        const stage = document.getElementById('lurah-3d-stage');
+        const card = document.getElementById('lurah-3d-card');
+        if (!stage || !card) return;
 
-    function renderLurahPose(idx) {
-        const imgs = document.querySelectorAll('.lurah-pose-img');
-        const dots = document.querySelectorAll('.lurah-pose-dot');
-        if (!imgs.length) return;
-        lurahPoseIdx = ((idx % imgs.length) + imgs.length) % imgs.length;
+        const imgs = stage.querySelectorAll('.lurah-pose-img');
+        let dragging = false;
+        let startX = 0;
+        let currentAngle = 0;
+        let baseAngle = 0;
 
-        imgs.forEach((img, i) => {
-            if (i === lurahPoseIdx) {
-                img.classList.remove('opacity-0');
-                img.classList.add('opacity-100');
-            } else {
-                img.classList.remove('opacity-100');
-                img.classList.add('opacity-0');
-            }
-        });
+        function setPoseByAngle(angle) {
+            let activePose = 'depan';
+            if (angle <= -10) activePose = 'kiri';
+            else if (angle >= 10) activePose = 'kanan';
 
-        dots.forEach((dot, i) => {
-            if (i === lurahPoseIdx) {
-                dot.classList.remove('bg-slate-100', 'text-slate-600', 'border-slate-200');
-                dot.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
-            } else {
-                dot.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
-                dot.classList.add('bg-slate-100', 'text-slate-600', 'border-slate-200');
-            }
-        });
-    }
-
-    function startLurahPoseRotation() {
-        if (lurahPoseTimer) clearInterval(lurahPoseTimer);
-        lurahPoseTimer = setInterval(() => {
-            renderLurahPose(lurahPoseIdx + 1);
-        }, 2800);
-    }
-
-    function setLurahPose(idx) {
-        renderLurahPose(idx);
-        startLurahPoseRotation();
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-        if (document.querySelectorAll('.lurah-pose-img').length > 1) {
-            startLurahPoseRotation();
+            imgs.forEach((img) => {
+                if (img.dataset.lurahPose === activePose) {
+                    img.classList.remove('opacity-0');
+                    img.classList.add('opacity-100');
+                } else {
+                    img.classList.remove('opacity-100');
+                    img.classList.add('opacity-0');
+                }
+            });
         }
-    });
+
+        function applyAngle(angle, smooth = false) {
+            currentAngle = Math.max(-28, Math.min(28, angle));
+            card.style.transition = smooth ? 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+            card.style.transform = `rotateY(${currentAngle}deg)`;
+            setPoseByAngle(currentAngle);
+        }
+
+        function snapAngle() {
+            if (currentAngle <= -10) {
+                baseAngle = -14;
+            } else if (currentAngle >= 10) {
+                baseAngle = 14;
+            } else {
+                baseAngle = 0;
+            }
+            applyAngle(baseAngle, true);
+        }
+
+        stage.addEventListener('pointerdown', (e) => {
+            dragging = true;
+            startX = e.clientX;
+            stage.setPointerCapture?.(e.pointerId);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const deltaX = e.clientX - startX;
+            applyAngle(baseAngle + deltaX * 0.25, false);
+        });
+
+        const endDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            snapAngle();
+        };
+
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+    })();
 </script>
 @endpush

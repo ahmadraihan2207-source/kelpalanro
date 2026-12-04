@@ -4,9 +4,9 @@
         "title": "LURAH",
         "name": "KHAERUL IHWAN, S.KOM., M.AP.",
         "nip": "197707242006041015",
-        "photo": "",
+        "photo": "/storage/lurah/xtprVAP4fxVZ7e6N3c8utHRwA6AHMfhKGLwaoA5A.jpg",
         "badge": "Pimpinan Wilayah",
-        "signature": "/storage/ttd/ttd_lurah_1796198452.png"
+        "signature": "/storage/ttd/ttd_lurah_1796393366.png"
     },
     "sekretariat": {
         "seklur": {
@@ -60,7 +60,7 @@
                     "id": "st_tapem_2",
                     "name": "KASMIN, S.SOS",
                     "role": "Staff Tata Pemerintahan",
-                    "photo": "/storage/staf/ZweMft9HtzZvYL02WXrNYxhcsNB5YTeubtyHYV5H.jpg"
+                    "photo": "/storage/staf/staf_crop_HotMZA9eCcdl.jpg"
                 },
                 {
                     "id": "st_tapem_3",
@@ -76,7 +76,7 @@
             "shortTitle": "SEKSI PPM (Pemberdayaan)",
             "kasi": {
                 "name": "(KEPALA SEKSI PPM)",
-                "photo": "/images/sample/kasi_ppm.jpg"
+                "photo": ""
             },
             "staff": [
                 {
@@ -99,7 +99,7 @@
             "shortTitle": "SEKSI KETENTRAMAN & KETERTIBAN",
             "kasi": {
                 "name": "(KEPALA SEKSI TRANTIB)",
-                "photo": "/images/sample/kasi_trantib.jpg"
+                "photo": ""
             },
             "staff": [
                 {

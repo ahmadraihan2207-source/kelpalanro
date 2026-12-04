@@ -480,12 +480,224 @@ class AdminController extends Controller
 
         $struktur = $this->getStrukturData();
         $profilData = $this->getProfilLengkapData();
+        $statistikSains = $this->buildStatistikDataSains($profilData);
 
         return view('profil', [
             'profil' => $profil,
             'struktur' => $struktur,
             'profilData' => $profilData,
+            'statistikSains' => $statistikSains,
         ]);
+    }
+
+    /**
+     * Build quantitative data-science & descriptive statistics for the public profile page.
+     *
+     * @param  array<string, mixed>  $profilData
+     * @return array<string, mixed>
+     */
+    private function buildStatistikDataSains(array $profilData): array
+    {
+        $sambutan = $profilData['sambutan'] ?? [];
+
+        $pendudukStr = (string) ($sambutan['stat_penduduk'] ?? '5421');
+        $penduduk = (int) preg_replace('/\D+/', '', $pendudukStr);
+        if ($penduduk <= 0) {
+            $penduduk = 5421;
+        }
+
+        $kkStr = (string) ($sambutan['stat_kk'] ?? '1385');
+        $kk = (int) preg_replace('/\D+/', '', $kkStr);
+        if ($kk <= 0) {
+            $kk = 1385;
+        }
+
+        $luasStr = (string) ($sambutan['stat_luas'] ?? '8.45');
+        $luas = 8.45;
+        if (preg_match('/[\d.,]+/', $luasStr, $luasMatch)) {
+            $parsedLuas = (float) str_replace(',', '.', str_replace('.', '', str_contains($luasMatch[0], ',') ? $luasMatch[0] : str_replace('.', ',', $luasMatch[0])));
+            if ($parsedLuas > 0) {
+                $luas = $parsedLuas;
+            }
+        }
+
+        $lingkunganStr = (string) ($sambutan['stat_lingkungan'] ?? '4 Lingkungan / 14 RT');
+        preg_match_all('/\d+/', $lingkunganStr, $lingMatches);
+        $jumlahLingkungan = (int) ($lingMatches[0][0] ?? 4);
+        $jumlahRt = (int) ($lingMatches[0][1] ?? 14);
+        if ($jumlahLingkungan <= 0) {
+            $jumlahLingkungan = 4;
+        }
+        if ($jumlahRt <= 0) {
+            $jumlahRt = 14;
+        }
+
+        $kepadatanPenduduk = $luas > 0 ? round($penduduk / $luas, 2) : 0.0;
+        $rataJiwaPerKk = $kk > 0 ? round($penduduk / $kk, 2) : 0.0;
+        $rataJiwaPerRt = $jumlahRt > 0 ? round($penduduk / $jumlahRt, 2) : 0.0;
+        $rataRtPerLingkungan = $jumlahLingkungan > 0 ? round($jumlahRt / $jumlahLingkungan, 2) : 0.0;
+
+        $totalWarga = 0;
+        $wargaTerverifikasi = 0;
+        $lakiLaki = 0;
+        $perempuan = 0;
+        $usiaList = [];
+        $kelompokAnak = 0;
+        $kelompokProduktif = 0;
+        $kelompokLansia = 0;
+
+        $totalSurat = 0;
+        $suratSelesai = 0;
+        $totalPengaduan = 0;
+        $pengaduanSelesai = 0;
+        $topJenisSurat = [];
+
+        try {
+            $wargaRows = Warga::select('jenis_kelamin', 'tanggal_lahir', 'status_verifikasi')->get();
+            $totalWarga = $wargaRows->count();
+
+            foreach ($wargaRows as $warga) {
+                if (($warga->status_verifikasi ?? '') === 'terverifikasi') {
+                    $wargaTerverifikasi++;
+                }
+
+                $jk = strtolower(trim((string) ($warga->jenis_kelamin ?? '')));
+                if (str_contains($jk, 'laki')) {
+                    $lakiLaki++;
+                } elseif (str_contains($jk, 'perempuan')) {
+                    $perempuan++;
+                }
+
+                if (! empty($warga->tanggal_lahir)) {
+                    $umur = Carbon::parse($warga->tanggal_lahir)->age;
+                    if ($umur >= 0 && $umur <= 120) {
+                        $usiaList[] = $umur;
+                        if ($umur < 18) {
+                            $kelompokAnak++;
+                        } elseif ($umur < 60) {
+                            $kelompokProduktif++;
+                        } else {
+                            $kelompokLansia++;
+                        }
+                    }
+                }
+            }
+
+            $totalSurat = PengajuanSurat::count();
+            $suratSelesai = PengajuanSurat::where('status', 'selesai')->count();
+            $totalPengaduan = Pengaduan::count();
+            $pengaduanSelesai = Pengaduan::where('status', 'selesai')->count();
+
+            if ($totalSurat > 0) {
+                $topJenisSurat = PengajuanSurat::select('jenis_surat', DB::raw('COUNT(*) as total'))
+                    ->groupBy('jenis_surat')
+                    ->orderByDesc('total')
+                    ->limit(3)
+                    ->get()
+                    ->map(function ($row) use ($totalSurat): array {
+                        $count = (int) $row->total;
+
+                        return [
+                            'jenis' => (string) $row->jenis_surat,
+                            'jumlah' => $count,
+                            'persen' => round(($count / $totalSurat) * 100, 1),
+                        ];
+                    })
+                    ->all();
+            }
+        } catch (\Throwable $e) {
+            // Fallback to zeroed live DB metrics if tables are unavailable
+        }
+
+        $nUsia = count($usiaList);
+        $meanUsia = 0.0;
+        $medianUsia = 0.0;
+        $minUsia = 0;
+        $maxUsia = 0;
+        $rangeUsia = 0;
+        $stdDevUsia = 0.0;
+
+        if ($nUsia > 0) {
+            sort($usiaList);
+            $meanUsia = round(array_sum($usiaList) / $nUsia, 2);
+            $minUsia = $usiaList[0];
+            $maxUsia = $usiaList[$nUsia - 1];
+            $rangeUsia = $maxUsia - $minUsia;
+
+            $mid = intdiv($nUsia, 2);
+            if ($nUsia % 2 === 0) {
+                $medianUsia = round(($usiaList[$mid - 1] + $usiaList[$mid]) / 2, 2);
+            } else {
+                $medianUsia = (float) $usiaList[$mid];
+            }
+
+            $sumSqDiff = 0.0;
+            foreach ($usiaList as $u) {
+                $sumSqDiff += ($u - $meanUsia) ** 2;
+            }
+            $stdDevUsia = round(sqrt($sumSqDiff / $nUsia), 2);
+        }
+
+        $persenTerverifikasi = $totalWarga > 0 ? round(($wargaTerverifikasi / $totalWarga) * 100, 1) : 0.0;
+        $totalGender = $lakiLaki + $perempuan;
+        $persenLaki = $totalGender > 0 ? round(($lakiLaki / $totalGender) * 100, 1) : 0.0;
+        $persenPerempuan = $totalGender > 0 ? round(($perempuan / $totalGender) * 100, 1) : 0.0;
+        $sexRatio = $perempuan > 0 ? round(($lakiLaki / $perempuan) * 100, 1) : ($lakiLaki > 0 ? 100.0 : 0.0);
+
+        $persenAnak = $nUsia > 0 ? round(($kelompokAnak / $nUsia) * 100, 1) : 0.0;
+        $persenProduktif = $nUsia > 0 ? round(($kelompokProduktif / $nUsia) * 100, 1) : 0.0;
+        $persenLansia = $nUsia > 0 ? round(($kelompokLansia / $nUsia) * 100, 1) : 0.0;
+
+        $persenSuratSelesai = $totalSurat > 0 ? round(($suratSelesai / $totalSurat) * 100, 1) : 0.0;
+        $persenPengaduanSelesai = $totalPengaduan > 0 ? round(($pengaduanSelesai / $totalPengaduan) * 100, 1) : 0.0;
+
+        return [
+            'monografi' => [
+                'penduduk' => $penduduk,
+                'kk' => $kk,
+                'luas' => $luas,
+                'lingkungan' => $jumlahLingkungan,
+                'rt' => $jumlahRt,
+                'kepadatan_penduduk' => $kepadatanPenduduk,
+                'rata_jiwa_per_kk' => $rataJiwaPerKk,
+                'rata_jiwa_per_rt' => $rataJiwaPerRt,
+                'rata_rt_per_lingkungan' => $rataRtPerLingkungan,
+            ],
+            'warga' => [
+                'total' => $totalWarga,
+                'terverifikasi' => $wargaTerverifikasi,
+                'persen_terverifikasi' => $persenTerverifikasi,
+                'laki_laki' => $lakiLaki,
+                'perempuan' => $perempuan,
+                'persen_laki' => $persenLaki,
+                'persen_perempuan' => $persenPerempuan,
+                'sex_ratio' => $sexRatio,
+                'usia' => [
+                    'n' => $nUsia,
+                    'mean' => $meanUsia,
+                    'median' => $medianUsia,
+                    'min' => $minUsia,
+                    'max' => $maxUsia,
+                    'range' => $rangeUsia,
+                    'std_dev' => $stdDevUsia,
+                    'anak' => $kelompokAnak,
+                    'produktif' => $kelompokProduktif,
+                    'lansia' => $kelompokLansia,
+                    'persen_anak' => $persenAnak,
+                    'persen_produktif' => $persenProduktif,
+                    'persen_lansia' => $persenLansia,
+                ],
+            ],
+            'layanan' => [
+                'total_surat' => $totalSurat,
+                'surat_selesai' => $suratSelesai,
+                'persen_surat_selesai' => $persenSuratSelesai,
+                'total_pengaduan' => $totalPengaduan,
+                'pengaduan_selesai' => $pengaduanSelesai,
+                'persen_pengaduan_selesai' => $persenPengaduanSelesai,
+                'top_jenis_surat' => $topJenisSurat,
+            ],
+        ];
     }
 
     /**

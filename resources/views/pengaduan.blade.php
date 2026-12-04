@@ -651,11 +651,11 @@
                         </div>
 
                         <!-- Upload Foto Bukti Pengaduan -->
-                        <div>
-                            <label for="foto" class="block font-bold text-slate-700 mb-1">
-                                Foto Bukti Kejadian / Kondisi Lapangan (Opsional / Dianjurkan)
+                        <div id="foto-bukti-wrapper">
+                            <label for="foto" id="foto-bukti-label" class="block font-bold text-slate-700 mb-1">
+                                Foto Bukti Kejadian / Kondisi Lapangan <span class="text-rose-500">*</span> <span class="text-xs font-semibold text-rose-600">(Wajib dilampirkan)</span>
                             </label>
-                            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-200 border-dashed rounded-2xl hover:border-sky-400 transition bg-slate-50/50">
+                            <div id="foto-dropzone" class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-200 border-dashed rounded-2xl hover:border-sky-400 transition bg-slate-50/50">
                                 <div class="space-y-1 text-center">
                                     <i class="fa-solid fa-camera text-3xl text-slate-400"></i>
                                     <div class="flex text-xs text-slate-600 justify-center">
@@ -671,6 +671,7 @@
                                     <p id="photo-name-preview" class="text-xs font-semibold text-emerald-600 hidden pt-2"></p>
                                 </div>
                             </div>
+                            <p id="foto-client-error" class="hidden text-rose-600 text-[11px] font-semibold mt-1.5"></p>
                             @error('foto')
                                 <p class="text-rose-600 text-[11px] mt-1">{{ $message }}</p>
                             @enderror
@@ -847,11 +848,43 @@
 
 @push('scripts')
 <script>
+    const KATEGORI_FOTO_OPSIONAL = ['Bantuan Sosial & Warga', 'Pelayanan Kantor Kelurahan'];
+
+    function isFotoWajibKategori() {
+        const select = document.getElementById('kategori');
+        if (!select || !select.value) return true;
+        return !KATEGORI_FOTO_OPSIONAL.includes(select.value);
+    }
+
+    function updateFotoRequirement() {
+        const label = document.getElementById('foto-bukti-label');
+        const clientErr = document.getElementById('foto-client-error');
+        const dropzone = document.getElementById('foto-dropzone');
+        const wajib = isFotoWajibKategori();
+
+        if (label) {
+            if (wajib) {
+                label.innerHTML = 'Foto Bukti Kejadian / Kondisi Lapangan <span class="text-rose-500">*</span> <span class="text-xs font-semibold text-rose-600">(Wajib dilampirkan)</span>';
+            } else {
+                label.innerHTML = 'Foto Bukti Kejadian / Kondisi Lapangan <span class="text-xs font-normal text-slate-500">(Opsional untuk kategori ini)</span>';
+            }
+        }
+        if (!wajib && clientErr) {
+            clientErr.classList.add('hidden');
+            clientErr.textContent = '';
+            if (dropzone) dropzone.classList.remove('border-rose-400', 'bg-rose-50/40');
+        }
+    }
+
     function previewPhotoName(input) {
         const preview = document.getElementById('photo-name-preview');
+        const clientErr = document.getElementById('foto-client-error');
+        const dropzone = document.getElementById('foto-dropzone');
         if (input.files && input.files[0]) {
             preview.textContent = 'Foto dipilih: ' + input.files[0].name;
             preview.classList.remove('hidden');
+            if (clientErr) clientErr.classList.add('hidden');
+            if (dropzone) dropzone.classList.remove('border-rose-400', 'bg-rose-50/40');
         } else {
             preview.classList.add('hidden');
         }
@@ -861,6 +894,7 @@
         const select = document.getElementById('kategori');
         if (select) {
             select.value = namaKategori;
+            updateFotoRequirement();
             const formSection = document.getElementById('form-pengaduan');
             if (formSection) {
                 formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -872,6 +906,35 @@
             }, 1500);
         }
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const select = document.getElementById('kategori');
+        const fotoInput = document.getElementById('foto');
+        const form = select ? select.closest('form') : null;
+
+        if (select) {
+            select.addEventListener('change', updateFotoRequirement);
+            updateFotoRequirement();
+        }
+
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                if (isFotoWajibKategori() && (!fotoInput || !fotoInput.files || !fotoInput.files.length)) {
+                    e.preventDefault();
+                    const clientErr = document.getElementById('foto-client-error');
+                    const dropzone = document.getElementById('foto-dropzone');
+                    if (clientErr) {
+                        clientErr.textContent = 'Foto bukti kejadian wajib dilampirkan untuk kategori pengaduan yang dipilih.';
+                        clientErr.classList.remove('hidden');
+                    }
+                    if (dropzone) {
+                        dropzone.classList.add('border-rose-400', 'bg-rose-50/40');
+                        dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+        }
+    });
 </script>
 @endpush
 @endsection

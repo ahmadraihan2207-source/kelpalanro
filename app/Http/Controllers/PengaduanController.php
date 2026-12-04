@@ -136,6 +136,12 @@ class PengaduanController extends Controller
             return redirect()->route('profile')->with('error', 'Akun Anda belum diverifikasi oleh admin. Lengkapi biodata di halaman profil dan tunggu verifikasi.');
         }
 
+        $kategoriFotoOpsional = [
+            'Bantuan Sosial & Warga',
+            'Pelayanan Kantor Kelurahan',
+        ];
+        $isFotoOptional = in_array((string) $request->input('kategori'), $kategoriFotoOpsional, true);
+
         $validated = $request->validate([
             // Identitas Pelapor / Warga
             'nik' => ['required', 'digits:16'],
@@ -147,7 +153,7 @@ class PengaduanController extends Controller
             'kategori' => ['required', 'string', 'max:100'],
             'judul' => ['required', 'string', 'max:200'],
             'isi_pengaduan' => ['required', 'string', 'max:3000'],
-            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:5120'], // Max 5MB
+            'foto' => [$isFotoOptional ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png', 'max:5120'], // Max 5MB
         ], [
             'nik.required' => 'Nomor Induk Kependudukan (NIK) pelapor wajib diisi.',
             'nik.digits' => 'NIK harus berjumlah 16 digit angka sesuai KTP.',
@@ -156,6 +162,7 @@ class PengaduanController extends Controller
             'kategori.required' => 'Pilih jenis atau kategori masalah yang ingin Anda laporkan.',
             'judul.required' => 'Judul pengaduan / laporan wajib diisi.',
             'isi_pengaduan.required' => 'Uraikan isi permasalahan, kronologi, serta lokasi kejadian dengan jelas.',
+            'foto.required' => 'Foto bukti kejadian wajib dilampirkan untuk kategori pengaduan ini.',
             'foto.image' => 'File foto bukti kejadian harus berupa gambar.',
             'foto.mimes' => 'Format foto harus berupa JPG, JPEG, atau PNG.',
             'foto.max' => 'Ukuran foto maksimal 5MB.',

@@ -121,79 +121,110 @@
                     </p>
                 </div>
 
-                <!-- Bagan Formasi 3 - 3 - 2 (Statis 8 Orang, Tanpa Divisi & Jabatan) -->
-                <div class="bg-gradient-to-b from-sky-50/40 via-white to-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-8 space-y-5">
-                    <!-- Baris 1: 3 Orang -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center text-lg font-black mb-3">
-                                1
+                <!-- Bagan Formasi 3 - 3 - 2 (Statis 8 Orang, Nama Saja + Garis Struktur) -->
+                <div class="bg-gradient-to-b from-sky-50/40 via-white to-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-8">
+                    <div class="flex flex-col items-center">
+
+                        <!-- Garis Atas ke Baris 1 -->
+                        <div class="hidden sm:block w-full max-w-2xl h-0.5 bg-slate-300"></div>
+
+                        <!-- Baris 1: 3 Orang -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center text-lg font-black mb-3">
+                                        1
+                                    </div>
+                                    <h3 class="text-sm font-black text-slate-900">Ahmad Raihan</h3>
+                                </div>
                             </div>
-                            <h3 class="text-sm font-black text-slate-900">Ahmad Raihan</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">NIM: 20220001 &bull; Teknik Informatika</p>
+
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-lg font-black mb-3">
+                                        2
+                                    </div>
+                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 2</h3>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-lg font-black mb-3">
+                                        3
+                                    </div>
+                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 3</h3>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-lg font-black mb-3">
-                                2
+                        <!-- Garis Penghubung Baris 1 ke Baris 2 -->
+                        <div class="w-0.5 h-6 sm:h-7 bg-slate-300"></div>
+                        <div class="hidden sm:block w-full max-w-2xl h-0.5 bg-slate-300"></div>
+
+                        <!-- Baris 2: 3 Orang -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center text-lg font-black mb-3">
+                                        4
+                                    </div>
+                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 4</h3>
+                                </div>
                             </div>
-                            <h3 class="text-sm font-black text-slate-900">Nama Anggota 2</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">NIM: 20220002 &bull; Sistem Informasi</p>
+
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center text-lg font-black mb-3">
+                                        5
+                                    </div>
+                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 5</h3>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-lg font-black mb-3">
+                                        6
+                                    </div>
+                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 6</h3>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-lg font-black mb-3">
-                                3
-                            </div>
-                            <h3 class="text-sm font-black text-slate-900">Nama Anggota 3</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">NIM: 20220003 &bull; Bisnis Digital</p>
-                        </div>
-                    </div>
+                        <!-- Garis Penghubung Baris 2 ke Baris 3 -->
+                        <div class="w-0.5 h-6 sm:h-7 bg-slate-300"></div>
+                        <div class="hidden sm:block w-full max-w-sm h-0.5 bg-slate-300"></div>
 
-                    <!-- Baris 2: 3 Orang -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center text-lg font-black mb-3">
-                                4
+                        <!-- Baris 3: 2 Orang -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl w-full mx-auto">
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-lg font-black mb-3">
+                                        7
+                                    </div>
+                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 7</h3>
+                                </div>
                             </div>
-                            <h3 class="text-sm font-black text-slate-900">Nama Anggota 4</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">NIM: 20220004 &bull; Teknik Informatika</p>
-                        </div>
 
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center text-lg font-black mb-3">
-                                5
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center text-lg font-black mb-3">
+                                        8
+                                    </div>
+                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 8</h3>
+                                </div>
                             </div>
-                            <h3 class="text-sm font-black text-slate-900">Nama Anggota 5</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">NIM: 20220005 &bull; Sistem Informasi</p>
-                        </div>
-
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-lg font-black mb-3">
-                                6
-                            </div>
-                            <h3 class="text-sm font-black text-slate-900">Nama Anggota 6</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">NIM: 20220006 &bull; Manajemen Informatika</p>
-                        </div>
-                    </div>
-
-                    <!-- Baris 3: 2 Orang -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-lg font-black mb-3">
-                                7
-                            </div>
-                            <h3 class="text-sm font-black text-slate-900">Nama Anggota 7</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">NIM: 20220007 &bull; Rekayasa Perangkat Lunak</p>
                         </div>
 
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center text-lg font-black mb-3">
-                                8
-                            </div>
-                            <h3 class="text-sm font-black text-slate-900">Nama Anggota 8</h3>
-                            <p class="text-[11px] text-slate-500 mt-1">NIM: 20220008 &bull; Kewirausahaan</p>
-                        </div>
                     </div>
                 </div>
             </div>

@@ -601,11 +601,30 @@
                             </div>
                         </div>
 
-                        <!-- Foto Lurah Frame -->
+                        <!-- Foto Lurah Frame (Rotate Kiri, Kanan, Depan) -->
                         <div class="relative w-56 sm:w-64 aspect-[5/6] mx-auto rounded-2xl bg-white border-2 border-sky-500/80 overflow-hidden shadow-sm">
-                            <img src="{{ !empty($profilData['sambutan']['foto']) ? $profilData['sambutan']['foto'] : (!empty($struktur['lurah']['photo']) ? $struktur['lurah']['photo'] : asset('images/lurah.jpg')) }}" 
-                                 alt="{{ $profilData['sambutan']['nama'] ?? ($struktur['lurah']['name'] ?? 'Khaerul Ihwan, S.Kom., M.AP.') }} - Lurah Palanro" 
-                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            @php
+                                $lurahAlt = ($profilData['sambutan']['nama'] ?? ($struktur['lurah']['name'] ?? 'Khaerul Ihwan, S.Kom., M.AP.')) . ' - Lurah Palanro';
+                            @endphp
+                            <img src="{{ asset('images/lurah-kiri.jpg') }}"
+                                 alt="{{ $lurahAlt }} (Kiri)"
+                                 data-lurah-pose="0"
+                                 class="lurah-pose-img absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out opacity-100">
+                            <img src="{{ asset('images/lurah-kanan.jpg') }}"
+                                 alt="{{ $lurahAlt }} (Kanan)"
+                                 data-lurah-pose="1"
+                                 class="lurah-pose-img absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out opacity-0">
+                            <img src="{{ asset('images/lurah-depan.jpg') }}"
+                                 alt="{{ $lurahAlt }} (Depan)"
+                                 data-lurah-pose="2"
+                                 class="lurah-pose-img absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out opacity-0">
+                        </div>
+
+                        <!-- Kontrol Pose Kiri / Kanan / Depan -->
+                        <div class="mt-2.5 flex items-center justify-center gap-1.5" aria-label="Pilih sudut foto Lurah">
+                            <button type="button" onclick="setLurahPose(0)" data-lurah-dot="0" class="lurah-pose-dot px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white border border-sky-600 transition cursor-pointer">Kiri</button>
+                            <button type="button" onclick="setLurahPose(1)" data-lurah-dot="1" class="lurah-pose-dot px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:border-sky-300 transition cursor-pointer">Kanan</button>
+                            <button type="button" onclick="setLurahPose(2)" data-lurah-dot="2" class="lurah-pose-dot px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:border-sky-300 transition cursor-pointer">Depan</button>
                         </div>
 
                         <!-- Badge Jabatan Resmi -->
@@ -1706,6 +1725,55 @@
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
             closeAksesCepatOffcanvas();
+        }
+    });
+
+    // Auto-rotate foto Pak Lurah: Kiri -> Kanan -> Depan
+    let lurahPoseIdx = 0;
+    let lurahPoseTimer = null;
+
+    function renderLurahPose(idx) {
+        const imgs = document.querySelectorAll('.lurah-pose-img');
+        const dots = document.querySelectorAll('.lurah-pose-dot');
+        if (!imgs.length) return;
+        lurahPoseIdx = ((idx % imgs.length) + imgs.length) % imgs.length;
+
+        imgs.forEach((img, i) => {
+            if (i === lurahPoseIdx) {
+                img.classList.remove('opacity-0');
+                img.classList.add('opacity-100');
+            } else {
+                img.classList.remove('opacity-100');
+                img.classList.add('opacity-0');
+            }
+        });
+
+        dots.forEach((dot, i) => {
+            if (i === lurahPoseIdx) {
+                dot.classList.remove('bg-slate-100', 'text-slate-600', 'border-slate-200');
+                dot.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+            } else {
+                dot.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+                dot.classList.add('bg-slate-100', 'text-slate-600', 'border-slate-200');
+            }
+        });
+    }
+
+    function startLurahPoseRotation() {
+        if (lurahPoseTimer) clearInterval(lurahPoseTimer);
+        lurahPoseTimer = setInterval(() => {
+            renderLurahPose(lurahPoseIdx + 1);
+        }, 2800);
+    }
+
+    function setLurahPose(idx) {
+        renderLurahPose(idx);
+        startLurahPoseRotation();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (document.querySelectorAll('.lurah-pose-img').length > 1) {
+            startLurahPoseRotation();
         }
     });
 </script>

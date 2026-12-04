@@ -1510,13 +1510,15 @@ class AdminController extends Controller
             }
         };
 
+        $nipProvided = array_key_exists('nip', $validated);
+        $nipValue = trim((string) ($validated['nip'] ?? ''));
         $updated = false;
 
         // Check if Lurah
         if ($stafId === 'lurah') {
             $struktur['lurah']['name'] = strtoupper($validated['nama']);
-            if (isset($validated['nip'])) {
-                $struktur['lurah']['nip'] = $validated['nip'];
+            if ($nipProvided) {
+                $struktur['lurah']['nip'] = $nipValue;
             }
             if (! empty($validated['role'])) {
                 $struktur['lurah']['title'] = strtoupper($validated['role']);
@@ -1528,8 +1530,8 @@ class AdminController extends Controller
         // Check if Seklur
         if (! $updated && $stafId === 'seklur') {
             $struktur['sekretariat']['seklur']['name'] = strtoupper($validated['nama']);
-            if (isset($validated['nip'])) {
-                $struktur['sekretariat']['seklur']['nip'] = $validated['nip'];
+            if ($nipProvided) {
+                $struktur['sekretariat']['seklur']['nip'] = $nipValue;
             }
             if (! empty($validated['role'])) {
                 $struktur['sekretariat']['seklur']['title'] = strtoupper($validated['role']);
@@ -1544,8 +1546,8 @@ class AdminController extends Controller
             if (! empty($validated['role'])) {
                 $struktur['sekretariat']['operator']['role'] = $validated['role'];
             }
-            if (isset($validated['nip'])) {
-                $struktur['sekretariat']['operator']['nip'] = $validated['nip'];
+            if ($nipProvided) {
+                $struktur['sekretariat']['operator']['nip'] = $nipValue;
             }
             $applyPhotoUpdate($struktur['sekretariat']['operator']);
             $updated = true;
@@ -1559,8 +1561,8 @@ class AdminController extends Controller
                     if (! empty($validated['role'])) {
                         $st['role'] = $validated['role'];
                     }
-                    if (isset($validated['nip'])) {
-                        $st['nip'] = $validated['nip'];
+                    if ($nipProvided) {
+                        $st['nip'] = $nipValue;
                     }
                     $applyPhotoUpdate($st);
                     $updated = true;
@@ -1574,8 +1576,8 @@ class AdminController extends Controller
             foreach ($struktur['seksi'] as &$seksi) {
                 if ($seksi['id'] === $stafId) {
                     $seksi['kasi']['name'] = strtoupper($validated['nama']);
-                    if (isset($validated['nip'])) {
-                        $seksi['kasi']['nip'] = $validated['nip'];
+                    if ($nipProvided) {
+                        $seksi['kasi']['nip'] = $nipValue;
                     }
                     if (! empty($validated['role'])) {
                         $seksi['title'] = strtoupper($validated['role']);
@@ -1591,8 +1593,8 @@ class AdminController extends Controller
                             if (! empty($validated['role'])) {
                                 $st['role'] = $validated['role'];
                             }
-                            if (isset($validated['nip'])) {
-                                $st['nip'] = $validated['nip'];
+                            if ($nipProvided) {
+                                $st['nip'] = $nipValue;
                             }
                             $applyPhotoUpdate($st);
                             $updated = true;
@@ -1608,8 +1610,8 @@ class AdminController extends Controller
             foreach ($struktur['lingkungan'] as &$lingk) {
                 if ($lingk['id'] === $stafId || ('kaling_' . $lingk['id']) === $stafId) {
                     $lingk['kaling']['name'] = strtoupper($validated['nama']);
-                    if (isset($validated['nip'])) {
-                        $lingk['kaling']['nip'] = $validated['nip'];
+                    if ($nipProvided) {
+                        $lingk['kaling']['nip'] = $nipValue;
                     }
                     if (! empty($validated['role'])) {
                         $lingk['title'] = strtoupper($validated['role']);
@@ -1625,8 +1627,8 @@ class AdminController extends Controller
                             if (! empty($validated['role'])) {
                                 $rt['no'] = $validated['role'];
                             }
-                            if (isset($validated['nip'])) {
-                                $rt['nip'] = $validated['nip'];
+                            if ($nipProvided) {
+                                $rt['nip'] = $nipValue;
                             }
                             $applyPhotoUpdate($rt);
                             $updated = true;

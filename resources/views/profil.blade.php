@@ -54,32 +54,131 @@
                         <!-- Konten saran pencarian dibuat dinamis via JavaScript -->
                     </div>
 
-                    <!-- Shortcut Chips Navigasi Cepat -->
-                    <div class="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-slate-600">
-                        <span class="text-slate-400 text-[10px] uppercase font-semibold mr-0.5">Akses Cepat:</span>
-                        <a href="#statistik-kelurahan" class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 hover:border-sky-300 hover:text-sky-700 transition shadow-2xs">
-                            <i class="fa-solid fa-chart-pie text-sky-600 text-[10px] mr-1"></i> Data Statistik
-                        </a>
-                        <a href="#sambutan" class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 hover:border-sky-300 hover:text-sky-700 transition shadow-2xs">
-                            <i class="fa-solid fa-crown text-sky-600 text-[10px] mr-1"></i> Sambutan Lurah
-                        </a>
-                        <a href="#visi-misi" class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 hover:border-sky-300 hover:text-sky-700 transition shadow-2xs">
-                            <i class="fa-solid fa-bullseye text-sky-600 text-[10px] mr-1"></i> Visi & Misi
-                        </a>
-                        <a href="#struktur" class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 hover:border-sky-300 hover:text-sky-700 transition shadow-2xs">
-                            <i class="fa-solid fa-sitemap text-sky-600 text-[10px] mr-1"></i> Bagan Pejabat & Staf
-                        </a>
-                        <a href="#faq" class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 hover:border-sky-300 hover:text-sky-700 transition shadow-2xs">
-                            <i class="fa-regular fa-circle-question text-sky-600 text-[10px] mr-1"></i> FAQ Tanya Jawab
-                        </a>
-                        <a href="#geografis" class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 hover:border-sky-300 hover:text-sky-700 transition shadow-2xs">
-                            <i class="fa-solid fa-map-location-dot text-sky-600 text-[10px] mr-1"></i> Lokasi & Peta
-                        </a>
+                    <!-- Tombol Buka Offcanvas Akses Cepat -->
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                        <button type="button"
+                                onclick="openAksesCepatOffcanvas()"
+                                aria-controls="akses-cepat-offcanvas"
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-sky-300 hover:bg-sky-50/70 text-xs font-bold text-slate-700 hover:text-sky-700 shadow-2xs transition cursor-pointer">
+                            <i class="fa-solid fa-bars-staggered text-sky-600"></i>
+                            <span>Akses Cepat Menu Profil</span>
+                            <span class="text-[10px] font-semibold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full">6 Bagian</span>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- OFFCANVAS AKSES CEPAT PROFIL -->
+    <div id="akses-cepat-backdrop"
+         onclick="closeAksesCepatOffcanvas()"
+         class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-[75] hidden opacity-0 transition-opacity duration-300"
+         aria-hidden="true"></div>
+
+    <aside id="akses-cepat-offcanvas"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="akses-cepat-title"
+           class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl border-l border-slate-200 z-[80] transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center border border-sky-200">
+                    <i class="fa-solid fa-compass text-sm"></i>
+                </div>
+                <div>
+                    <h3 id="akses-cepat-title" class="text-sm font-black text-slate-900 leading-tight">Akses Cepat</h3>
+                    <p class="text-[11px] text-slate-500">Navigasi bagian profil kelurahan</p>
+                </div>
+            </div>
+            <button type="button"
+                    onclick="closeAksesCepatOffcanvas()"
+                    aria-label="Tutup Akses Cepat"
+                    class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto p-4 space-y-2">
+            <a href="#statistik-kelurahan" onclick="closeAksesCepatOffcanvas()" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200/80 hover:border-sky-300 hover:bg-sky-50/70 transition group">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-chart-pie text-xs"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-800 block">Data Statistik</span>
+                        <span class="text-[10px] text-slate-500">Monografi &amp; kependudukan</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:text-sky-600"></i>
+            </a>
+
+            <a href="#sambutan" onclick="closeAksesCepatOffcanvas()" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200/80 hover:border-sky-300 hover:bg-sky-50/70 transition group">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
+                        <i class="fa-solid fa-crown text-xs"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-800 block">Sambutan Lurah</span>
+                        <span class="text-[10px] text-slate-500">Profil &amp; amanat pimpinan</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:text-sky-600"></i>
+            </a>
+
+            <a href="#visi-misi" onclick="closeAksesCepatOffcanvas()" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200/80 hover:border-sky-300 hover:bg-sky-50/70 transition group">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-bullseye text-xs"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-800 block">Visi &amp; Misi</span>
+                        <span class="text-[10px] text-slate-500">Arah pembangunan &amp; sejarah</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:text-sky-600"></i>
+            </a>
+
+            <a href="#struktur" onclick="closeAksesCepatOffcanvas()" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200/80 hover:border-sky-300 hover:bg-sky-50/70 transition group">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-sitemap text-xs"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-800 block">Bagan Pejabat &amp; Staf</span>
+                        <span class="text-[10px] text-slate-500">Struktur organisasi &amp; RT/RW</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:text-sky-600"></i>
+            </a>
+
+            <a href="#faq" onclick="closeAksesCepatOffcanvas()" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200/80 hover:border-sky-300 hover:bg-sky-50/70 transition group">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition">
+                        <i class="fa-regular fa-circle-question text-xs"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-800 block">FAQ Tanya Jawab</span>
+                        <span class="text-[10px] text-slate-500">Pertanyaan seputar layanan</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:text-sky-600"></i>
+            </a>
+
+            <a href="#geografis" onclick="closeAksesCepatOffcanvas()" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200/80 hover:border-sky-300 hover:bg-sky-50/70 transition group">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center group-hover:bg-cyan-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-map-location-dot text-xs"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-800 block">Lokasi &amp; Peta</span>
+                        <span class="text-[10px] text-slate-500">Alamat kantor &amp; geografis</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:text-sky-600"></i>
+            </a>
+        </nav>
+    </aside>
 
     <!-- SECTION 1: PROFIL PAK LURAH & KATA SAMBUTAN RESMI -->
     <section id="sambutan" class="py-16 sm:py-20 bg-slate-50/50 border-b border-slate-200 relative overflow-x-clip">
@@ -1577,6 +1676,36 @@
         const dropdown = document.getElementById('profil-search-dropdown');
         if (dropdown && searchContainer && !searchContainer.contains(e.target) && !dropdown.contains(e.target)) {
             dropdown.classList.add('hidden');
+        }
+    });
+
+    function openAksesCepatOffcanvas() {
+        const backdrop = document.getElementById('akses-cepat-backdrop');
+        const panel = document.getElementById('akses-cepat-offcanvas');
+        if (!backdrop || !panel) return;
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            backdrop.classList.remove('opacity-0');
+            panel.classList.remove('translate-x-full');
+        });
+        document.body.classList.add('overflow-hidden');
+    }
+
+    function closeAksesCepatOffcanvas() {
+        const backdrop = document.getElementById('akses-cepat-backdrop');
+        const panel = document.getElementById('akses-cepat-offcanvas');
+        if (!backdrop || !panel) return;
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('translate-x-full');
+        document.body.classList.remove('overflow-hidden');
+        setTimeout(() => {
+            backdrop.classList.add('hidden');
+        }, 300);
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeAksesCepatOffcanvas();
         }
     });
 </script>

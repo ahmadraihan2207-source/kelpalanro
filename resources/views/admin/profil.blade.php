@@ -1627,7 +1627,7 @@
             </button>
         </div>
 
-        <form action="{{ route('admin.profil.staf.update') }}" method="POST" enctype="multipart/form-data" id="form-edit-staf" onsubmit="siapkanHasilCropStaf()" class="space-y-4 text-xs">
+        <form action="{{ route('admin.profil.staf.update') }}" method="POST" enctype="multipart/form-data" id="form-edit-staf" data-no-loader onsubmit="return simpanEditStafAjax(event)" class="space-y-4 text-xs">
             @csrf
             <input type="hidden" name="staf_id" id="edit-staf-id" value="">
             <input type="hidden" name="cropped_photo_data" id="edit-staf-cropped-data" value="">
@@ -1735,8 +1735,8 @@
                 <button type="button" onclick="tutupModalEditStaf()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
                     Batal
                 </button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs transition shadow-xs flex items-center gap-1.5">
-                    <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+                <button type="submit" id="btn-submit-edit-staf" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs transition shadow-xs flex items-center gap-1.5">
+                    <i class="fa-solid fa-floppy-disk"></i> <span>Simpan Perubahan</span>
                 </button>
             </div>
         </form>
@@ -1791,6 +1791,13 @@
             setTimeout(inisialisasiSignatureLurah, 200);
             setTimeout(inisialisasiSignatureTapem, 200);
         }
+
+        try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('tab', tabId);
+            url.searchParams.delete('subtab');
+            window.history.replaceState(null, '', url.toString());
+        } catch (err) {}
     }
 
     // Sub-tab Sambutan & Kartu Pelayanan Switching Function
@@ -2270,6 +2277,102 @@
     function tutupModalEditStaf() {
         hancurkanCropperStaf();
         document.getElementById('modal-edit-staf').classList.add('hidden');
+    }
+
+    function tampilToastStruktur(pesan, isError = false) {
+        const old = document.getElementById('struktur-ajax-toast');
+        if (old) old.remove();
+        const toast = document.createElement('div');
+        toast.id = 'struktur-ajax-toast';
+        toast.className = `fixed bottom-5 right-5 z-[90] px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2 transition-all duration-300 ${
+            isError
+                ? 'bg-rose-600 text-white border-rose-500'
+                : 'bg-emerald-600 text-white border-emerald-500'
+        }`;
+        toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${pesan}</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 2800);
+    }
+
+    function perbaruiKartuStrukturDom(staf) {
+        if (!staf || !staf.id) return;
+        const escJs = (v) => String(v ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const buttons = document.querySelectorAll(`button[onclick*="bukaModalEditStaf('${staf.id}'"]`);
+        buttons.forEach((btn) => {
+            const newOnclick = `bukaModalEditStaf('${escJs(staf.id)}', '${escJs(staf.nama)}', '${escJs(staf.role)}', '${escJs(staf.photo)}', '${escJs(staf.nip)}')`;
+            btn.setAttribute('onclick', newOnclick);
+
+            const card = btn.closest('.p-3\\.5, .p-2\\.5, .p-4, .p-5');
+            if (!card) return;
+            const img = card.querySelector('img');
+            if (img && staf.photo) {
+                img.src = staf.photo;
+            }
+            const nameEl = card.querySelector('h5, h4, .font-bold.text-slate-800');
+            if (nameEl && staf.nama) {
+                nameEl.textContent = staf.nama;
+            }
+            const nipEl = card.querySelector('.text-emerald-600');
+            if (staf.nip) {
+                if (nipEl) {
+                    nipEl.textContent = 'NIP. ' + staf.nip;
+                } else if (nameEl && nameEl.parentElement) {
+                    const p = document.createElement('p');
+                    p.className = 'text-[10px] text-emerald-600 font-semibold truncate';
+                    p.textContent = 'NIP. ' + staf.nip;
+                    nameEl.parentElement.appendChild(p);
+                }
+            } else if (nipEl) {
+                nipEl.remove();
+            }
+        });
+    }
+
+    async function simpanEditStafAjax(event) {
+        event.preventDefault();
+        siapkanHasilCropStaf();
+
+        const form = event.target;
+        const submitBtn = document.getElementById('btn-submit-edit-staf');
+        const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan...</span>';
+        }
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                },
+            });
+
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || 'Gagal menyimpan perubahan.');
+            }
+
+            if (data.staf) {
+                perbaruiKartuStrukturDom(data.staf);
+            }
+            tutupModalEditStaf();
+            tampilToastStruktur(data.message || 'Perubahan tersimpan.');
+        } catch (err) {
+            tampilToastStruktur(err.message || 'Terjadi kendala saat menyimpan.', true);
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHtml;
+            }
+        }
+        return false;
     }
 
     // Tambah dan Hapus Baris Misi Dinamis

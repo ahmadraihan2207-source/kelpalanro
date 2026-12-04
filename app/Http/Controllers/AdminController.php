@@ -1465,7 +1465,7 @@ class AdminController extends Controller
     /**
      * Update any staff or RT member in the organization structure.
      */
-    public function updateStaf(Request $request): RedirectResponse
+    public function updateStaf(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'staf_id' => 'required|string',
@@ -1641,7 +1641,47 @@ class AdminController extends Controller
 
         $this->saveStrukturData($struktur);
 
-        return redirect()->back()->with('success', "Data staf / perangkat {$validated['nama']} berhasil diperbarui.");
+        $savedPhoto = $photoUrl ?? ($removePhoto ? '' : null);
+        if ($savedPhoto === null) {
+            // Find existing photo for updated node
+            if ($stafId === 'lurah') {
+                $savedPhoto = $struktur['lurah']['photo'] ?? '';
+            } elseif ($stafId === 'seklur') {
+                $savedPhoto = $struktur['sekretariat']['seklur']['photo'] ?? '';
+            } elseif ($stafId === 'op_seklur') {
+                $savedPhoto = $struktur['sekretariat']['operator']['photo'] ?? '';
+            } elseif (isset($struktur['lingkungan'])) {
+                foreach ($struktur['lingkungan'] as $lingk) {
+                    if ($lingk['id'] === $stafId || ('kaling_' . $lingk['id']) === $stafId) {
+                        $savedPhoto = $lingk['kaling']['photo'] ?? '';
+                        break;
+                    }
+                    foreach ($lingk['rts'] ?? [] as $rt) {
+                        if (($rt['id'] ?? '') === $stafId || ($rt['name'] ?? '') === $stafId) {
+                            $savedPhoto = $rt['photo'] ?? '';
+                            break 2;
+                        }
+                    }
+                }
+            }
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => "Data staf / perangkat {$validated['nama']} berhasil diperbarui.",
+                'staf' => [
+                    'id' => $stafId,
+                    'nama' => strtoupper($validated['nama']),
+                    'nip' => $nipValue,
+                    'role' => $validated['role'] ?? '',
+                    'photo' => $savedPhoto ?? '',
+                ],
+            ]);
+        }
+
+        return redirect()->route('admin.profil', ['tab' => 'tab-struktur'])
+            ->with('success', "Data staf / perangkat {$validated['nama']} berhasil diperbarui.");
     }
 
     /**

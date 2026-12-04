@@ -64,28 +64,52 @@
 
                         <!-- Baris 1: 3 Orang -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
-                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition-[border-color,box-shadow] duration-300">
-                                <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
-                                    <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider">Foto 1</span>
+                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                                <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
+                                    <div class="tim-flip-inner">
+                                        <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
+                                            <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 1 Depan</span>
+                                        </div>
+                                        <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
+                                            <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 1 Belakang</span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Ahmad Raihan Noor Azhar</h3>
+                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Ahmad Raihan Noor Azhar</h3>
                             </div>
 
-                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition-[border-color,box-shadow] duration-300">
-                                <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
-                                    <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider">Foto 2</span>
+                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                                <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
+                                    <div class="tim-flip-inner">
+                                        <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
+                                            <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 2 Depan</span>
+                                        </div>
+                                        <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
+                                            <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 2 Belakang</span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Jurnalia Altirsa Madeten</h3>
+                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Jurnalia Altirsa Madeten</h3>
                             </div>
 
-                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition-[border-color,box-shadow] duration-300">
-                                <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
-                                    <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider">Foto 3</span>
+                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                                <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
+                                    <div class="tim-flip-inner">
+                                        <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
+                                            <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 3 Depan</span>
+                                        </div>
+                                        <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
+                                            <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 3 Belakang</span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 3</h3>
+                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 3</h3>
                             </div>
                         </div>
 
@@ -97,34 +121,58 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
-                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
-                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 4</span>
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
+                                        <div class="tim-flip-inner">
+                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 4 Depan</span>
+                                            </div>
+                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 4 Belakang</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 4</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 4</h3>
                                 </div>
                             </div>
 
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
-                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
-                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 5</span>
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
+                                        <div class="tim-flip-inner">
+                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 5 Depan</span>
+                                            </div>
+                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 5 Belakang</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 5</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 5</h3>
                                 </div>
                             </div>
 
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
-                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
-                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 6</span>
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
+                                        <div class="tim-flip-inner">
+                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 6 Depan</span>
+                                            </div>
+                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 6 Belakang</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 6</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 6</h3>
                                 </div>
                             </div>
                         </div>
@@ -137,23 +185,39 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl w-full mx-auto">
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
-                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
-                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 7</span>
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
+                                        <div class="tim-flip-inner">
+                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 7 Depan</span>
+                                            </div>
+                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 7 Belakang</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 7</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 7</h3>
                                 </div>
                             </div>
 
                             <div class="flex flex-col items-center h-full">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition-[border-color,box-shadow] duration-300">
-                                    <div class="tim-3d-pop w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3 shrink-0">
-                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 8</span>
+                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
+                                        <div class="tim-flip-inner">
+                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 8 Depan</span>
+                                            </div>
+                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
+                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 8 Belakang</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <h3 class="tim-3d-pop text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 8</h3>
+                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 8</h3>
                                 </div>
                             </div>
                         </div>
@@ -348,15 +412,32 @@
 @push('styles')
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <style>
-    .tim-3d-card {
+    .tim-flip-wrap {
+        perspective: 900px;
+    }
+    .tim-flip-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
         transform-style: preserve-3d;
-        will-change: transform;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .tim-3d-card:hover .tim-3d-pop {
-        transform: translateZ(20px);
+    .tim-3d-card:hover .tim-flip-inner,
+    .tim-3d-card.is-flipped .tim-flip-inner {
+        transform: rotateY(180deg);
     }
-    .tim-3d-pop {
-        transition: transform 0.25s ease-out;
+    .tim-flip-front,
+    .tim-flip-back {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        overflow: hidden;
+    }
+    .tim-flip-back {
+        transform: rotateY(180deg);
     }
     .galeri-3d-swiper .swiper-slide {
         transition: opacity 0.35s ease, box-shadow 0.35s ease;
@@ -391,23 +472,6 @@
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.tim-3d-card').forEach((card) => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
-                const rotateY = x * 16;
-                const rotateX = -y * 16;
-                card.style.transition = 'transform 0.08s ease-out, border-color 0.3s, box-shadow 0.3s';
-                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.04, 1.04, 1.04)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s';
-                card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-            });
-        });
-
         if (typeof Swiper === 'undefined') return;
         new Swiper('.galeri-3d-swiper', {
             effect: 'coverflow',

@@ -93,7 +93,12 @@
                     <span>Powered by <strong class="text-slate-700 hover:text-sky-600">KKNT UNDIPA Makassar 2026</strong></span>
                 </a>
             </div>
-            <div class="flex items-center space-x-3 text-[11px]">
+            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px]">
+                <a href="https://palsibas-ai.web.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-sky-600 font-bold text-emerald-700">
+                    <i class="fa-solid fa-globe text-[10px]"></i>
+                    <span>Palsibas</span>
+                </a>
+                <span>•</span>
                 @if(!Auth::check() || Auth::user()->role !== 'warga')
                     <a href="{{ route('admin.dashboard') }}" class="hover:text-sky-600 font-bold text-sky-700">Panel Administrator</a>
                     <span>•</span>

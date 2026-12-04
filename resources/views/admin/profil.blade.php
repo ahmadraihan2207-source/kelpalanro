@@ -1736,10 +1736,32 @@
                     Batal
                 </button>
                 <button type="submit" id="btn-submit-edit-staf" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs transition shadow-xs flex items-center gap-1.5">
-                    <i class="fa-solid fa-floppy-disk"></i> <span>Simpan Perubahan</span>
+                    <i class="fa-solid fa-check"></i> <span>Terapkan (Belum Disimpan)</span>
                 </button>
             </div>
         </form>
+    </div>
+</div>
+
+<!-- FLOATING BAR SIMPAN SEMUA PERUBAHAN STRUKTUR -->
+<div id="bar-simpan-semua-struktur" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] w-[94vw] max-w-2xl bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 text-xs">
+        <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-layer-group"></i>
+        </span>
+        <div>
+            <span class="font-extrabold block leading-tight"><span id="jumlah-draft-struktur">0</span> perubahan struktur belum disimpan</span>
+            <span class="text-[11px] text-slate-300">Lanjutkan edit RT/staf lain, lalu klik Simpan Semua.</span>
+        </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+        <button type="button" onclick="batalSemuaDraftStruktur()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-600 transition">
+            Batal
+        </button>
+        <button type="button" id="btn-simpan-semua-struktur" onclick="simpanSemuaPerubahanStruktur()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Semua Perubahan</span>
+        </button>
     </div>
 </div>
 
@@ -2065,6 +2087,14 @@
 
     // Modal Edit Universal untuk Staf, RT, Kaling, Seklur, Operator, Kasi
     function bukaModalEditStaf(id, nama, role, photo, nip = '') {
+        const draft = (window.pendingStrukturEdits || {})[id];
+        if (draft) {
+            nama = draft.nama;
+            role = draft.role;
+            nip = draft.nip;
+            photo = draft.remove_photo ? '' : (draft.previewPhoto || photo);
+        }
+
         document.getElementById('edit-staf-id').value = id;
         document.getElementById('edit-staf-nama').value = nama;
         document.getElementById('edit-staf-role').value = role || '';
@@ -2297,7 +2327,25 @@
         }, 2800);
     }
 
-    function perbaruiKartuStrukturDom(staf) {
+    window.pendingStrukturEdits = window.pendingStrukturEdits || {};
+
+    function perbaruiBarDraftStruktur() {
+        const count = Object.keys(window.pendingStrukturEdits).length;
+        const bar = document.getElementById('bar-simpan-semua-struktur');
+        const countEl = document.getElementById('jumlah-draft-struktur');
+        if (countEl) countEl.textContent = String(count);
+        if (bar) {
+            if (count > 0) bar.classList.remove('hidden');
+            else bar.classList.add('hidden');
+        }
+    }
+
+    function batalSemuaDraftStruktur() {
+        window.pendingStrukturEdits = {};
+        window.location.href = "{{ route('admin.profil', ['tab' => 'tab-struktur']) }}";
+    }
+
+    function perbaruiKartuStrukturDom(staf, isDraft = false) {
         if (!staf || !staf.id) return;
         const escJs = (v) => String(v ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const buttons = document.querySelectorAll(`button[onclick*="bukaModalEditStaf('${staf.id}'"]`);
@@ -2328,26 +2376,99 @@
             } else if (nipEl) {
                 nipEl.remove();
             }
+
+            let draftBadge = card.querySelector('.staf-draft-badge');
+            if (isDraft) {
+                card.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50/30');
+                if (!draftBadge && nameEl && nameEl.parentElement) {
+                    draftBadge = document.createElement('span');
+                    draftBadge.className = 'staf-draft-badge inline-block mt-0.5 text-[9px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-1.5 py-0.5 rounded-md';
+                    draftBadge.textContent = 'Belum Disimpan';
+                    nameEl.parentElement.appendChild(draftBadge);
+                }
+            } else {
+                card.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50/30');
+                if (draftBadge) draftBadge.remove();
+            }
         });
     }
 
-    async function simpanEditStafAjax(event) {
+    function simpanEditStafAjax(event) {
         event.preventDefault();
         siapkanHasilCropStaf();
 
-        const form = event.target;
-        const submitBtn = document.getElementById('btn-submit-edit-staf');
-        const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+        const stafId = document.getElementById('edit-staf-id')?.value || '';
+        const nama = (document.getElementById('edit-staf-nama')?.value || '').trim();
+        const role = (document.getElementById('edit-staf-role')?.value || '').trim();
+        const nip = (document.getElementById('edit-staf-nip')?.value || '').trim();
+        const croppedData = document.getElementById('edit-staf-cropped-data')?.value || '';
+        const removePhoto = Boolean(document.getElementById('edit-staf-remove-photo')?.checked);
+        const photoInput = document.getElementById('edit-staf-photo-input');
+        const photoFile = (photoInput && photoInput.files && photoInput.files[0]) ? photoInput.files[0] : null;
+        const previewImgSrc = document.getElementById('edit-staf-preview-img')?.getAttribute('src') || '';
 
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan...</span>';
+        if (!stafId || !nama) {
+            tampilToastStruktur('Nama wajib diisi.', true);
+            return false;
+        }
+
+        const previewPhoto = removePhoto ? '' : (croppedData || previewImgSrc);
+
+        window.pendingStrukturEdits[stafId] = {
+            staf_id: stafId,
+            nama: nama,
+            role: role,
+            nip: nip,
+            cropped_photo_data: croppedData,
+            remove_photo: removePhoto ? '1' : '0',
+            photoFile: croppedData ? null : photoFile,
+            previewPhoto: previewPhoto,
+        };
+
+        perbaruiKartuStrukturDom({
+            id: stafId,
+            nama: nama.toUpperCase(),
+            role: role,
+            nip: nip,
+            photo: previewPhoto,
+        }, true);
+
+        perbaruiBarDraftStruktur();
+        tutupModalEditStaf();
+        tampilToastStruktur(`Perubahan ${nama} masuk antrean. Klik "Simpan Semua Perubahan" setelah selesai edit.`);
+        return false;
+    }
+
+    async function simpanSemuaPerubahanStruktur() {
+        const entries = Object.values(window.pendingStrukturEdits || {});
+        if (!entries.length) return;
+
+        const btn = document.getElementById('btn-simpan-semua-struktur');
+        const origHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan Semua...</span>';
         }
 
         try {
-            const response = await fetch(form.action, {
+            const fd = new FormData();
+            fd.append('_token', '{{ csrf_token() }}');
+            entries.forEach((item, idx) => {
+                fd.append(`items[${idx}][staf_id]`, item.staf_id);
+                fd.append(`items[${idx}][nama]`, item.nama);
+                fd.append(`items[${idx}][role]`, item.role || '');
+                fd.append(`items[${idx}][nip]`, item.nip || '');
+                fd.append(`items[${idx}][remove_photo]`, item.remove_photo || '0');
+                if (item.cropped_photo_data) {
+                    fd.append(`items[${idx}][cropped_photo_data]`, item.cropped_photo_data);
+                } else if (item.photoFile) {
+                    fd.append(`items[${idx}][photo]`, item.photoFile);
+                }
+            });
+
+            const response = await fetch("{{ route('admin.profil.staf.batch') }}", {
                 method: 'POST',
-                body: new FormData(form),
+                body: fd,
                 headers: {
                     'X-Requested-With': 'XMLHttpRequest',
                     'Accept': 'application/json',
@@ -2356,23 +2477,21 @@
 
             const data = await response.json();
             if (!response.ok || !data.success) {
-                throw new Error(data.message || 'Gagal menyimpan perubahan.');
+                throw new Error(data.message || 'Gagal menyimpan semua perubahan.');
             }
 
-            if (data.staf) {
-                perbaruiKartuStrukturDom(data.staf);
-            }
-            tutupModalEditStaf();
-            tampilToastStruktur(data.message || 'Perubahan tersimpan.');
+            (data.items || []).forEach((staf) => perbaruiKartuStrukturDom(staf, false));
+            window.pendingStrukturEdits = {};
+            perbaruiBarDraftStruktur();
+            tampilToastStruktur(data.message || 'Semua perubahan berhasil disimpan.');
         } catch (err) {
-            tampilToastStruktur(err.message || 'Terjadi kendala saat menyimpan.', true);
+            tampilToastStruktur(err.message || 'Terjadi kendala saat menyimpan semua perubahan.', true);
         } finally {
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalHtml;
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
             }
         }
-        return false;
     }
 
     // Tambah dan Hapus Baris Misi Dinamis

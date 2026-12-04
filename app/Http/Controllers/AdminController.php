@@ -1477,23 +1477,99 @@ class AdminController extends Controller
             'remove_photo' => 'nullable|boolean',
         ]);
 
-        $stafId = $validated['staf_id'];
         $struktur = $this->getStrukturData();
-        $removePhoto = $request->boolean('remove_photo');
+        $saved = $this->applySingleStafUpdate(
+            $struktur,
+            $validated,
+            $request->file('photo'),
+            $request->boolean('remove_photo')
+        );
+        $this->saveStrukturData($struktur);
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => "Data staf / perangkat {$validated['nama']} berhasil diperbarui.",
+                'staf' => $saved,
+            ]);
+        }
+
+        return redirect()->route('admin.profil', ['tab' => 'tab-struktur'])
+            ->with('success', "Data staf / perangkat {$validated['nama']} berhasil diperbarui.");
+    }
+
+    /**
+     * Batch-update multiple staff or RT members in the organization structure at once.
+     */
+    public function updateStafBatch(Request $request): RedirectResponse|JsonResponse
+    {
+        $validated = $request->validate([
+            'items' => 'required|array|min:1',
+            'items.*.staf_id' => 'required|string',
+            'items.*.nama' => 'required|string|max:150',
+            'items.*.role' => 'nullable|string|max:150',
+            'items.*.nip' => 'nullable|string|max:150',
+            'items.*.photo' => 'nullable|image|mimes:jpg,jpeg,png|max:3072',
+            'items.*.cropped_photo_data' => 'nullable|string',
+            'items.*.remove_photo' => 'nullable|boolean',
+        ]);
+
+        $struktur = $this->getStrukturData();
+        $savedItems = [];
+
+        foreach ($validated['items'] as $idx => $item) {
+            $removeFlag = filter_var($item['remove_photo'] ?? false, FILTER_VALIDATE_BOOLEAN);
+            $savedItems[] = $this->applySingleStafUpdate(
+                $struktur,
+                $item,
+                $request->file("items.{$idx}.photo"),
+                $removeFlag
+            );
+        }
+
+        $this->saveStrukturData($struktur);
+        $count = count($savedItems);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => "Semua perubahan ({$count} data) berhasil disimpan.",
+                'items' => $savedItems,
+            ]);
+        }
+
+        return redirect()->route('admin.profil', ['tab' => 'tab-struktur'])
+            ->with('success', "Semua perubahan ({$count} data) berhasil disimpan.");
+    }
+
+    /**
+     * Apply a single staff/RT update to the structure array.
+     *
+     * @param  array<string, mixed>  $struktur
+     * @param  array<string, mixed>  $validated
+     * @return array<string, string>
+     */
+    private function applySingleStafUpdate(
+        array &$struktur,
+        array $validated,
+        ?\Illuminate\Http\UploadedFile $photoFile = null,
+        bool $removePhoto = false
+    ): array {
+        $stafId = (string) $validated['staf_id'];
         $photoUrl = null;
         $croppedData = $validated['cropped_photo_data'] ?? '';
+
         if (! $removePhoto && is_string($croppedData) && preg_match('/^data:image\/(png|jpeg|jpg|webp);base64,(.+)$/', $croppedData, $matches)) {
             $binary = base64_decode($matches[2], true);
             if ($binary !== false && strlen($binary) <= 3145728) {
                 $ext = $matches[1] === 'jpeg' ? 'jpg' : $matches[1];
                 $cropPath = 'staf/staf_crop_' . Str::random(12) . '.' . $ext;
-                \Illuminate\Support\Facades\Storage::disk('public')->put($cropPath, $binary);
+                Storage::disk('public')->put($cropPath, $binary);
                 $photoUrl = '/storage/' . $cropPath;
                 $removePhoto = false;
             }
-        } elseif ($request->hasFile('photo')) {
-            $path = $request->file('photo')->store('staf', 'public');
+        } elseif ($photoFile !== null) {
+            $path = $photoFile->store('staf', 'public');
             $photoUrl = '/storage/' . $path;
             $removePhoto = false;
         }
@@ -1504,7 +1580,7 @@ class AdminController extends Controller
             } elseif ($removePhoto) {
                 $oldPhoto = (string) ($target['photo'] ?? '');
                 if (str_starts_with($oldPhoto, '/storage/staf/')) {
-                    \Illuminate\Support\Facades\Storage::disk('public')->delete(substr($oldPhoto, strlen('/storage/')));
+                    Storage::disk('public')->delete(substr($oldPhoto, strlen('/storage/')));
                 }
                 $target['photo'] = '';
             }
@@ -1513,8 +1589,8 @@ class AdminController extends Controller
         $nipProvided = array_key_exists('nip', $validated);
         $nipValue = trim((string) ($validated['nip'] ?? ''));
         $updated = false;
+        $savedPhoto = $photoUrl ?? ($removePhoto ? '' : '');
 
-        // Check if Lurah
         if ($stafId === 'lurah') {
             $struktur['lurah']['name'] = strtoupper($validated['nama']);
             if ($nipProvided) {
@@ -1524,10 +1600,10 @@ class AdminController extends Controller
                 $struktur['lurah']['title'] = strtoupper($validated['role']);
             }
             $applyPhotoUpdate($struktur['lurah']);
+            $savedPhoto = (string) ($struktur['lurah']['photo'] ?? '');
             $updated = true;
         }
 
-        // Check if Seklur
         if (! $updated && $stafId === 'seklur') {
             $struktur['sekretariat']['seklur']['name'] = strtoupper($validated['nama']);
             if ($nipProvided) {
@@ -1537,10 +1613,10 @@ class AdminController extends Controller
                 $struktur['sekretariat']['seklur']['title'] = strtoupper($validated['role']);
             }
             $applyPhotoUpdate($struktur['sekretariat']['seklur']);
+            $savedPhoto = (string) ($struktur['sekretariat']['seklur']['photo'] ?? '');
             $updated = true;
         }
 
-        // Check if Operator
         if (! $updated && $stafId === 'op_seklur') {
             $struktur['sekretariat']['operator']['name'] = strtoupper($validated['nama']);
             if (! empty($validated['role'])) {
@@ -1550,10 +1626,10 @@ class AdminController extends Controller
                 $struktur['sekretariat']['operator']['nip'] = $nipValue;
             }
             $applyPhotoUpdate($struktur['sekretariat']['operator']);
+            $savedPhoto = (string) ($struktur['sekretariat']['operator']['photo'] ?? '');
             $updated = true;
         }
 
-        // Check Sekretariat Staff
         if (! $updated && isset($struktur['sekretariat']['staff'])) {
             foreach ($struktur['sekretariat']['staff'] as &$st) {
                 if (($st['id'] ?? '') === $stafId || ($st['name'] ?? '') === $stafId) {
@@ -1565,13 +1641,13 @@ class AdminController extends Controller
                         $st['nip'] = $nipValue;
                     }
                     $applyPhotoUpdate($st);
+                    $savedPhoto = (string) ($st['photo'] ?? '');
                     $updated = true;
                     break;
                 }
             }
         }
 
-        // Check Seksi Kasi and Staff
         if (! $updated && isset($struktur['seksi'])) {
             foreach ($struktur['seksi'] as &$seksi) {
                 if ($seksi['id'] === $stafId) {
@@ -1583,6 +1659,7 @@ class AdminController extends Controller
                         $seksi['title'] = strtoupper($validated['role']);
                     }
                     $applyPhotoUpdate($seksi['kasi']);
+                    $savedPhoto = (string) ($seksi['kasi']['photo'] ?? '');
                     $updated = true;
                     break;
                 }
@@ -1597,6 +1674,7 @@ class AdminController extends Controller
                                 $st['nip'] = $nipValue;
                             }
                             $applyPhotoUpdate($st);
+                            $savedPhoto = (string) ($st['photo'] ?? '');
                             $updated = true;
                             break 2;
                         }
@@ -1605,7 +1683,6 @@ class AdminController extends Controller
             }
         }
 
-        // Check Lingkungan Kaling and RTs
         if (! $updated && isset($struktur['lingkungan'])) {
             foreach ($struktur['lingkungan'] as &$lingk) {
                 if ($lingk['id'] === $stafId || ('kaling_' . $lingk['id']) === $stafId) {
@@ -1617,6 +1694,7 @@ class AdminController extends Controller
                         $lingk['title'] = strtoupper($validated['role']);
                     }
                     $applyPhotoUpdate($lingk['kaling']);
+                    $savedPhoto = (string) ($lingk['kaling']['photo'] ?? '');
                     $updated = true;
                     break;
                 }
@@ -1631,6 +1709,7 @@ class AdminController extends Controller
                                 $rt['nip'] = $nipValue;
                             }
                             $applyPhotoUpdate($rt);
+                            $savedPhoto = (string) ($rt['photo'] ?? '');
                             $updated = true;
                             break 2;
                         }
@@ -1639,49 +1718,13 @@ class AdminController extends Controller
             }
         }
 
-        $this->saveStrukturData($struktur);
-
-        $savedPhoto = $photoUrl ?? ($removePhoto ? '' : null);
-        if ($savedPhoto === null) {
-            // Find existing photo for updated node
-            if ($stafId === 'lurah') {
-                $savedPhoto = $struktur['lurah']['photo'] ?? '';
-            } elseif ($stafId === 'seklur') {
-                $savedPhoto = $struktur['sekretariat']['seklur']['photo'] ?? '';
-            } elseif ($stafId === 'op_seklur') {
-                $savedPhoto = $struktur['sekretariat']['operator']['photo'] ?? '';
-            } elseif (isset($struktur['lingkungan'])) {
-                foreach ($struktur['lingkungan'] as $lingk) {
-                    if ($lingk['id'] === $stafId || ('kaling_' . $lingk['id']) === $stafId) {
-                        $savedPhoto = $lingk['kaling']['photo'] ?? '';
-                        break;
-                    }
-                    foreach ($lingk['rts'] ?? [] as $rt) {
-                        if (($rt['id'] ?? '') === $stafId || ($rt['name'] ?? '') === $stafId) {
-                            $savedPhoto = $rt['photo'] ?? '';
-                            break 2;
-                        }
-                    }
-                }
-            }
-        }
-
-        if ($request->expectsJson()) {
-            return response()->json([
-                'success' => true,
-                'message' => "Data staf / perangkat {$validated['nama']} berhasil diperbarui.",
-                'staf' => [
-                    'id' => $stafId,
-                    'nama' => strtoupper($validated['nama']),
-                    'nip' => $nipValue,
-                    'role' => $validated['role'] ?? '',
-                    'photo' => $savedPhoto ?? '',
-                ],
-            ]);
-        }
-
-        return redirect()->route('admin.profil', ['tab' => 'tab-struktur'])
-            ->with('success', "Data staf / perangkat {$validated['nama']} berhasil diperbarui.");
+        return [
+            'id' => $stafId,
+            'nama' => strtoupper($validated['nama']),
+            'nip' => $nipValue,
+            'role' => (string) ($validated['role'] ?? ''),
+            'photo' => $savedPhoto,
+        ];
     }
 
     /**

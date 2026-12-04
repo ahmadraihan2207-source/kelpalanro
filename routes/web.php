@@ -112,6 +112,7 @@ Route::prefix('admin')->name('admin.')->middleware(['jwt.actor:admin', 'role:adm
     Route::post('/profil-kelurahan/geografis', [AdminController::class, 'updateGeografis'])->name('profil.geografis.update');
     Route::post('/profil-kelurahan/staf', [AdminController::class, 'storeStaf'])->name('profil.staf.store');
     Route::post('/profil-kelurahan/staf/update', [AdminController::class, 'updateStaf'])->name('profil.staf.update');
+    Route::post('/profil-kelurahan/staf/batch', [AdminController::class, 'updateStafBatch'])->name('profil.staf.batch');
     Route::delete('/profil-kelurahan/staf/{id}', [AdminController::class, 'deleteStaf'])->name('profil.staf.delete');
     Route::post('/profil-kelurahan/pejabat', [AdminController::class, 'updatePejabat'])->name('profil.pejabat.update');
     Route::post('/profil-kelurahan/signature', [AdminController::class, 'updateSignature'])->name('profil.signature.update');

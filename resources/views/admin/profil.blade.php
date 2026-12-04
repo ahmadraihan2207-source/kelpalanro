@@ -1656,32 +1656,44 @@
                     </div>
                 </div>
 
-                <!-- Interactive Cropper Box -->
-                <div id="edit-staf-cropper-box" class="hidden pt-3 border-t border-slate-200 space-y-2.5">
-                    <div class="flex items-center justify-between">
+                <!-- Interactive Cropper.js Box -->
+                <div id="edit-staf-cropper-box" class="hidden pt-3 border-t border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                            <i class="fa-solid fa-up-down-left-right text-sky-600"></i> Geser foto & atur zoom agar pas
+                            <i class="fa-solid fa-crop-simple text-sky-600"></i> Crop Foto (seret &amp; ubah ukuran kotak)
                         </span>
-                        <button type="button" onclick="resetCropperStaf()" class="text-[11px] font-bold text-sky-600 hover:text-sky-800">
-                            Reset Posisi
-                        </button>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onclick="aturRasioCropStaf(6/7, this)" class="staf-crop-ratio-btn px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-600 text-white border border-sky-600 transition">6:7</button>
+                            <button type="button" onclick="aturRasioCropStaf(1, this)" class="staf-crop-ratio-btn px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white text-slate-600 border border-slate-200 hover:border-sky-300 transition">1:1</button>
+                            <button type="button" onclick="aturRasioCropStaf(NaN, this)" class="staf-crop-ratio-btn px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white text-slate-600 border border-slate-200 hover:border-sky-300 transition">Bebas</button>
+                        </div>
                     </div>
-                    <div class="flex flex-col sm:flex-row items-center gap-4">
-                        <div id="edit-staf-crop-viewport" class="w-[150px] h-[175px] rounded-2xl border-2 border-sky-500 bg-slate-200 overflow-hidden relative cursor-grab active:cursor-grabbing select-none shrink-0 shadow-inner touch-none">
-                            <img id="edit-staf-crop-source" src="" alt="Crop Source" crossorigin="anonymous" draggable="false" class="absolute top-0 left-0 max-w-none pointer-events-none select-none">
+
+                    <div class="w-full h-64 sm:h-72 rounded-2xl border-2 border-sky-500 bg-slate-900 overflow-hidden relative">
+                        <img id="edit-staf-crop-source" src="" alt="Crop Source" crossorigin="anonymous" class="block max-w-full">
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="aksiCropStaf('zoomOut')" title="Perkecil" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:border-sky-300 text-slate-700 hover:text-sky-600 flex items-center justify-center transition">
+                                <i class="fa-solid fa-magnifying-glass-minus text-xs"></i>
+                            </button>
+                            <button type="button" onclick="aksiCropStaf('zoomIn')" title="Perbesar" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:border-sky-300 text-slate-700 hover:text-sky-600 flex items-center justify-center transition">
+                                <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
+                            </button>
+                            <button type="button" onclick="aksiCropStaf('rotateLeft')" title="Putar Kiri 90°" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:border-sky-300 text-slate-700 hover:text-sky-600 flex items-center justify-center transition">
+                                <i class="fa-solid fa-rotate-left text-xs"></i>
+                            </button>
+                            <button type="button" onclick="aksiCropStaf('rotateRight')" title="Putar Kanan 90°" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:border-sky-300 text-slate-700 hover:text-sky-600 flex items-center justify-center transition">
+                                <i class="fa-solid fa-rotate-right text-xs"></i>
+                            </button>
+                            <button type="button" onclick="resetCropperStaf()" title="Reset Crop" class="px-2.5 h-8 rounded-xl bg-white border border-slate-200 hover:border-sky-300 text-slate-600 hover:text-sky-700 font-bold text-[11px] transition">
+                                Reset
+                            </button>
                         </div>
-                        <div class="flex-1 w-full space-y-2">
-                            <div>
-                                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1">
-                                    <span>Zoom</span>
-                                    <span id="edit-staf-zoom-label">1.0x</span>
-                                </div>
-                                <input type="range" id="edit-staf-crop-zoom" min="1" max="2.5" step="0.05" value="1" oninput="aturZoomCropStaf(this.value)" class="w-full accent-sky-600 cursor-pointer">
-                            </div>
-                            <p class="text-[10px] text-slate-500 leading-relaxed">
-                                Seret foto di kotak pratinjau untuk mengatur posisi wajah/badan agar tidak terpotong saat disimpan.
-                            </p>
-                        </div>
+                        <button type="button" onclick="terapkanPreviewCropStaf()" class="inline-flex items-center gap-1.5 px-3 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-xs transition">
+                            <i class="fa-solid fa-check"></i> Terapkan Crop
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1731,6 +1743,8 @@
     </div>
 </div>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
 <style>
 #lemonade-signature-pad-tapem canvas,
 #lemonade-signature-pad-lurah canvas {
@@ -2027,18 +2041,20 @@
         document.getElementById('modal-tambah-staf').classList.add('hidden');
     }
 
+    let stafCropperInstance = null;
     const stafCropState = {
         active: false,
         dirty: false,
-        zoom: 1,
-        offsetX: 0,
-        offsetY: 0,
-        baseW: 150,
-        baseH: 175,
-        dragging: false,
-        startX: 0,
-        startY: 0,
+        originalSrc: '',
+        aspectRatio: 6 / 7,
     };
+
+    function hancurkanCropperStaf() {
+        if (stafCropperInstance) {
+            stafCropperInstance.destroy();
+            stafCropperInstance = null;
+        }
+    }
 
     // Modal Edit Universal untuk Staf, RT, Kaling, Seklur, Operator, Kasi
     function bukaModalEditStaf(id, nama, role, photo, nip = '') {
@@ -2054,12 +2070,14 @@
         const cropBox = document.getElementById('edit-staf-cropper-box');
         const btnCrop = document.getElementById('btn-toggle-crop-staf');
 
+        hancurkanCropperStaf();
         if (removeCheckbox) removeCheckbox.checked = false;
         if (photoInput) photoInput.value = '';
         if (croppedInput) croppedInput.value = '';
         if (cropBox) cropBox.classList.add('hidden');
         stafCropState.active = false;
         stafCropState.dirty = false;
+        stafCropState.originalSrc = photo || '';
 
         const imgEl = document.getElementById('edit-staf-preview-img');
         const emptyEl = document.getElementById('edit-staf-preview-empty');
@@ -2091,6 +2109,7 @@
                 const imgEl = document.getElementById('edit-staf-preview-img');
                 imgEl.src = e.target.result;
                 imgEl.classList.remove('hidden');
+                stafCropState.originalSrc = e.target.result;
                 document.getElementById('edit-staf-preview-empty')?.classList.add('hidden');
                 document.getElementById('btn-toggle-crop-staf')?.classList.remove('hidden');
                 muatGambarKeCropperStaf(e.target.result, true);
@@ -2102,155 +2121,126 @@
     function toggleCropperStaf() {
         const box = document.getElementById('edit-staf-cropper-box');
         const imgEl = document.getElementById('edit-staf-preview-img');
-        if (!box || !imgEl || !imgEl.getAttribute('src')) return;
+        const src = stafCropState.originalSrc || (imgEl ? imgEl.getAttribute('src') : '');
+        if (!box || !src) return;
 
         if (box.classList.contains('hidden')) {
-            muatGambarKeCropperStaf(imgEl.src, true);
+            muatGambarKeCropperStaf(src, true);
         } else {
             box.classList.add('hidden');
             stafCropState.active = false;
+            hancurkanCropperStaf();
         }
     }
 
     function muatGambarKeCropperStaf(src, openBox = true) {
         const box = document.getElementById('edit-staf-cropper-box');
         const cropImg = document.getElementById('edit-staf-crop-source');
-        if (!cropImg) return;
+        if (!cropImg || !box) return;
+
+        hancurkanCropperStaf();
+        if (openBox) {
+            box.classList.remove('hidden');
+            stafCropState.active = true;
+        }
 
         cropImg.onload = function() {
-            const vpW = 150;
-            const vpH = 175;
-            const natW = cropImg.naturalWidth || vpW;
-            const natH = cropImg.naturalHeight || vpH;
-            const scale = Math.max(vpW / natW, vpH / natH);
-            stafCropState.baseW = natW * scale;
-            stafCropState.baseH = natH * scale;
-            resetCropperStaf(false);
-            if (openBox && box) {
-                box.classList.remove('hidden');
-                stafCropState.active = true;
-            }
+            hancurkanCropperStaf();
+            if (typeof Cropper === 'undefined') return;
+            stafCropperInstance = new Cropper(cropImg, {
+                aspectRatio: stafCropState.aspectRatio,
+                viewMode: 1,
+                dragMode: 'move',
+                autoCropArea: 0.9,
+                restore: false,
+                guides: true,
+                center: true,
+                highlight: false,
+                cropBoxMovable: true,
+                cropBoxResizable: true,
+                toggleDragModeOnDblclick: false,
+                crop() {
+                    stafCropState.dirty = true;
+                },
+            });
         };
         cropImg.src = src;
     }
 
-    function resetCropperStaf(markDirty = true) {
-        stafCropState.zoom = 1;
-        const vpW = 150;
-        const vpH = 175;
-        stafCropState.offsetX = (vpW - stafCropState.baseW) / 2;
-        stafCropState.offsetY = Math.min(0, (vpH - stafCropState.baseH) / 4);
-        const zoomInput = document.getElementById('edit-staf-crop-zoom');
-        if (zoomInput) zoomInput.value = '1';
-        const zoomLabel = document.getElementById('edit-staf-zoom-label');
-        if (zoomLabel) zoomLabel.innerText = '1.0x';
-        if (markDirty) stafCropState.dirty = true;
-        renderCropperStaf();
-    }
-
-    function aturZoomCropStaf(val) {
-        const newZoom = parseFloat(val) || 1;
-        const vpW = 150;
-        const vpH = 175;
-        const prevW = stafCropState.baseW * stafCropState.zoom;
-        const prevH = stafCropState.baseH * stafCropState.zoom;
-        const cx = (vpW / 2 - stafCropState.offsetX) / prevW;
-        const cy = (vpH / 2 - stafCropState.offsetY) / prevH;
-
-        stafCropState.zoom = newZoom;
-        const nextW = stafCropState.baseW * newZoom;
-        const nextH = stafCropState.baseH * newZoom;
-        stafCropState.offsetX = vpW / 2 - cx * nextW;
-        stafCropState.offsetY = vpH / 2 - cy * nextH;
-        stafCropState.dirty = true;
-
-        const zoomLabel = document.getElementById('edit-staf-zoom-label');
-        if (zoomLabel) zoomLabel.innerText = newZoom.toFixed(2).replace(/\.00$/, '.0') + 'x';
-        renderCropperStaf();
-    }
-
-    function renderCropperStaf() {
-        const cropImg = document.getElementById('edit-staf-crop-source');
-        if (!cropImg) return;
-        const vpW = 150;
-        const vpH = 175;
-        const curW = stafCropState.baseW * stafCropState.zoom;
-        const curH = stafCropState.baseH * stafCropState.zoom;
-
-        // Clamp so image always covers the viewport
-        stafCropState.offsetX = Math.min(0, Math.max(vpW - curW, stafCropState.offsetX));
-        stafCropState.offsetY = Math.min(0, Math.max(vpH - curH, stafCropState.offsetY));
-
-        cropImg.style.width = curW + 'px';
-        cropImg.style.height = curH + 'px';
-        cropImg.style.left = stafCropState.offsetX + 'px';
-        cropImg.style.top = stafCropState.offsetY + 'px';
-    }
-
-    (function initCropperDrag() {
-        const vp = document.getElementById('edit-staf-crop-viewport');
-        if (!vp) return;
-        const onStart = (x, y) => {
-            stafCropState.dragging = true;
-            stafCropState.startX = x - stafCropState.offsetX;
-            stafCropState.startY = y - stafCropState.offsetY;
-        };
-        const onMove = (x, y) => {
-            if (!stafCropState.dragging) return;
-            stafCropState.offsetX = x - stafCropState.startX;
-            stafCropState.offsetY = y - stafCropState.startY;
+    function aturRasioCropStaf(ratio, btn) {
+        stafCropState.aspectRatio = ratio;
+        document.querySelectorAll('.staf-crop-ratio-btn').forEach((el) => {
+            el.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+            el.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+        });
+        if (btn) {
+            btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+            btn.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+        }
+        if (stafCropperInstance) {
+            stafCropperInstance.setAspectRatio(ratio);
             stafCropState.dirty = true;
-            renderCropperStaf();
-        };
-        const onEnd = () => { stafCropState.dragging = false; };
+        }
+    }
 
-        vp.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
-        window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-        window.addEventListener('mouseup', onEnd);
+    function aksiCropStaf(aksi) {
+        if (!stafCropperInstance) return;
+        stafCropState.dirty = true;
+        if (aksi === 'zoomIn') stafCropperInstance.zoom(0.1);
+        else if (aksi === 'zoomOut') stafCropperInstance.zoom(-0.1);
+        else if (aksi === 'rotateLeft') stafCropperInstance.rotate(-90);
+        else if (aksi === 'rotateRight') stafCropperInstance.rotate(90);
+    }
 
-        vp.addEventListener('touchstart', (e) => {
-            if (e.touches[0]) onStart(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-        window.addEventListener('touchmove', (e) => {
-            if (stafCropState.dragging && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-        window.addEventListener('touchend', onEnd);
-    })();
+    function resetCropperStaf() {
+        if (stafCropperInstance) {
+            stafCropperInstance.reset();
+            stafCropState.dirty = true;
+        }
+    }
+
+    function ambilDataUrlCropStaf() {
+        if (!stafCropperInstance) return '';
+        try {
+            const canvas = stafCropperInstance.getCroppedCanvas({
+                maxWidth: 800,
+                maxHeight: 900,
+                imageSmoothingEnabled: true,
+                imageSmoothingQuality: 'high',
+            });
+            return canvas ? canvas.toDataURL('image/jpeg', 0.92) : '';
+        } catch (err) {
+            return '';
+        }
+    }
+
+    function terapkanPreviewCropStaf() {
+        const dataUrl = ambilDataUrlCropStaf();
+        if (!dataUrl) return;
+        const imgEl = document.getElementById('edit-staf-preview-img');
+        const croppedInput = document.getElementById('edit-staf-cropped-data');
+        const labelEl = document.getElementById('edit-staf-preview-label');
+        if (imgEl) imgEl.src = dataUrl;
+        if (croppedInput) croppedInput.value = dataUrl;
+        if (labelEl) labelEl.innerText = 'Hasil crop siap disimpan';
+        stafCropState.dirty = true;
+    }
 
     function siapkanHasilCropStaf() {
         const croppedInput = document.getElementById('edit-staf-cropped-data');
         const removeCheckbox = document.getElementById('edit-staf-remove-photo');
-        const cropImg = document.getElementById('edit-staf-crop-source');
 
         if (!croppedInput) return;
-        if (removeCheckbox?.checked || !stafCropState.dirty || !cropImg || !cropImg.src || !cropImg.complete) {
+        if (removeCheckbox?.checked) {
             croppedInput.value = '';
             return;
         }
 
-        try {
-            const outW = 480;
-            const outH = 560;
-            const vpW = 150;
-            const vpH = 175;
-            const curW = stafCropState.baseW * stafCropState.zoom;
-            const curH = stafCropState.baseH * stafCropState.zoom;
-            const scaleX = cropImg.naturalWidth / curW;
-            const scaleY = cropImg.naturalHeight / curH;
-
-            const sx = Math.max(0, -stafCropState.offsetX * scaleX);
-            const sy = Math.max(0, -stafCropState.offsetY * scaleY);
-            const sw = Math.min(cropImg.naturalWidth - sx, vpW * scaleX);
-            const sh = Math.min(cropImg.naturalHeight - sy, vpH * scaleY);
-
-            const canvas = document.createElement('canvas');
-            canvas.width = outW;
-            canvas.height = outH;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(cropImg, sx, sy, sw, sh, 0, 0, outW, outH);
-            croppedInput.value = canvas.toDataURL('image/jpeg', 0.92);
-        } catch (err) {
-            croppedInput.value = '';
+        if (stafCropperInstance && stafCropState.dirty) {
+            const dataUrl = ambilDataUrlCropStaf();
+            if (dataUrl) {
+                croppedInput.value = dataUrl;
+            }
         }
     }
 
@@ -2259,9 +2249,14 @@
         const emptyEl = document.getElementById('edit-staf-preview-empty');
         const labelEl = document.getElementById('edit-staf-preview-label');
         const photoInput = document.getElementById('edit-staf-photo-input');
+        const croppedInput = document.getElementById('edit-staf-cropped-data');
+        const cropBox = document.getElementById('edit-staf-cropper-box');
 
         if (isChecked) {
             if (photoInput) photoInput.value = '';
+            if (croppedInput) croppedInput.value = '';
+            if (cropBox) cropBox.classList.add('hidden');
+            hancurkanCropperStaf();
             imgEl.classList.add('hidden');
             if (emptyEl) emptyEl.classList.remove('hidden');
             if (labelEl) labelEl.innerText = 'Akan disimpan tanpa foto profil';
@@ -2273,6 +2268,7 @@
     }
 
     function tutupModalEditStaf() {
+        hancurkanCropperStaf();
         document.getElementById('modal-edit-staf').classList.add('hidden');
     }
 

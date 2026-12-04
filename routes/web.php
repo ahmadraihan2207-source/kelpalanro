@@ -32,6 +32,7 @@ Route::post('/pengaduan-warga', [PengaduanController::class, 'store'])->name('pe
 Route::get('/kabar-berita', [BeritaController::class, 'index'])->name('berita');
 Route::get('/kabar-berita/{id}', [BeritaController::class, 'show'])->name('berita.detail_public');
 Route::post('/kabar-berita', [BeritaController::class, 'store'])->name('berita.store')->middleware(['jwt.actor:admin', 'role:admin']);
+Route::view('/developer', 'developer')->name('developer');
 
 /*
 |--------------------------------------------------------------------------

@@ -180,11 +180,11 @@
                 <div class="relative bg-gradient-to-b from-slate-900 to-sky-950 rounded-3xl p-5 sm:p-8 overflow-hidden select-none">
                     <!-- Stage 3D Coverflow -->
                     <div id="galeri-3d-stage"
-                         class="relative h-72 sm:h-80 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
-                         style="perspective: 1100px;">
+                         class="relative h-72 sm:h-80 md:h-96 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
+                         style="perspective: 1200px;">
 
                         <!-- Slide 1 -->
-                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
                              data-index="0">
                             <div class="w-full h-full bg-gradient-to-br from-sky-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
                                 <i class="fa-regular fa-image text-4xl mb-2 text-sky-300"></i>
@@ -197,7 +197,7 @@
                         </div>
 
                         <!-- Slide 2 -->
-                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
                              data-index="1">
                             <div class="w-full h-full bg-gradient-to-br from-emerald-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
                                 <i class="fa-regular fa-image text-4xl mb-2 text-emerald-300"></i>
@@ -210,7 +210,7 @@
                         </div>
 
                         <!-- Slide 3 -->
-                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
                              data-index="2">
                             <div class="w-full h-full bg-gradient-to-br from-indigo-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
                                 <i class="fa-regular fa-image text-4xl mb-2 text-indigo-300"></i>
@@ -223,7 +223,7 @@
                         </div>
 
                         <!-- Slide 4 -->
-                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
                              data-index="3">
                             <div class="w-full h-full bg-gradient-to-br from-amber-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
                                 <i class="fa-regular fa-image text-4xl mb-2 text-amber-300"></i>
@@ -236,7 +236,7 @@
                         </div>
 
                         <!-- Slide 5 -->
-                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                        <div class="galeri-3d-slide absolute w-[280px] sm:w-[440px] md:w-[520px] h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
                              data-index="4">
                             <div class="w-full h-full bg-gradient-to-br from-rose-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
                                 <i class="fa-regular fa-image text-4xl mb-2 text-rose-300"></i>
@@ -342,6 +342,9 @@
         const total = slides.length;
 
         function render() {
+            const sideShift = window.innerWidth < 640 ? 185 : (window.innerWidth < 768 ? 270 : 320);
+            const farShift = sideShift + 140;
+
             slides.forEach((slide, i) => {
                 let offset = i - active;
                 if (offset > total / 2) offset -= total;
@@ -354,12 +357,12 @@
                     slide.style.zIndex = '30';
                 } else if (abs === 1) {
                     const dir = offset > 0 ? 1 : -1;
-                    slide.style.transform = `translateX(${dir * 185}px) translateZ(-60px) rotateY(${-dir * 26}deg) scale(0.84)`;
+                    slide.style.transform = `translateX(${dir * sideShift}px) translateZ(-60px) rotateY(${-dir * 26}deg) scale(0.84)`;
                     slide.style.opacity = '0.78';
                     slide.style.zIndex = '20';
                 } else {
                     const dir = offset > 0 ? 1 : -1;
-                    slide.style.transform = `translateX(${dir * 310}px) translateZ(-160px) rotateY(${-dir * 38}deg) scale(0.68)`;
+                    slide.style.transform = `translateX(${dir * farShift}px) translateZ(-160px) rotateY(${-dir * 38}deg) scale(0.68)`;
                     slide.style.opacity = '0';
                     slide.style.zIndex = '10';
                 }
@@ -375,6 +378,8 @@
                 }
             });
         }
+
+        window.addEventListener('resize', render);
 
         function startAuto() {
             if (autoTimer) clearInterval(autoTimer);

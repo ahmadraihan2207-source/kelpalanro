@@ -290,10 +290,10 @@
                         </div>
 
                         <!-- Foto Lurah Frame -->
-                        <div class="relative w-full h-80 sm:h-96 rounded-2xl bg-gradient-to-b from-slate-100 to-sky-50/50 border border-sky-100 overflow-hidden shadow-2xs">
+                        <div class="relative w-full h-80 sm:h-96 rounded-2xl bg-white border border-sky-100 overflow-hidden shadow-2xs">
                             <img src="{{ !empty($profilData['sambutan']['foto']) ? $profilData['sambutan']['foto'] : (!empty($struktur['lurah']['photo']) ? $struktur['lurah']['photo'] : asset('images/lurah.jpg')) }}" 
                                  alt="{{ $profilData['sambutan']['nama'] ?? ($struktur['lurah']['name'] ?? 'Khaerul Ihwan, S.Kom., M.AP.') }} - Lurah Palanro" 
-                                 class="w-full h-full object-cover object-[50%_80%] group-hover:scale-105 transition duration-500">
+                                 class="w-full h-full object-contain object-top pt-2 pb-14 group-hover:scale-105 transition duration-500">
                             
                             <!-- Bottom Overlay Ribbon -->
                             <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-slate-900/85 backdrop-blur-xs text-white py-1.5 px-3 rounded-xl text-center border border-white/10 shadow-xs">

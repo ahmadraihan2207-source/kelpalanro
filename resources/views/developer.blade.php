@@ -39,75 +39,12 @@
         </div>
     </section>
 
-    <!-- TENTANG PROGRAM & TEKNOLOGI -->
+    <!-- STRUKTUR TIM & GALERI 3D -->
     <section class="py-12 sm:py-16 bg-white border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between" data-aos="fade-up">
-                    <div>
-                        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 mb-3">
-                            <i class="fa-solid fa-laptop-code"></i>
-                            <span>Transformasi Layanan Publik</span>
-                        </div>
-                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                            Digitalisasi Administrasi &amp; Transparansi Wilayah
-                        </h2>
-                        <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Sistem ini dibangun untuk mempermudah warga Kelurahan Palanro dalam mengajukan surat keterangan secara mandiri, menyampaikan pengaduan masyarakat, memantau berita resmi kelurahan, serta mengakses informasi profil dan statistik kependudukan secara terbuka.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-5 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                        <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
-                            <i class="fa-solid fa-file-signature text-sky-600 text-lg mb-1"></i>
-                            <span class="text-[11px] font-bold text-slate-800 block">Surat Mandiri</span>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
-                            <i class="fa-solid fa-bullhorn text-emerald-600 text-lg mb-1"></i>
-                            <span class="text-[11px] font-bold text-slate-800 block">Pengaduan Warga</span>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
-                            <i class="fa-solid fa-chart-pie text-amber-600 text-lg mb-1"></i>
-                            <span class="text-[11px] font-bold text-slate-800 block">Statistik Wilayah</span>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
-                            <i class="fa-brands fa-whatsapp text-green-600 text-lg mb-1"></i>
-                            <span class="text-[11px] font-bold text-slate-800 block">Notifikasi WA</span>
-                        </div>
-                    </div>
-                </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
 
-                <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-sky-950 text-white flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300 block mb-2">
-                            Identitas Pengembang
-                        </span>
-                        <h3 class="text-xl font-black text-white leading-snug">
-                            KKNT UNDIPA Makassar 2026
-                        </h3>
-                        <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-                            Universitas Dipa Makassar &mdash; Program Pengabdian Masyarakat &amp; Inovasi Teknologi Informasi Kelurahan Palanro.
-                        </p>
-                    </div>
-
-                    <div class="mt-6 space-y-2.5 text-xs">
-                        <div class="flex items-center justify-between py-2 border-b border-white/10">
-                            <span class="text-slate-300">Lokasi Pengabdian</span>
-                            <span class="font-bold text-white">Kelurahan Palanro, Barru</span>
-                        </div>
-                        <div class="flex items-center justify-between py-2 border-b border-white/10">
-                            <span class="text-slate-300">Tahun Pelaksanaan</span>
-                            <span class="font-bold text-sky-300">2026</span>
-                        </div>
-                        <div class="flex items-center justify-between py-2">
-                            <span class="text-slate-300">Teknologi Utama</span>
-                            <span class="font-bold text-emerald-300">Laravel, Tailwind CSS, MySQL</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- BAGAN STRUKTUR TIM PENGEMBANG (STATIS - 8 ORANG) -->
-            <div class="pt-6 border-t border-slate-200" data-aos="fade-up">
+            <!-- BAGAN STRUKTUR TIM PENGEMBANG (STATIS - 8 ORANG, FORMASI 3-3-2) -->
+            <div data-aos="fade-up">
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <div class="inline-flex items-center space-x-2 text-xs font-bold text-sky-700 uppercase tracking-wider bg-sky-50 px-3.5 py-1 rounded-full border border-sky-200 mb-2">
                         <i class="fa-solid fa-sitemap text-xs text-sky-600"></i>
@@ -117,47 +54,38 @@
                         Bagan Struktur KKNT UNDIPA Makassar 2026
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-2">
-                        Susunan pengurus dan anggota tim Kuliah Kerja Nyata Tematik (8 orang) Kelurahan Palanro.
+                        Susunan anggota tim Kuliah Kerja Nyata Tematik Kelurahan Palanro.
                     </p>
                 </div>
 
-                <!-- Bagan Formasi 3 - 3 - 2 (Statis 8 Orang, Nama Saja + Garis Struktur) -->
+                <!-- Bagan Formasi 3 - 3 - 2 (Statis 8 Orang, Placeholder Foto + Nama + Garis Struktur) -->
                 <div class="bg-gradient-to-b from-sky-50/40 via-white to-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-8">
                     <div class="flex flex-col items-center">
 
-                        <!-- Garis Atas ke Baris 1 -->
-                        <div class="hidden sm:block w-full max-w-2xl h-0.5 bg-slate-300"></div>
-
                         <!-- Baris 1: 3 Orang -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
-                            <div class="flex flex-col items-center">
-                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center text-lg font-black mb-3">
-                                        1
-                                    </div>
-                                    <h3 class="text-sm font-black text-slate-900">Ahmad Raihan</h3>
+                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                    <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider">Foto 1</span>
                                 </div>
+                                <h3 class="text-sm font-black text-slate-900">Ahmad Raihan</h3>
                             </div>
 
-                            <div class="flex flex-col items-center">
-                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-lg font-black mb-3">
-                                        2
-                                    </div>
-                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 2</h3>
+                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                    <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider">Foto 2</span>
                                 </div>
+                                <h3 class="text-sm font-black text-slate-900">Nama Anggota 2</h3>
                             </div>
 
-                            <div class="flex flex-col items-center">
-                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-lg font-black mb-3">
-                                        3
-                                    </div>
-                                    <h3 class="text-sm font-black text-slate-900">Nama Anggota 3</h3>
+                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
+                                <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                    <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider">Foto 3</span>
                                 </div>
+                                <h3 class="text-sm font-black text-slate-900">Nama Anggota 3</h3>
                             </div>
                         </div>
 
@@ -170,8 +98,9 @@
                             <div class="flex flex-col items-center">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
                                 <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center text-lg font-black mb-3">
-                                        4
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 4</span>
                                     </div>
                                     <h3 class="text-sm font-black text-slate-900">Nama Anggota 4</h3>
                                 </div>
@@ -180,8 +109,9 @@
                             <div class="flex flex-col items-center">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
                                 <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center text-lg font-black mb-3">
-                                        5
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 5</span>
                                     </div>
                                     <h3 class="text-sm font-black text-slate-900">Nama Anggota 5</h3>
                                 </div>
@@ -190,8 +120,9 @@
                             <div class="flex flex-col items-center">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
                                 <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-lg font-black mb-3">
-                                        6
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 6</span>
                                     </div>
                                     <h3 class="text-sm font-black text-slate-900">Nama Anggota 6</h3>
                                 </div>
@@ -207,8 +138,9 @@
                             <div class="flex flex-col items-center">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
                                 <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-lg font-black mb-3">
-                                        7
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 7</span>
                                     </div>
                                     <h3 class="text-sm font-black text-slate-900">Nama Anggota 7</h3>
                                 </div>
@@ -217,14 +149,121 @@
                             <div class="flex flex-col items-center">
                                 <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
                                 <div class="w-full bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs text-center">
-                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center text-lg font-black mb-3">
-                                        8
+                                    <div class="w-24 h-28 mx-auto rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center mb-3">
+                                        <i class="fa-solid fa-user text-2xl mb-1"></i>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider">Foto 8</span>
                                     </div>
                                     <h3 class="text-sm font-black text-slate-900">Nama Anggota 8</h3>
                                 </div>
                             </div>
                         </div>
 
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3D GALERI KEGIATAN -->
+            <div id="galeri-3d-section" class="pt-6 border-t border-slate-200" data-aos="fade-up">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <div class="inline-flex items-center space-x-2 text-xs font-bold text-sky-700 uppercase tracking-wider bg-sky-50 px-3.5 py-1 rounded-full border border-sky-200 mb-2">
+                        <i class="fa-solid fa-images text-xs text-sky-600"></i>
+                        <span>Dokumentasi Kegiatan</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Galeri KKNT UNDIPA Makassar 2026
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2">
+                        Geser ke kiri/kanan atau gunakan tombol navigasi untuk melihat galeri dokumentasi kegiatan.
+                    </p>
+                </div>
+
+                <div class="relative bg-gradient-to-b from-slate-900 to-sky-950 rounded-3xl p-5 sm:p-8 overflow-hidden select-none">
+                    <!-- Stage 3D Coverflow -->
+                    <div id="galeri-3d-stage"
+                         class="relative h-72 sm:h-80 w-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
+                         style="perspective: 1100px;">
+
+                        <!-- Slide 1 -->
+                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                             data-index="0">
+                            <div class="w-full h-full bg-gradient-to-br from-sky-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
+                                <i class="fa-regular fa-image text-4xl mb-2 text-sky-300"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 1</span>
+                            </div>
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
+                                <span class="text-xs font-extrabold block">Penerimaan Mahasiswa KKNT</span>
+                                <span class="text-[10px] text-sky-300">Kantor Kelurahan Palanro</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                             data-index="1">
+                            <div class="w-full h-full bg-gradient-to-br from-emerald-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
+                                <i class="fa-regular fa-image text-4xl mb-2 text-emerald-300"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 2</span>
+                            </div>
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
+                                <span class="text-xs font-extrabold block">Perancangan Sistem Layanan</span>
+                                <span class="text-[10px] text-emerald-300">Pengembangan Website Kelurahan</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                             data-index="2">
+                            <div class="w-full h-full bg-gradient-to-br from-indigo-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
+                                <i class="fa-regular fa-image text-4xl mb-2 text-indigo-300"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 3</span>
+                            </div>
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
+                                <span class="text-xs font-extrabold block">Pelatihan Perangkat Kelurahan</span>
+                                <span class="text-[10px] text-indigo-300">Pengelolaan Panel Admin</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                             data-index="3">
+                            <div class="w-full h-full bg-gradient-to-br from-amber-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
+                                <i class="fa-regular fa-image text-4xl mb-2 text-amber-300"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 4</span>
+                            </div>
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
+                                <span class="text-xs font-extrabold block">Sosialisasi Layanan Digital</span>
+                                <span class="text-[10px] text-amber-300">Bersama Warga Kelurahan Palanro</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 5 -->
+                        <div class="galeri-3d-slide absolute w-64 sm:w-80 h-60 sm:h-68 rounded-2xl overflow-hidden bg-slate-800 border border-white/15 shadow-2xl transition-all duration-500 ease-out"
+                             data-index="4">
+                            <div class="w-full h-full bg-gradient-to-br from-rose-800 to-slate-900 flex flex-col items-center justify-center text-white/70 p-4">
+                                <i class="fa-regular fa-image text-4xl mb-2 text-rose-300"></i>
+                                <span class="text-xs font-bold uppercase tracking-wider">Foto Galeri 5</span>
+                            </div>
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent p-3.5 text-white">
+                                <span class="text-xs font-extrabold block">Dokumentasi Tim KKNT</span>
+                                <span class="text-[10px] text-rose-300">KKNT UNDIPA Makassar 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Navigasi Slide 3D -->
+                    <div class="mt-4 flex items-center justify-center gap-3">
+                        <button type="button" onclick="geserGaleri3D(-1)" aria-label="Slide Sebelumnya" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center justify-center transition cursor-pointer">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <div class="flex items-center gap-1.5" id="galeri-3d-dots">
+                            <button type="button" onclick="setGaleri3D(0)" class="galeri-dot w-6 h-2 rounded-full bg-sky-400 transition-all cursor-pointer"></button>
+                            <button type="button" onclick="setGaleri3D(1)" class="galeri-dot w-2 h-2 rounded-full bg-white/30 transition-all cursor-pointer"></button>
+                            <button type="button" onclick="setGaleri3D(2)" class="galeri-dot w-2 h-2 rounded-full bg-white/30 transition-all cursor-pointer"></button>
+                            <button type="button" onclick="setGaleri3D(3)" class="galeri-dot w-2 h-2 rounded-full bg-white/30 transition-all cursor-pointer"></button>
+                            <button type="button" onclick="setGaleri3D(4)" class="galeri-dot w-2 h-2 rounded-full bg-white/30 transition-all cursor-pointer"></button>
+                        </div>
+                        <button type="button" onclick="geserGaleri3D(1)" aria-label="Slide Berikutnya" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center justify-center transition cursor-pointer">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -287,3 +326,100 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+<script>
+    (function initGaleri3DCoverflow() {
+        const stage = document.getElementById('galeri-3d-stage');
+        const slides = Array.from(document.querySelectorAll('.galeri-3d-slide'));
+        const dots = Array.from(document.querySelectorAll('.galeri-dot'));
+        if (!stage || !slides.length) return;
+
+        let active = 0;
+        let autoTimer = null;
+        let startX = 0;
+        let isDragging = false;
+        const total = slides.length;
+
+        function render() {
+            slides.forEach((slide, i) => {
+                let offset = i - active;
+                if (offset > total / 2) offset -= total;
+                if (offset < -total / 2) offset += total;
+
+                const abs = Math.abs(offset);
+                if (abs === 0) {
+                    slide.style.transform = 'translateX(0px) translateZ(60px) rotateY(0deg) scale(1)';
+                    slide.style.opacity = '1';
+                    slide.style.zIndex = '30';
+                } else if (abs === 1) {
+                    const dir = offset > 0 ? 1 : -1;
+                    slide.style.transform = `translateX(${dir * 185}px) translateZ(-60px) rotateY(${-dir * 26}deg) scale(0.84)`;
+                    slide.style.opacity = '0.78';
+                    slide.style.zIndex = '20';
+                } else {
+                    const dir = offset > 0 ? 1 : -1;
+                    slide.style.transform = `translateX(${dir * 310}px) translateZ(-160px) rotateY(${-dir * 38}deg) scale(0.68)`;
+                    slide.style.opacity = '0';
+                    slide.style.zIndex = '10';
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === active) {
+                    dot.classList.remove('w-2', 'bg-white/30');
+                    dot.classList.add('w-6', 'bg-sky-400');
+                } else {
+                    dot.classList.remove('w-6', 'bg-sky-400');
+                    dot.classList.add('w-2', 'bg-white/30');
+                }
+            });
+        }
+
+        function startAuto() {
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(() => {
+                active = (active + 1) % total;
+                render();
+            }, 3500);
+        }
+
+        window.geserGaleri3D = function(step) {
+            active = (active + step + total) % total;
+            render();
+            startAuto();
+        };
+
+        window.setGaleri3D = function(idx) {
+            active = idx;
+            render();
+            startAuto();
+        };
+
+        slides.forEach((slide, idx) => {
+            slide.addEventListener('click', () => {
+                if (idx !== active) {
+                    window.setGaleri3D(idx);
+                }
+            });
+        });
+
+        stage.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+        });
+
+        window.addEventListener('pointerup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const diff = e.clientX - startX;
+            if (Math.abs(diff) > 35) {
+                window.geserGaleri3D(diff < 0 ? 1 : -1);
+            }
+        });
+
+        render();
+        startAuto();
+    })();
+</script>
+@endpush

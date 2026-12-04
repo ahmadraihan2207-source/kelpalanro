@@ -86,7 +86,7 @@
 
         <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 space-y-2 sm:space-y-0 gap-2">
             <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-center sm:text-left">
-                <span>© {{ date('Y') }} <strong>KKNT UNDIPA Makassar 2026</strong>.</span>
+                <span>© {{ date('Y') }} <strong>{{ $kontakFooter['nama_kantor'] ?? 'Pemerintah Kelurahan Palanro' }}</strong>. Hak Cipta Dilindungi.</span>
                 <span class="hidden sm:inline text-slate-300">•</span>
                 <a href="{{ route('developer') }}" class="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-sky-600 transition">
                     <i class="fa-solid fa-code text-sky-600 text-[10px]"></i>

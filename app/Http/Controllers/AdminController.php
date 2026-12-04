@@ -2165,7 +2165,7 @@ class AdminController extends Controller
         }
 
         $daftarWarga = $query->latest('created_at')
-            ->paginate(4)
+            ->paginate(10)
             ->withQueryString();
 
         // Summary counts

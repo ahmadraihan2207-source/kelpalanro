@@ -1627,7 +1627,7 @@
             </button>
         </div>
 
-        <form action="{{ route('admin.profil.staf.update') }}" method="POST" enctype="multipart/form-data" id="form-edit-staf" data-no-loader onsubmit="return simpanEditStafAjax(event)" class="space-y-4 text-xs">
+        <form action="{{ route('admin.profil.staf.update') }}" method="POST" enctype="multipart/form-data" id="form-edit-staf" data-no-loader="true" onsubmit="return simpanEditStafAjax(event)" class="space-y-4 text-xs">
             @csrf
             <input type="hidden" name="staf_id" id="edit-staf-id" value="">
             <input type="hidden" name="cropped_photo_data" id="edit-staf-cropped-data" value="">

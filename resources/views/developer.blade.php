@@ -97,6 +97,170 @@
                 </div>
             </div>
 
+            <!-- BAGAN STRUKTUR TIM PENGEMBANG (STATIS - 8 ORANG) -->
+            <div class="pt-6 border-t border-slate-200" data-aos="fade-up">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <div class="inline-flex items-center space-x-2 text-xs font-bold text-sky-700 uppercase tracking-wider bg-sky-50 px-3.5 py-1 rounded-full border border-sky-200 mb-2">
+                        <i class="fa-solid fa-sitemap text-xs text-sky-600"></i>
+                        <span>Struktur Organisasi Tim</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Bagan Struktur KKNT UNDIPA Makassar 2026
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2">
+                        Susunan pengurus dan anggota tim Kuliah Kerja Nyata Tematik (8 orang) Kelurahan Palanro.
+                    </p>
+                </div>
+
+                <!-- Bagan Pohon Statis 8 Orang -->
+                <div class="bg-gradient-to-b from-sky-50/40 via-white to-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-8">
+                    <div class="flex flex-col items-center">
+
+                        <!-- LEVEL 1: KOORDINATOR (1 ORANG) -->
+                        <div class="w-full max-w-xs bg-white rounded-2xl border-2 border-sky-500 p-4 shadow-sm text-center relative">
+                            <span class="inline-block text-[10px] font-black uppercase tracking-wider text-white bg-sky-600 px-3 py-0.5 rounded-full mb-2.5">
+                                Koordinator Kelurahan
+                            </span>
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center text-xl font-black mb-2.5">
+                                AR
+                            </div>
+                            <h3 class="text-sm font-black text-slate-900">Ahmad Raihan</h3>
+                            <p class="text-[11px] font-semibold text-sky-700 mt-0.5">Koordinator &amp; Lead Developer</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">NIM: 20220001 &bull; Teknik Informatika</p>
+                        </div>
+
+                        <!-- Garis Penghubung Vertikal -->
+                        <div class="w-0.5 h-7 bg-slate-300"></div>
+
+                        <!-- Garis Horizontal Level 2 (Desktop) -->
+                        <div class="hidden sm:block w-full max-w-md h-0.5 bg-slate-300"></div>
+
+                        <!-- LEVEL 2: SEKRETARIS & BENDAHARA (2 ORANG) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 w-full max-w-2xl">
+                            <!-- 2. Sekretaris -->
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-emerald-300 p-4 shadow-2xs text-center">
+                                    <span class="inline-block text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mb-2">
+                                        Sekretaris
+                                    </span>
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-base font-black mb-2">
+                                        A2
+                                    </div>
+                                    <h3 class="text-sm font-extrabold text-slate-900">Nama Anggota 2</h3>
+                                    <p class="text-[11px] font-semibold text-slate-600 mt-0.5">Administrasi &amp; Persuratan</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">NIM: 20220002 &bull; Sistem Informasi</p>
+                                </div>
+                            </div>
+
+                            <!-- 3. Bendahara -->
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full bg-white rounded-2xl border border-amber-300 p-4 shadow-2xs text-center">
+                                    <span class="inline-block text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full mb-2">
+                                        Bendahara
+                                    </span>
+                                    <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-base font-black mb-2">
+                                        A3
+                                    </div>
+                                    <h3 class="text-sm font-extrabold text-slate-900">Nama Anggota 3</h3>
+                                    <p class="text-[11px] font-semibold text-slate-600 mt-0.5">Keuangan &amp; Logistik</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">NIM: 20220003 &bull; Bisnis Digital</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Garis Penghubung ke Level 3 -->
+                        <div class="w-0.5 h-7 bg-slate-300"></div>
+                        <div class="hidden lg:block w-full max-w-5xl h-0.5 bg-slate-300"></div>
+
+                        <!-- LEVEL 3: ANGGOTA / DIVISI (5 ORANG) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 w-full">
+                            <!-- 4 -->
+                            <div class="flex flex-col items-center">
+                                <div class="hidden lg:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full h-full bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs text-center">
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full mb-2">
+                                        Divisi Sistem Web
+                                    </span>
+                                    <div class="w-12 h-12 mx-auto rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center text-sm font-black mb-2">
+                                        A4
+                                    </div>
+                                    <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Nama Anggota 4</h3>
+                                    <p class="text-[11px] text-slate-600 mt-0.5">Pengembangan Backend</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">NIM: 20220004</p>
+                                </div>
+                            </div>
+
+                            <!-- 5 -->
+                            <div class="flex flex-col items-center">
+                                <div class="hidden lg:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full h-full bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs text-center">
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full mb-2">
+                                        Divisi UI/UX
+                                    </span>
+                                    <div class="w-12 h-12 mx-auto rounded-xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center text-sm font-black mb-2">
+                                        A5
+                                    </div>
+                                    <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Nama Anggota 5</h3>
+                                    <p class="text-[11px] text-slate-600 mt-0.5">Desain Antarmuka</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">NIM: 20220005</p>
+                                </div>
+                            </div>
+
+                            <!-- 6 -->
+                            <div class="flex flex-col items-center">
+                                <div class="hidden lg:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full h-full bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs text-center">
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mb-2">
+                                        Divisi Data
+                                    </span>
+                                    <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-sm font-black mb-2">
+                                        A6
+                                    </div>
+                                    <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Nama Anggota 6</h3>
+                                    <p class="text-[11px] text-slate-600 mt-0.5">Data &amp; Statistik</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">NIM: 20220006</p>
+                                </div>
+                            </div>
+
+                            <!-- 7 -->
+                            <div class="flex flex-col items-center">
+                                <div class="hidden lg:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full h-full bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs text-center">
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full mb-2">
+                                        Divisi Humas
+                                    </span>
+                                    <div class="w-12 h-12 mx-auto rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-sm font-black mb-2">
+                                        A7
+                                    </div>
+                                    <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Nama Anggota 7</h3>
+                                    <p class="text-[11px] text-slate-600 mt-0.5">Sosialisasi Warga</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">NIM: 20220007</p>
+                                </div>
+                            </div>
+
+                            <!-- 8 -->
+                            <div class="flex flex-col items-center">
+                                <div class="hidden lg:block w-0.5 h-5 bg-slate-300"></div>
+                                <div class="w-full h-full bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs text-center">
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full mb-2">
+                                        Divisi Dokumentasi
+                                    </span>
+                                    <div class="w-12 h-12 mx-auto rounded-xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center text-sm font-black mb-2">
+                                        A8
+                                    </div>
+                                    <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Nama Anggota 8</h3>
+                                    <p class="text-[11px] text-slate-600 mt-0.5">Publikasi &amp; Media</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">NIM: 20220008</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
             <!-- TIM PENGEMBANG -->
             <div data-aos="fade-up">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">

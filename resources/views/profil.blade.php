@@ -270,100 +270,100 @@
                         $lStats = $statistikSains['layanan'] ?? [];
                     @endphp
 
-                    <!-- Sub-section: Analisis Data Sains & Perhitungan Statistik Deskriptif -->
+                    <!-- Sub-section: Ringkasan Statistik Kependudukan & Layanan -->
                     <div class="mt-6 pt-6 border-t border-slate-100 space-y-5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <h4 class="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
-                                    <i class="fa-solid fa-square-root-variable text-sky-600"></i>
-                                    <span>Analisis Data Sains &amp; Perhitungan Statistik Deskriptif</span>
+                                    <i class="fa-solid fa-chart-line text-sky-600"></i>
+                                    <span>Ringkasan Statistik Kependudukan &amp; Layanan</span>
                                 </h4>
                                 <p class="text-xs text-slate-500 mt-0.5">
-                                    Hasil komputasi otomatis dari data monografi wilayah dan basis data kependudukan serta layanan publik secara real-time
+                                    Rekapitulasi indikator wilayah, demografi warga terdaftar, serta capaian pelayanan publik Kelurahan Palanro
                                 </p>
                             </div>
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-xl border border-indigo-200 shrink-0 self-start sm:self-auto">
-                                <i class="fa-solid fa-calculator text-[10px]"></i>
-                                <span>Komputasi Real-Time (n = {{ number_format($wStats['total'] ?? 0, 0, ',', '.') }} Warga)</span>
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200 shrink-0 self-start sm:self-auto">
+                                <i class="fa-solid fa-users text-[10px]"></i>
+                                <span>{{ number_format($wStats['total'] ?? 0, 0, ',', '.') }} Warga Terdata</span>
                             </span>
                         </div>
 
-                        <!-- 4 Kartu Perhitungan Rasio & Kepadatan Wilayah -->
+                        <!-- 4 Kartu Indikator Kepadatan & Rata-rata Wilayah -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-700">Kepadatan Penduduk (&rho; = P / A)</div>
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-700">Kepadatan Penduduk</div>
                                 <div class="text-lg sm:text-xl font-black text-slate-900 mt-1">
                                     {{ number_format($mStats['kepadatan_penduduk'] ?? 0, 2, ',', '.') }} <span class="text-xs font-bold text-slate-500">jiwa/km&sup2;</span>
                                 </div>
-                                <div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] text-slate-500 font-mono">
-                                    {{ number_format($mStats['penduduk'] ?? 0, 0, ',', '.') }} &divide; {{ number_format($mStats['luas'] ?? 0, 2, ',', '.') }} km&sup2;
+                                <div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] text-slate-500">
+                                    Dari luas wilayah {{ number_format($mStats['luas'] ?? 0, 2, ',', '.') }} km&sup2;
                                 </div>
                             </div>
 
                             <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Rata-rata Anggota KK (P / KK)</div>
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Rata-rata Anggota KK</div>
                                 <div class="text-lg sm:text-xl font-black text-slate-900 mt-1">
                                     {{ number_format($mStats['rata_jiwa_per_kk'] ?? 0, 2, ',', '.') }} <span class="text-xs font-bold text-slate-500">jiwa/KK</span>
                                 </div>
-                                <div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] text-slate-500 font-mono">
-                                    {{ number_format($mStats['penduduk'] ?? 0, 0, ',', '.') }} &divide; {{ number_format($mStats['kk'] ?? 0, 0, ',', '.') }} KK
+                                <div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] text-slate-500">
+                                    Dari {{ number_format($mStats['kk'] ?? 0, 0, ',', '.') }} kepala keluarga
                                 </div>
                             </div>
 
                             <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Rata-rata Penduduk / RT (P / RT)</div>
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Rata-rata Penduduk per RT</div>
                                 <div class="text-lg sm:text-xl font-black text-slate-900 mt-1">
                                     {{ number_format($mStats['rata_jiwa_per_rt'] ?? 0, 2, ',', '.') }} <span class="text-xs font-bold text-slate-500">jiwa/RT</span>
                                 </div>
-                                <div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] text-slate-500 font-mono">
-                                    {{ number_format($mStats['penduduk'] ?? 0, 0, ',', '.') }} &divide; {{ $mStats['rt'] ?? 14 }} RT
+                                <div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] text-slate-500">
+                                    Tersebar di {{ $mStats['rt'] ?? 14 }} wilayah RT
                                 </div>
                             </div>
 
                             <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-700">Rasio RT / Lingkungan</div>
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-700">Rata-rata RT per Lingkungan</div>
                                 <div class="text-lg sm:text-xl font-black text-slate-900 mt-1">
                                     {{ number_format($mStats['rata_rt_per_lingkungan'] ?? 0, 2, ',', '.') }} <span class="text-xs font-bold text-slate-500">RT/Lingk.</span>
                                 </div>
-                                <div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] text-slate-500 font-mono">
-                                    {{ $mStats['rt'] ?? 14 }} RT &divide; {{ $mStats['lingkungan'] ?? 4 }} Lingk.
+                                <div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] text-slate-500">
+                                    Pada {{ $mStats['lingkungan'] ?? 4 }} lingkungan aktif
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 2 Kolom: Statistik Deskriptif Usia & Rasio Demografi / Kinerja Layanan -->
+                        <!-- 2 Kolom: Statistik Usia & Rasio Demografi / Kinerja Layanan -->
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             
-                            <!-- Panel Kiri: Statistik Deskriptif Usia Warga -->
+                            <!-- Panel Kiri: Statistik Usia Warga -->
                             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 border border-sky-200/70">
                                 <div class="flex items-center justify-between mb-3">
                                     <h5 class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
                                         <i class="fa-solid fa-chart-column text-sky-600"></i>
-                                        <span>Statistik Deskriptif Usia Warga Terdaftar</span>
+                                        <span>Statistik Usia Warga Terdaftar</span>
                                     </h5>
                                     <span class="text-[10px] font-bold text-sky-700 bg-white px-2.5 py-0.5 rounded-full border border-sky-200">
-                                        n = {{ $uStats['n'] ?? 0 }} sampel valid
+                                        {{ $uStats['n'] ?? 0 }} data usia
                                     </span>
                                 </div>
 
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
                                     <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 text-center">
-                                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Mean (x&#772;)</span>
+                                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Rata-rata</span>
                                         <span class="text-base font-black text-slate-900">{{ number_format($uStats['mean'] ?? 0, 1, ',', '.') }}</span>
                                         <span class="text-[10px] text-slate-500 block">tahun</span>
                                     </div>
                                     <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 text-center">
-                                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Median (Me)</span>
+                                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Nilai Tengah</span>
                                         <span class="text-base font-black text-slate-900">{{ number_format($uStats['median'] ?? 0, 1, ',', '.') }}</span>
                                         <span class="text-[10px] text-slate-500 block">tahun</span>
                                     </div>
                                     <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 text-center">
-                                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Std. Dev (&sigma;)</span>
+                                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Simpangan Baku</span>
                                         <span class="text-base font-black text-slate-900">{{ number_format($uStats['std_dev'] ?? 0, 2, ',', '.') }}</span>
                                         <span class="text-[10px] text-slate-500 block">sebaran</span>
                                     </div>
                                     <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 text-center">
-                                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Rentang (R)</span>
+                                        <span class="text-[10px] font-bold text-slate-400 uppercase block">Rentang Usia</span>
                                         <span class="text-base font-black text-slate-900">{{ $uStats['range'] ?? 0 }}</span>
                                         <span class="text-[10px] text-slate-500 block">{{ $uStats['min'] ?? 0 }}&ndash;{{ $uStats['max'] ?? 0 }} th</span>
                                     </div>
@@ -373,7 +373,7 @@
                                 <div class="space-y-2.5 text-xs">
                                     <div>
                                         <div class="flex justify-between font-semibold text-slate-700 mb-1">
-                                            <span>Anak &amp; Remaja (&lt; 18 tahun)</span>
+                                            <span>Anak &amp; Remaja (Di bawah 18 tahun)</span>
                                             <span>{{ $uStats['anak'] ?? 0 }} jiwa ({{ number_format($uStats['persen_anak'] ?? 0, 1, ',', '.') }}%)</span>
                                         </div>
                                         <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-slate-200/70">
@@ -391,7 +391,7 @@
                                     </div>
                                     <div>
                                         <div class="flex justify-between font-semibold text-slate-700 mb-1">
-                                            <span>Lanjut Usia (&ge; 60 tahun)</span>
+                                            <span>Lanjut Usia (60 tahun ke atas)</span>
                                             <span>{{ $uStats['lansia'] ?? 0 }} jiwa ({{ number_format($uStats['persen_lansia'] ?? 0, 1, ',', '.') }}%)</span>
                                         </div>
                                         <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-slate-200/70">
@@ -410,7 +410,7 @@
                                             <span>Rasio Gender &amp; Kinerja Layanan Publik</span>
                                         </h5>
                                         <span class="text-[10px] font-bold text-emerald-700 bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">
-                                            Sex Ratio: {{ number_format($wStats['sex_ratio'] ?? 0, 1, ',', '.') }}
+                                            Rasio Gender: {{ number_format($wStats['sex_ratio'] ?? 0, 1, ',', '.') }}
                                         </span>
                                     </div>
 
@@ -437,7 +437,7 @@
                                     <div class="space-y-2.5 text-xs">
                                         <div>
                                             <div class="flex justify-between font-semibold text-slate-700 mb-1">
-                                                <span>Tingkat Penyelesaian Surat ({{ $lStats['surat_selesai'] ?? 0 }} / {{ $lStats['total_surat'] ?? 0 }})</span>
+                                                <span>Penyelesaian Surat ({{ $lStats['surat_selesai'] ?? 0 }} dari {{ $lStats['total_surat'] ?? 0 }})</span>
                                                 <span>{{ number_format($lStats['persen_surat_selesai'] ?? 0, 1, ',', '.') }}%</span>
                                             </div>
                                             <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-slate-200/70">
@@ -446,7 +446,7 @@
                                         </div>
                                         <div>
                                             <div class="flex justify-between font-semibold text-slate-700 mb-1">
-                                                <span>Tingkat Penyelesaian Pengaduan ({{ $lStats['pengaduan_selesai'] ?? 0 }} / {{ $lStats['total_pengaduan'] ?? 0 }})</span>
+                                                <span>Penyelesaian Pengaduan ({{ $lStats['pengaduan_selesai'] ?? 0 }} dari {{ $lStats['total_pengaduan'] ?? 0 }})</span>
                                                 <span>{{ number_format($lStats['persen_pengaduan_selesai'] ?? 0, 1, ',', '.') }}%</span>
                                             </div>
                                             <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-slate-200/70">

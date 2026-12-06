@@ -90,7 +90,7 @@
                 <span class="hidden sm:inline text-slate-300">•</span>
                 <span class="inline-flex items-center gap-1 text-[11px] text-slate-500">
                     <i class="fa-solid fa-code text-sky-600 text-[10px]"></i>
-                    <span>Powered by <strong class="text-slate-700">KKNT UNDIPA Makassar 2026</strong></span>
+                    <span>Powered by <strong class="text-slate-700">KKN Universitas Dipa Makassar 2026</strong></span>
                 </span>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px]">

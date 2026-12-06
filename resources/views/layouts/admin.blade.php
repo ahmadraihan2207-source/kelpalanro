@@ -572,7 +572,7 @@
 
             <!-- MINIMAL ADMIN FOOTER -->
             <footer class="mt-12 pt-6 border-t border-slate-200/80 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-                <p>© {{ date('Y') }} Kantor Pemerintah Kelurahan Palanro. Seluruh hak cipta dilindungi. &bull; Powered by <span class="font-semibold text-slate-600">KKNT UNDIPA Makassar 2026</span></p>
+                <p>© {{ date('Y') }} Kantor Pemerintah Kelurahan Palanro. Seluruh hak cipta dilindungi. &bull; Powered by <span class="font-semibold text-slate-600">KKN Universitas Dipa Makassar 2026</span></p>
                 <p class="text-[11px] text-slate-400">Kecamatan Mallusetasi, Kabupaten Barru, Sulawesi Selatan</p>
             </footer>
 

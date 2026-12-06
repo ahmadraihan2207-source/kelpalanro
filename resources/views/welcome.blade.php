@@ -7,12 +7,12 @@
     <!-- SECTION 1: HERO SECTION FULL-WIDTH DENGAN ANIMASI AOS -->
     <section id="hero" class="w-full min-h-[calc(100vh-4rem)] flex items-center bg-gradient-to-b from-sky-50/60 via-white to-slate-50/80 py-6 sm:py-10 lg:py-14 px-4 sm:px-8 lg:px-12 xl:px-16 relative overflow-hidden">
         
-        <!-- Foto Tugu Mallusetasi (Tanpa Pemandangan, Menyatu Bersih dengan Latar) -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-            <img src="{{ asset('images/tugu-mallusetasi.jpg') }}" alt="Tugu Mallusetasi Kelurahan Palanro" class="h-[92%] w-auto max-w-none object-contain mix-blend-multiply opacity-85 contrast-[1.05]">
+        <!-- Foto Latar Belakang Tugu Mallusetasi Full-Width -->
+        <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
+            <img src="{{ asset('images/tugu-mallusetasi.jpg') }}" alt="Tugu Mallusetasi Kelurahan Palanro" class="w-full h-full object-cover object-center">
         </div>
-        <!-- Fade Halus Sisi Kiri agar Teks Tetap Kontras & Mudah Dibaca -->
-        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.60) 38%, rgba(255,255,255,0) 60%);"></div>
+        <!-- Overlay Gradient Halus agar Teks Kiri Tetap Kontras & Mudah Dibaca -->
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 42%, rgba(255,255,255,0.22) 68%, rgba(255,255,255,0.12) 100%);"></div>
 
         <div class="w-full max-w-[1400px] mx-auto relative z-10">
             

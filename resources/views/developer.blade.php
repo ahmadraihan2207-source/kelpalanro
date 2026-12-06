@@ -410,7 +410,6 @@
 @endsection
 
 @push('styles')
-<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <style>
     .tim-flip-wrap {

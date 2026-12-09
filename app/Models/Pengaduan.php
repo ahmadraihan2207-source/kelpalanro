@@ -51,6 +51,7 @@ class Pengaduan extends Model
         'judul',
         'isi_pengaduan',
         'foto',
+        'foto_lampiran',
         'status',
         'tanggapan',
         'tanggal_pengaduan',
@@ -65,7 +66,30 @@ class Pengaduan extends Model
     {
         return [
             'tanggal_pengaduan' => 'date',
+            'foto_lampiran' => 'array',
         ];
+    }
+
+    /**
+     * Return all attached complaint photos (primary + additional) as a unique list.
+     *
+     * @return array<int, string>
+     */
+    public function getAllFotosAttribute(): array
+    {
+        $items = [];
+        if (! empty($this->foto)) {
+            $items[] = (string) $this->foto;
+        }
+        if (is_array($this->foto_lampiran)) {
+            foreach ($this->foto_lampiran as $path) {
+                if (is_string($path) && $path !== '') {
+                    $items[] = $path;
+                }
+            }
+        }
+
+        return array_values(array_unique($items));
     }
 
     /**

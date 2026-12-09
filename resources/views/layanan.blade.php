@@ -153,12 +153,14 @@
 
         <!-- Search Form -->
         <form action="{{ route('layanan') }}#lacak-surat" method="GET" class="relative max-w-2xl mx-auto">
-            <div class="relative flex items-center">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 text-base"></i>
-                <input type="text" name="track" value="{{ request('track') }}" 
-                    placeholder="Masukkan Nomor Tiket atau NIK Anda..." 
-                    class="w-full pl-12 pr-32 py-3.5 rounded-2xl border border-slate-300 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 text-sm shadow-sm transition">
-                <button type="submit" class="absolute right-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-0 sm:relative">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                    <input type="text" name="track" value="{{ request('track') }}" 
+                        placeholder="Masukkan Nomor Tiket atau NIK Anda..." 
+                        class="w-full pl-11 sm:pl-12 pr-4 sm:pr-28 py-3 sm:py-3.5 rounded-2xl border border-slate-300 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 text-xs sm:text-sm shadow-sm transition">
+                </div>
+                <button type="submit" class="sm:absolute sm:right-2 sm:top-1/2 sm:-translate-y-1/2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
                     <span>Lacak</span>
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </button>
@@ -240,7 +242,8 @@
                                             @endif
                                             @if($surat->status === 'selesai')
                                                 <a href="{{ route('layanan.cetak', $surat->id_pengajuan) }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-white bg-sky-600 hover:bg-sky-700 font-bold px-3.5 py-1.5 rounded-lg shadow-xs transition">
-                                                    <i class="fa-solid fa-print"></i> Pratinjau / Cetak Surat Resmi
+                                                    <i class="fa-solid fa-print"></i> Pratinjau /
+                                                     Cetak Surat Resmi
                                                 </a>
                                             @elseif($surat->status === 'ditolak')
                                                 <span class="inline-flex items-center gap-1.5 text-xs text-rose-700 bg-rose-50 border border-rose-200 font-bold px-3 py-1.5 rounded-lg cursor-not-allowed select-none"
@@ -550,7 +553,7 @@
                     ], fn ($val) => is_string($val) && trim($val) !== '') : [];
                 @endphp
 
-                <form id="form-layanan-surat" action="{{ route('layanan.store') }}" method="POST" enctype="multipart/form-data" novalidate data-validate-required-stars class="p-6 sm:p-8 space-y-8">
+                <form id="form-layanan-surat" action="{{ route('layanan.store') }}" method="POST" enctype="multipart/form-data" novalidate data-validate-required-stars class="p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8">
                     @csrf
 
                     <!-- Hidden Fields -->
@@ -840,7 +843,9 @@
                                     </label>
                                     <p class="text-[11px] text-slate-600 font-medium mb-2">Scan/foto Akta Kelahiran calon mempelai</p>
                                     <input type="file" name="berkas_akta_kelahiran" accept=".pdf,.jpg,.jpeg,.png" required
+                                        onchange="previewDokumenUpload(this, 'preview-berkas-akta')"
                                         class="block w-full text-xs text-slate-700 font-medium file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 cursor-pointer">
+                                    <div id="preview-berkas-akta" class="hidden mt-2.5"></div>
                                 </div>
 
                                 <!-- 2. Pas Foto 2x3 Tiga Lembar Berlatar Biru -->
@@ -850,7 +855,9 @@
                                     </label>
                                     <p class="text-[11px] text-slate-600 font-medium mb-2">Pas foto formal calon pengantin ukuran 2x3 berlatar biru</p>
                                     <input type="file" name="berkas_pas_foto" accept=".pdf,.jpg,.jpeg,.png" required
+                                        onchange="previewDokumenUpload(this, 'preview-berkas-pas-foto')"
                                         class="block w-full text-xs text-slate-700 font-medium file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 cursor-pointer">
+                                    <div id="preview-berkas-pas-foto" class="hidden mt-2.5"></div>
                                 </div>
 
                                 <!-- 3. Persetujuan Calon Mempelai (Model N4) -->
@@ -860,7 +867,9 @@
                                     </label>
                                     <p class="text-[11px] text-slate-600 font-medium mb-2">Surat persetujuan suka rela bermaterai/ttd kedua mempelai</p>
                                     <input type="file" name="berkas_persetujuan_catin" accept=".pdf,.jpg,.jpeg,.png" required
+                                        onchange="previewDokumenUpload(this, 'preview-berkas-persetujuan')"
                                         class="block w-full text-xs text-slate-700 font-medium file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 cursor-pointer">
+                                    <div id="preview-berkas-persetujuan" class="hidden mt-2.5"></div>
                                 </div>
 
                                 <!-- 4. Surat Pengantar Nikah dari Kelurahan (Model N1) -->
@@ -870,7 +879,9 @@
                                     </label>
                                     <p class="text-[11px] text-slate-600 font-medium mb-2">Surat pengantar nikah resmi bertandatangan dari Kantor Kelurahan Palanro</p>
                                     <input type="file" name="berkas_pengantar_kelurahan" accept=".pdf,.jpg,.jpeg,.png" required
+                                        onchange="previewDokumenUpload(this, 'preview-berkas-pengantar')"
                                         class="block w-full text-xs text-slate-700 font-medium file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 cursor-pointer">
+                                    <div id="preview-berkas-pengantar" class="hidden mt-2.5"></div>
                                 </div>
                             </div>
                         </div>
@@ -2380,7 +2391,7 @@
                                     <p class="text-[11px] text-slate-600 font-medium">
                                         Format berkas: PDF, JPG, JPEG, atau PNG (Maksimal 5MB).
                                     </p>
-                                    <p id="file-name-preview" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200 inline-block hidden mt-2"></p>
+                                    <div id="file-name-preview" class="hidden mt-3 text-left max-w-md mx-auto"></div>
                                 </div>
                             </div>
                             @error('lampiran')
@@ -2742,14 +2753,70 @@
         }
     }
 
-    function previewFileName(input) {
-        const preview = document.getElementById('file-name-preview');
-        if (input.files && input.files[0]) {
-            preview.textContent = 'Berkas dipilih: ' + input.files[0].name;
-            preview.classList.remove('hidden');
-        } else {
-            preview.classList.add('hidden');
+    function previewDokumenUpload(input, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        if (!input.files || !input.files[0]) {
+            container.innerHTML = '';
+            container.classList.add('hidden');
+            return;
         }
+
+        const file = input.files[0];
+        const fileSizeKb = (file.size / 1024).toFixed(0);
+        const fileSizeLabel = file.size >= 1024 * 1024
+            ? (file.size / (1024 * 1024)).toFixed(2) + ' MB'
+            : fileSizeKb + ' KB';
+
+        if (container.dataset.objectUrl) {
+            URL.revokeObjectURL(container.dataset.objectUrl);
+        }
+
+        const objectUrl = URL.createObjectURL(file);
+        container.dataset.objectUrl = objectUrl;
+
+        const isImage = file.type.startsWith('image/');
+        const safeName = file.name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        container.innerHTML = `
+            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                ${isImage
+                    ? `<a href="${objectUrl}" target="_blank" class="w-12 h-12 rounded-lg overflow-hidden border border-emerald-300 bg-white shrink-0 block" title="Klik untuk perbesar">
+                           <img src="${objectUrl}" alt="Preview ${safeName}" class="w-full h-full object-cover">
+                       </a>`
+                    : `<a href="${objectUrl}" target="_blank" class="w-12 h-12 rounded-lg border border-rose-200 bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0" title="Buka Pratinjau PDF">
+                           <i class="fa-solid fa-file-pdf"></i>
+                       </a>`
+                }
+                <div class="min-w-0 flex-1">
+                    <p class="text-[11px] font-bold text-slate-800 truncate">${safeName}</p>
+                    <p class="text-[10px] text-slate-500">${fileSizeLabel} • <a href="${objectUrl}" target="_blank" class="text-sky-700 font-bold hover:underline">Lihat Pratinjau</a></p>
+                </div>
+                <button type="button" onclick="resetDokumenUpload(this, '${containerId}')" class="w-7 h-7 rounded-lg bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 flex items-center justify-center text-xs shrink-0 transition" title="Hapus berkas dipilih">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        `;
+        container.classList.remove('hidden');
+    }
+
+    function resetDokumenUpload(btn, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const wrapper = container.closest('div.p-3\\.5, div.p-5, div.p-4');
+        const input = wrapper ? wrapper.querySelector('input[type="file"]') : null;
+        if (input) input.value = '';
+        if (container.dataset.objectUrl) {
+            URL.revokeObjectURL(container.dataset.objectUrl);
+            delete container.dataset.objectUrl;
+        }
+        container.innerHTML = '';
+        container.classList.add('hidden');
+    }
+
+    function previewFileName(input) {
+        previewDokumenUpload(input, 'file-name-preview');
     }
 
     window.__LOCKED_PERSONAL_DATA__ = @json($lockedPersonalData ?? []);

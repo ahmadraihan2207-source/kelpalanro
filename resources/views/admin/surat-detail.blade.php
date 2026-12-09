@@ -493,7 +493,7 @@
                     <!-- Tanda Tangan Dual Signature Resmi -->
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
                         <span class="font-bold text-slate-900 block mb-2 text-[11px]">Format Pengesahan Tanda Tangan:</span>
-                        <div class="grid grid-cols-2 text-center text-[11px] pt-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center text-[11px] pt-2">
                             <div>
                                 <p class="font-bold text-slate-800">Ayah / Wali / Pengampu</p>
                                 <p class="mt-8 text-slate-400 font-mono">..........................................</p>
@@ -628,7 +628,7 @@
                                     @if(!empty($detail['sku']['npwp']))
                                         <p class="text-emerald-900 font-mono text-[11px]">NPWP: {{ $detail['sku']['npwp'] }}</p>
                                     @endif
-                                    <div class="pt-1 border-t border-emerald-200 grid grid-cols-2 gap-1 text-[11px] text-emerald-900">
+                                    <div class="pt-1 border-t border-emerald-200 grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-emerald-900">
                                         <span>Luas: <strong>{{ $detail['sku']['luas_tempat'] ?? '-' }}</strong></span>
                                         <span>Status: <strong>{{ $detail['sku']['status_tempat'] ?? '-' }}</strong></span>
                                         <span class="col-span-2">Tenaga Kerja: <strong>L: {{ $detail['sku']['tenaga_kerja_l'] ?? 0 }} org | P: {{ $detail['sku']['tenaga_kerja_p'] ?? 0 }} org</strong></span>

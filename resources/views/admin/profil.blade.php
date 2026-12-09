@@ -42,33 +42,6 @@
         </div>
     </div>
 
-    <!-- FLASH MESSAGE NOTIFIKASI -->
-    @if(session('success'))
-        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center justify-between shadow-2xs">
-            <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-circle-check text-base text-emerald-600"></i>
-                <span class="font-bold">{{ is_array(session('success')) ? (session('success')['pesan'] ?? 'Operasi berhasil disimpan.') : session('success') }}</span>
-            </div>
-            <button type="button" onclick="this.parentElement.remove()" class="text-emerald-600 hover:text-emerald-900">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-    @endif
-
-    @if(isset($errors) && $errors->any())
-        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1 shadow-2xs">
-            <div class="flex items-center gap-2 font-bold">
-                <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
-                <span>Terdapat kesalahan pengisian data:</span>
-            </div>
-            <ul class="list-disc list-inside pl-5 text-[11px] space-y-0.5 text-rose-700">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <!-- TAB NAVIGASI PENGELOLAAN (SESUAI REQUEST: 4 TABS PROFIL KELURAHAN UTAMA DI DEPAN, BARU STRUKTUR, VISI, FAQ, KONTAK) -->
     <div class="bg-white rounded-2xl p-2 border border-slate-200/90 shadow-2xs flex items-center gap-1.5 overflow-x-auto text-xs font-bold scrollbar-none">
         <button type="button" onclick="pindahTab('tab-sambutan')" id="btn-tab-sambutan" class="tab-btn px-3.5 py-2.5 rounded-xl transition flex items-center gap-2 bg-sky-600 text-white shadow-xs whitespace-nowrap">
@@ -364,12 +337,12 @@
                             </div>
                             <div>
                                 <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-slate-900 text-xs">Mode Sumber: Otomatis Real-Time Database</span>
+                                    <span class="font-extrabold text-slate-900 text-xs">Sumber Data: Pembaruan Otomatis Terkini</span>
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
                                         <i class="fa-solid fa-check text-[9px]"></i> Aktif
                                     </span>
                                 </div>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Statistik kuantitatif kependudukan dan layanan otomatis diambil langsung dari basis data sistem secara real-time.</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Data statistik kependudukan dan layanan ditampilkan secara otomatis berdasarkan catatan terkini.</p>
                             </div>
                         </div>
                     </div>
@@ -457,7 +430,7 @@
                     <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                         <div class="flex items-center gap-2">
                             <i class="fa-solid fa-database text-sky-600"></i>
-                            <span class="font-extrabold text-slate-800">Metrik Database Sistem Saat Ini:</span>
+                            <span class="font-extrabold text-slate-800">Ringkasan Data Terkini:</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs flex-wrap font-semibold">
                             <span class="text-slate-700">Total Warga: <strong class="text-slate-900">{{ number_format($wargaCount ?? 0, 0, ',', '.') }}</strong> <span class="text-[10px] text-slate-400 font-normal">(L: {{ $wargaLakiCount ?? 0 }}, P: {{ $wargaPerempuanCount ?? 0 }})</span></span>
@@ -714,7 +687,7 @@
             </div>
 
             <div id="bagan-organisasi-root" class="w-full">
-                <div class="w-full min-h-[360px] flex flex-col items-center justify-center p-10 bg-slate-50 rounded-2xl border border-slate-200 text-slate-500 space-y-2">
+                <div class="w-full min-h-[240px] sm:min-h-[360px] flex flex-col items-center justify-center p-5 sm:p-10 bg-slate-50 rounded-2xl border border-slate-200 text-slate-500 space-y-2 text-center">
                     <i class="fa-solid fa-spinner fa-spin text-2xl text-sky-600"></i>
                     <p class="text-xs font-semibold">Memuat Bagan Struktur Interaktif...</p>
                 </div>
@@ -862,7 +835,7 @@
                         </span>
                         <div>
                             <h3 class="text-sm font-extrabold text-slate-900">Sekretariat Kelurahan Palanro</h3>
-                            <p class="text-[11px] text-slate-400">Sekretaris lurah, operator sistem data, dan staf administrasi umum</p>
+                            <p class="text-[11px] text-slate-400">Sekretaris lurah, pengelola data, dan staf administrasi umum</p>
                         </div>
                     </div>
                     <button type="button" onclick="bukaModalTambahStafKhusus('seklur')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
@@ -1369,7 +1342,7 @@
                 </span>
                 <div>
                     <h3 class="text-sm font-extrabold text-slate-900">Daftar Tanya Jawab Aktif Terdaftar</h3>
-                    <p class="text-[11px] text-slate-400">Total {{ count($profilData['faq'] ?? []) }} pertanyaan tanya jawab terdaftar di sistem</p>
+                    <p class="text-[11px] text-slate-400">Total {{ count($profilData['faq'] ?? []) }} pertanyaan tanya jawab tercatat pada portal kelurahan</p>
                 </div>
             </div>
 
@@ -1495,7 +1468,7 @@
                             Kode Iframe Embed Google Maps:
                         </label>
                         <textarea name="maps_iframe" rows="3" placeholder='Tempelkan kode &lt;iframe src="https://www.google.com/maps/embed?..."&gt;&lt;/iframe&gt;' class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-[11px] text-slate-800 focus:outline-none focus:border-sky-500 bg-white">{{ old('maps_iframe', $profilData['geografis']['maps_iframe'] ?? '') }}</textarea>
-                        <span class="text-[10px] text-slate-400 block mt-1">Dapat diisi link URL embed langsung atau keseluruhan tag &lt;iframe src="..."&gt;&lt;/iframe&gt;. Sistem akan memprosesnya otomatis.</span>
+                        <span class="text-[10px] text-slate-400 block mt-1">Dapat diisi tautan peta Google Maps secara langsung. Tampilan peta akan disesuaikan secara otomatis.</span>
                     </div>
 
                     <!-- Live Iframe Preview -->

@@ -189,7 +189,7 @@ class AuthController extends Controller
         ]);
 
         $wargaId = 'WRG-' . $validated['nik'];
-        Warga::create([
+        $warga = Warga::create([
             'id_warga' => $wargaId,
             'user_id' => $user->id_user,
             'nik' => $validated['nik'],
@@ -205,6 +205,8 @@ class AuthController extends Controller
             'status_pernikahan' => 'jejaka',
             'status_verifikasi' => 'belum_lengkap',
         ]);
+
+        FonnteService::notifyCitizenRegistered($user, $warga);
 
         // Auto-login newly registered citizen with warga-scoped JWT
         Auth::login($user);

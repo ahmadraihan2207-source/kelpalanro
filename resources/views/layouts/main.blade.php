@@ -4,7 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>@yield('title', 'Pemerintah Kelurahan Palanro - Layanan Publik & Informasi Warga')</title>
+    @php
+        $siteSettings = \App\Models\SiteSetting::getAllCached();
+    @endphp
+    <title>@yield('title', $siteSettings['seo_meta_title'] ?? 'Pemerintah Kelurahan Palanro - Layanan Publik & Informasi Warga')</title>
+    <meta name="description" content="@yield('meta_description', $siteSettings['seo_meta_description'] ?? '')">
+    <meta name="keywords" content="@yield('meta_keywords', $siteSettings['seo_meta_keywords'] ?? '')">
+    <meta name="robots" content="{{ $siteSettings['seo_robots'] ?? 'index, follow' }}">
+    <meta property="og:title" content="@yield('title', $siteSettings['seo_meta_title'] ?? 'Pemerintah Kelurahan Palanro')">
+    <meta property="og:description" content="@yield('meta_description', $siteSettings['seo_meta_description'] ?? '')">
+    @if(!empty($siteSettings['seo_og_image']))
+        <meta property="og:image" content="{{ asset('storage/' . ltrim($siteSettings['seo_og_image'], '/')) }}">
+    @endif
+    @if(!empty($siteSettings['google_analytics_id']))
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $siteSettings['google_analytics_id'] }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', @json($siteSettings['google_analytics_id']));
+        </script>
+    @endif
     
     <!-- Favicon Logo Barru -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo-barru.png') }}">

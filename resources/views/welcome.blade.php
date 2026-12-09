@@ -265,7 +265,7 @@
     <section id="profil" class="py-16 bg-white border-t border-slate-200/60 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div data-aos="fade-up" data-aos-duration="750" class="bg-gradient-to-br from-slate-50 via-white to-sky-50/40 rounded-3xl border border-slate-200/80 p-8 sm:p-10 shadow-xs">
+            <div data-aos="fade-up" data-aos-duration="750" class="bg-gradient-to-br from-slate-50 via-white to-sky-50/40 rounded-2xl sm:rounded-3xl border border-slate-200/80 p-5 sm:p-8 lg:p-10 shadow-xs">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     
                     <!-- Kolom Kiri: Ringkasan Profil & Tombol Baca Selengkapnya (7 Kolom) -->

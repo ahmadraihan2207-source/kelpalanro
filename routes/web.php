@@ -61,8 +61,11 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('
 */
 Route::middleware('jwt.actor')->group(function () {
     Route::get('/profil-saya', [ProfileController::class, 'show'])->name('profile');
-    Route::put('/profil-saya', [ProfileController::class, 'update'])->name('profile.update');
-    Route::put('/profil-saya/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+    Route::put('/profil-saya', [ProfileController::class, 'update'])->name('profile.update')->middleware('throttle:15,1');
+    Route::post('/profil-saya/foto', [ProfileController::class, 'updatePhoto'])->name('profile.photo.update')->middleware('throttle:15,1');
+    Route::delete('/profil-saya/foto', [ProfileController::class, 'deletePhoto'])->name('profile.photo.delete')->middleware('throttle:15,1');
+    Route::put('/profil-saya/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update')->middleware('throttle:5,1');
+    Route::post('/profil-saya/logout-semua', [ProfileController::class, 'logoutOtherSessions'])->name('profile.sessions.logout')->middleware('throttle:5,1');
     Route::get('/berkas-privasi/{path}', [ProfileController::class, 'showPrivateFile'])->where('path', '.*')->name('private.file');
 });
 
@@ -98,8 +101,9 @@ Route::prefix('admin')->name('admin.')->middleware(['jwt.actor:admin', 'role:adm
 
     // 5. Kelola Profil Kelurahan & Struktur Organisasi
     Route::get('/profil-saya', [AdminController::class, 'profile'])->name('profile');
-    Route::post('/profil-saya', [AdminController::class, 'updateAdminProfile'])->name('profile.update');
-    Route::post('/profil-admin/update', [AdminController::class, 'updateAdminProfile'])->name('profile.update.legacy');
+    Route::post('/profil-saya', [AdminController::class, 'updateAdminProfile'])->name('profile.update')->middleware('throttle:10,1');
+    Route::post('/profil-saya/logout-semua', [AdminController::class, 'logoutAdminOtherSessions'])->name('profile.sessions.logout')->middleware('throttle:5,1');
+    Route::post('/profil-admin/update', [AdminController::class, 'updateAdminProfile'])->name('profile.update.legacy')->middleware('throttle:10,1');
     Route::get('/profil-kelurahan', [AdminController::class, 'profil'])->name('profil');
     Route::post('/profil-kelurahan', [AdminController::class, 'updateProfil'])->name('profil.update');
     Route::post('/profil-kelurahan/hero', [AdminController::class, 'updateHero'])->name('profil.hero.update');
@@ -126,4 +130,8 @@ Route::prefix('admin')->name('admin.')->middleware(['jwt.actor:admin', 'role:adm
     Route::delete('/data-warga/{id}', [AdminController::class, 'deleteWarga'])->name('warga.delete');
     Route::post('/data-warga/{id}/akun', [AdminController::class, 'syncAkunWarga'])->name('warga.akun');
     Route::post('/data-warga/{id}/verifikasi', [AdminController::class, 'verifyWarga'])->name('warga.verify');
+
+    // 7. Pengaturan Website (SEO, Maintenance Mode, & Pengaturan Umum)
+    Route::get('/pengaturan', [AdminController::class, 'pengaturan'])->name('pengaturan');
+    Route::post('/pengaturan', [AdminController::class, 'updatePengaturan'])->name('pengaturan.update');
 });

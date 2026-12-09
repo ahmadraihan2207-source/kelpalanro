@@ -103,8 +103,6 @@
                     <a href="{{ route('admin.dashboard') }}" class="hover:text-sky-600 font-bold text-sky-700">Panel Administrator</a>
                     <span>•</span>
                 @endif
-                <a href="{{ route('login') }}" class="hover:text-sky-600">Masuk Pegawai / Staf</a>
-                <span>•</span>
                 <a href="{{ route('register') }}" class="hover:text-sky-600">Pendaftaran Warga</a>
             </div>
         </div>

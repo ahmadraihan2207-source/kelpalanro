@@ -89,19 +89,6 @@
         </div>
     </div>
 
-    <!-- FLASH MESSAGE NOTIFIKASI -->
-    @if(session('success'))
-        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-circle-check text-base text-emerald-600"></i>
-                <span class="font-bold">{{ is_array(session('success')) ? (session('success')['pesan'] ?? 'Operasi berhasil disimpan.') : session('success') }}</span>
-            </div>
-            <button type="button" onclick="this.parentElement.remove()" class="text-emerald-600 hover:text-emerald-900">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-    @endif
-
     <!-- GRID LAYOUT 2 KOLOM -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
@@ -181,14 +168,14 @@
                     </div>
                 </div>
 
-                @if($pengaduan->foto)
+                @if(count($pengaduan->all_fotos) > 0)
                     <div class="space-y-3">
                         <div class="relative group rounded-2xl overflow-hidden border border-slate-200 bg-slate-900/5 max-h-96 flex items-center justify-center">
-                            <img src="{{ asset('storage/' . $pengaduan->foto) }}" 
+                            <img src="{{ asset('storage/' . $pengaduan->all_fotos[0]) }}" 
                                  alt="Dokumentasi Pengaduan" 
                                  id="foto-aduan-preview"
                                  class="max-h-96 w-auto object-contain rounded-2xl group-hover:scale-[1.01] transition duration-200 cursor-pointer"
-                                 onclick="bukaModalFoto('{{ asset('storage/' . $pengaduan->foto) }}')">
+                                 onclick="bukaModalFoto(this.src)">
                             
                             <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-2 pointer-events-none">
                                 <span class="px-3 py-1.5 rounded-lg bg-white/90 text-slate-900 font-bold text-xs flex items-center gap-1.5 shadow-lg">
@@ -197,17 +184,28 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+                        @if(count($pengaduan->all_fotos) > 1)
+                            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
+                                @foreach($pengaduan->all_fotos as $idx => $fotoItem)
+                                    <button type="button" onclick="document.getElementById('foto-aduan-preview').src='{{ asset('storage/' . $fotoItem) }}'"
+                                            class="rounded-xl overflow-hidden border-2 border-slate-200 hover:border-sky-500 aspect-square bg-slate-100 transition cursor-pointer">
+                                        <img src="{{ asset('storage/' . $fotoItem) }}" alt="Foto {{ $idx + 1 }}" class="w-full h-full object-cover">
+                                    </button>
+                                @endforeach
+                            </div>
+                        @endif
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">
                             <span class="flex items-center gap-1.5 font-mono text-[11px]">
                                 <i class="fa-regular fa-image text-slate-400"></i>
-                                {{ basename($pengaduan->foto) }}
+                                {{ count($pengaduan->all_fotos) }} foto terlampir
                             </span>
                             <div class="flex items-center gap-2">
-                                <a href="{{ asset('storage/' . $pengaduan->foto) }}" target="_blank" class="text-sky-600 hover:text-sky-800 font-bold inline-flex items-center gap-1 text-[11px]">
+                                <a href="{{ asset('storage/' . $pengaduan->all_fotos[0]) }}" target="_blank" class="text-sky-600 hover:text-sky-800 font-bold inline-flex items-center gap-1 text-[11px]">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Ukuran Penuh
                                 </a>
                                 <span class="text-slate-300">•</span>
-                                <a href="{{ asset('storage/' . $pengaduan->foto) }}" download class="text-slate-600 hover:text-slate-900 font-bold inline-flex items-center gap-1 text-[11px]">
+                                <a href="{{ asset('storage/' . $pengaduan->all_fotos[0]) }}" download class="text-slate-600 hover:text-slate-900 font-bold inline-flex items-center gap-1 text-[11px]">
                                     <i class="fa-solid fa-download"></i> Unduh Foto
                                 </a>
                             </div>

@@ -8,12 +8,12 @@
 <div class="space-y-6">
 
     <!-- HERO GREETING BANNER -->
-    <div class="rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #0c4a6e 100%);">
+    <div class="rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-white relative overflow-hidden shadow-xl" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #0c4a6e 100%);">
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="max-w-2xl">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white border border-white/30 backdrop-blur-sm shadow-xs mb-3">
                     <i class="fa-solid fa-circle-check text-emerald-300 text-xs"></i>
-                    Sistem Pelayanan Kelurahan Aktif
+                    Layanan Digital Kelurahan Aktif
                 </span>
                 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
                     Selamat Datang di Panel Kelurahan Palanro
@@ -45,7 +45,7 @@
             </div>
 
             <!-- Pejabat Kelurahan Badge -->
-            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex items-center gap-3.5 flex-shrink-0">
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex items-center gap-3.5 w-full md:w-auto flex-shrink-0">
                 <img src="{{ asset('images/lurah.jpg') }}" alt="Foto Lurah" class="w-14 h-14 rounded-xl object-cover border-2 border-white/40 bg-slate-800 shadow-md" onerror="this.src='https://ui-avatars.com/api/?name=Lurah+Palanro&background=0284c7&color=fff'">
                 <div>
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block">Kepala Kelurahan</span>
@@ -127,6 +127,177 @@
             <h3 class="text-2xl font-black text-slate-900 mt-0.5">{{ $totalWarga }}</h3>
             <p class="text-[11px] text-slate-400 mt-2">Data kependudukan & pemohon</p>
         </a>
+
+    </div>
+
+    @php
+        $rasioSelesaiSurat = $totalSurat > 0 ? round(($selesaiSuratCount / $totalSurat) * 100, 1) : 0;
+        $rasioSelesaiAduan = $totalPengaduan > 0 ? round(($selesaiPengaduanCount / $totalPengaduan) * 100, 1) : 0;
+        $rasioVerifikasiWarga = $totalWarga > 0 ? round((($wargaStats['terverifikasi'] ?? 0) / $totalWarga) * 100, 1) : 0;
+        $persenLaki = $totalWarga > 0 ? round((($wargaStats['laki_laki'] ?? 0) / $totalWarga) * 100, 1) : 0;
+        $persenPerempuan = $totalWarga > 0 ? round((($wargaStats['perempuan'] ?? 0) / $totalWarga) * 100, 1) : 0;
+    @endphp
+
+    <!-- SECTION VISUALISASI DATA KUANTITATIF & DIAGRAM -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- DIAGRAM 1: TREN LAYANAN SURAT & PENGADUAN 6 BULAN TERAKHIR -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center text-sm font-bold shrink-0">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Tren Pelayanan 6 Bulan Terakhir</h3>
+                        <p class="text-[11px] text-slate-400">Perbandingan volume permohonan surat & pengaduan warga per bulan</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200 w-fit">
+                    Total Aktivitas: {{ $totalSurat + $totalPengaduan }}
+                </span>
+            </div>
+
+            <div class="relative h-64 sm:h-72 mt-4">
+                <canvas id="chartTrenBulanan"></canvas>
+            </div>
+        </div>
+
+        <!-- DIAGRAM 2: DISTRIBUSI STATUS PERMOHONAN SURAT -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center text-sm font-bold shrink-0">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Status Permohonan Surat</h3>
+                        <p class="text-[11px] text-slate-400">Tingkat penyelesaian: <strong class="text-emerald-600">{{ $rasioSelesaiSurat }}%</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative h-52 sm:h-56 mt-4">
+                <canvas id="chartStatusSurat"></canvas>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 pt-3 border-t border-slate-100 text-center text-[11px]">
+                <div class="p-2 rounded-xl bg-amber-50/70 border border-amber-200/70">
+                    <span class="block text-amber-700 font-bold">Menunggu</span>
+                    <span class="text-sm font-black text-slate-900">{{ $pendingSuratCount }}</span>
+                </div>
+                <div class="p-2 rounded-xl bg-sky-50/70 border border-sky-200/70">
+                    <span class="block text-sky-700 font-bold">Diproses</span>
+                    <span class="text-sm font-black text-slate-900">{{ $prosesSuratCount }}</span>
+                </div>
+                <div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
+                    <span class="block text-emerald-700 font-bold">Selesai</span>
+                    <span class="text-sm font-black text-slate-900">{{ $selesaiSuratCount }}</span>
+                </div>
+                <div class="p-2 rounded-xl bg-rose-50/70 border border-rose-200/70">
+                    <span class="block text-rose-700 font-bold">Ditolak</span>
+                    <span class="text-sm font-black text-slate-900">{{ $ditolakSuratCount }}</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BARIS 2 DIAGRAM KUANTITATIF: KEPENDUDUKAN, KATEGORI ADUAN, & JENIS SURAT POPULER -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- DIAGRAM 3: VERIFIKASI & DEMOGRAFI GENDER WARGA -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center text-sm font-bold shrink-0">
+                        <i class="fa-solid fa-user-check"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Verifikasi & Gender Warga</h3>
+                        <p class="text-[11px] text-slate-400">Terverifikasi: <strong class="text-indigo-600">{{ $rasioVerifikasiWarga }}%</strong> dari {{ $totalWarga }} warga</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative h-48 mt-4">
+                <canvas id="chartVerifikasiWarga"></canvas>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                    <span class="text-sky-700"><i class="fa-solid fa-mars mr-1"></i> Laki-laki: {{ $wargaStats['laki_laki'] ?? 0 }} ({{ $persenLaki }}%)</span>
+                    <span class="text-rose-600"><i class="fa-solid fa-venus mr-1"></i> Perempuan: {{ $wargaStats['perempuan'] ?? 0 }} ({{ $persenPerempuan }}%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden flex">
+                    <div class="bg-sky-500 h-full" style="width: {{ $persenLaki }}%"></div>
+                    <div class="bg-rose-500 h-full" style="width: {{ $persenPerempuan }}%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAGRAM 4: SEBARAN KATEGORI PENGADUAN WARGA -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center text-sm font-bold shrink-0">
+                        <i class="fa-solid fa-chart-bar"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Kategori Pengaduan Warga</h3>
+                        <p class="text-[11px] text-slate-400">Rasio tindak lanjut selesai: <strong class="text-emerald-600">{{ $rasioSelesaiAduan }}%</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative h-56 mt-4">
+                @if($topKategoriPengaduan->isNotEmpty())
+                    <canvas id="chartKategoriPengaduan"></canvas>
+                @else
+                    <div class="h-full flex flex-col items-center justify-center text-slate-400 text-xs">
+                        <i class="fa-regular fa-chart-bar text-3xl mb-2 text-slate-300"></i>
+                        <span>Belum ada data kategori pengaduan.</span>
+                    </div>
+                @endif
+            </div>
+        </div>
+
+        <!-- DATA KUANTITATIF 5: TOP 5 JENIS SURAT TERPOPULER -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center text-sm font-bold shrink-0">
+                        <i class="fa-solid fa-ranking-star"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Top 5 Jenis Surat Diajukan</h3>
+                        <p class="text-[11px] text-slate-400">Distribusi kuantitatif layanan persuratan</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 space-y-3.5 flex-1">
+                @forelse($topJenisSurat as $item)
+                    @php
+                        $pct = $totalSurat > 0 ? round(($item->total / $totalSurat) * 100, 1) : 0;
+                    @endphp
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <span class="font-bold text-slate-700 truncate">{{ $item->jenis_surat }}</span>
+                            <span class="font-extrabold text-sky-700 shrink-0">{{ $item->total }} <span class="text-[10px] font-semibold text-slate-400">({{ $pct }}%)</span></span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-blue-600" style="width: {{ $pct }}%"></div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="h-44 flex flex-col items-center justify-center text-slate-400 text-xs">
+                        <i class="fa-regular fa-file-lines text-3xl mb-2 text-slate-300"></i>
+                        <span>Belum ada data pengajuan surat.</span>
+                    </div>
+                @endforelse
+            </div>
+        </div>
 
     </div>
 
@@ -271,7 +442,7 @@
     <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xs">
         <div class="mb-4">
             <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-cubes text-sky-600"></i> Modul Manajemen Sistem Kelurahan Palanro
+                <i class="fa-solid fa-cubes text-sky-600"></i> Menu Pengelolaan Layanan Kelurahan Palanro
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">Navigasi langsung ke modul pengelolaan yang bersinkronisasi dengan portal warga publik</p>
         </div>
@@ -316,3 +487,135 @@
 </div>
 @endsection
 
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof Chart === 'undefined') return;
+
+    Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
+    Chart.defaults.color = '#64748b';
+
+    // 1. Tren Bulanan (Bar Chart)
+    const trenCtx = document.getElementById('chartTrenBulanan');
+    if (trenCtx) {
+        new Chart(trenCtx, {
+            type: 'bar',
+            data: {
+                labels: @json($monthlyChart['labels'] ?? []),
+                datasets: [
+                    {
+                        label: 'Permohonan Surat',
+                        data: @json($monthlyChart['surat'] ?? []),
+                        backgroundColor: 'rgba(2, 132, 199, 0.85)',
+                        borderRadius: 6,
+                        maxBarThickness: 28,
+                    },
+                    {
+                        label: 'Pengaduan Warga',
+                        data: @json($monthlyChart['pengaduan'] ?? []),
+                        backgroundColor: 'rgba(244, 63, 94, 0.82)',
+                        borderRadius: 6,
+                        maxBarThickness: 28,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', align: 'end', labels: { boxWidth: 12, usePointStyle: true } }
+                },
+                scales: {
+                    y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    }
+
+    // 2. Status Permohonan Surat (Doughnut)
+    const suratCtx = document.getElementById('chartStatusSurat');
+    if (suratCtx) {
+        new Chart(suratCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Menunggu', 'Diproses', 'Selesai', 'Ditolak'],
+                datasets: [{
+                    data: [{{ $pendingSuratCount }}, {{ $prosesSuratCount }}, {{ $selesaiSuratCount }}, {{ $ditolakSuratCount }}],
+                    backgroundColor: ['#f59e0b', '#0ea5e9', '#10b981', '#f43f5e'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '64%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } }
+                }
+            }
+        });
+    }
+
+    // 3. Status Verifikasi Warga (Doughnut)
+    const wargaCtx = document.getElementById('chartVerifikasiWarga');
+    if (wargaCtx) {
+        new Chart(wargaCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Terverifikasi', 'Menunggu ACC', 'Belum Lengkap', 'Ditolak'],
+                datasets: [{
+                    data: [
+                        {{ $wargaStats['terverifikasi'] ?? 0 }},
+                        {{ $wargaStats['menunggu'] ?? 0 }},
+                        {{ $wargaStats['belum_lengkap'] ?? 0 }},
+                        {{ $wargaStats['ditolak'] ?? 0 }}
+                    ],
+                    backgroundColor: ['#10b981', '#f59e0b', '#94a3b8', '#f43f5e'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '62%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } }
+                }
+            }
+        });
+    }
+
+    // 4. Kategori Pengaduan (Horizontal Bar)
+    const aduanCtx = document.getElementById('chartKategoriPengaduan');
+    if (aduanCtx) {
+        new Chart(aduanCtx, {
+            type: 'bar',
+            data: {
+                labels: @json($topKategoriPengaduan->pluck('kategori_label')->values()),
+                datasets: [{
+                    label: 'Jumlah Aduan',
+                    data: @json($topKategoriPengaduan->pluck('total')->values()),
+                    backgroundColor: 'rgba(225, 29, 72, 0.8)',
+                    borderRadius: 6,
+                    maxBarThickness: 22
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+    }
+});
+</script>
+@endpush

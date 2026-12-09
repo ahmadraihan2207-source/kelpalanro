@@ -229,4 +229,105 @@ class FonnteNotificationTest extends TestCase
         $this->assertStringContainsString('FONNTE_TOKEN', (string) $result['error']);
         Http::assertNothingSent();
     }
+
+    public function test_citizen_registration_triggers_fonnte_whatsapp(): void
+    {
+        Config::set('services.fonnte.token', 'test-fonnte-token');
+        Http::fake([
+            'https://api.fonnte.com/send' => Http::response(['status' => true, 'detail' => 'success'], 200),
+        ]);
+
+        $this->createAdmin();
+
+        $response = $this->post(route('register.post'), [
+            'nik' => '7311000000000888',
+            'nama' => 'Budi Santoso',
+            'email' => 'budi.reg@example.test',
+            'no_hp' => '081234567777',
+            'jenis_kelamin' => 'Laki-laki',
+            'password' => 'Palanro#2026',
+            'password_confirmation' => 'Palanro#2026',
+        ]);
+
+        $response->assertRedirect(route('profile'));
+        $response->assertSessionHas('success');
+
+        Http::assertSent(function ($request) {
+            return $request->url() === 'https://api.fonnte.com/send'
+                && $request['target'] === '6281234567777'
+                && str_contains($request['message'], 'PENDAFTARAN AKUN WARGA BERHASIL')
+                && str_contains($request['message'], 'Budi Santoso');
+        });
+
+        Http::assertSent(function ($request) {
+            return $request->url() === 'https://api.fonnte.com/send'
+                && $request['target'] === '6281234569999'
+                && str_contains($request['message'], 'PENDAFTARAN AKUN WARGA BARU')
+                && str_contains($request['message'], 'Budi Santoso');
+        });
+    }
+
+    public function test_surat_pengaduan_and_warga_status_changes_trigger_fonnte_whatsapp(): void
+    {
+        Config::set('services.fonnte.token', 'test-fonnte-token');
+        Http::fake([
+            'https://api.fonnte.com/send' => Http::response(['status' => true, 'detail' => 'success'], 200),
+        ]);
+
+        [$wargaUser, $warga] = $this->createWarga();
+        $warga->update(['status_verifikasi' => 'menunggu']);
+        $adminUser = $this->createAdmin();
+
+        $surat = PengajuanSurat::create([
+            'id_pengajuan' => 'SRT-WA-001',
+            'user_id' => $wargaUser->id_user,
+            'warga_id' => $warga->id_warga,
+            'jenis_surat' => 'Surat Keterangan Usaha (SKU)',
+            'keperluan' => 'Usaha dagang',
+            'status' => 'menunggu',
+            'tanggal_pengajuan' => now()->toDateString(),
+        ]);
+
+        $pengaduan = Pengaduan::create([
+            'id_pengaduan' => 'PGD-WA-001',
+            'user_id' => $wargaUser->id_user,
+            'warga_id' => $warga->id_warga,
+            'kategori' => 'Infrastruktur',
+            'judul' => 'Lampu Jalan Mati',
+            'isi_pengaduan' => 'Lampu jalan padam.',
+            'status' => 'menunggu',
+            'tanggal_pengaduan' => now()->toDateString(),
+        ]);
+
+        // 1. Layanan Surat status changes (proses, selesai, ditolak)
+        foreach (['proses', 'selesai', 'ditolak'] as $status) {
+            $this->actingAs($adminUser)->post(route('admin.surat.status', $surat->id_pengajuan), [
+                'status' => $status,
+                'catatan' => 'Catatan ' . $status,
+            ])->assertRedirect();
+        }
+
+        // 2. Pengaduan Warga status changes (proses, selesai, ditolak)
+        foreach (['proses', 'selesai', 'ditolak'] as $status) {
+            $this->actingAs($adminUser)->post(route('admin.pengaduan.status', $pengaduan->id_pengaduan), [
+                'status' => $status,
+                'tanggapan' => 'Tanggapan ' . $status,
+            ])->assertRedirect();
+        }
+
+        // 3. Data Warga Terdaftar verification status changes (approve & reject)
+        $this->actingAs($adminUser)->post(route('admin.warga.verify', $warga->id_warga), [
+            'action' => 'approve',
+        ])->assertRedirect(route('admin.warga'));
+
+        $this->actingAs($adminUser)->post(route('admin.warga.verify', $warga->id_warga), [
+            'action' => 'reject',
+            'catatan_verifikasi' => 'Foto KTP buram.',
+        ])->assertRedirect(route('admin.warga'));
+
+        Http::assertSent(fn ($req) => $req['target'] === '6281234560001' && str_contains($req['message'], 'SRT-WA-001') && str_contains($req['message'], 'Catatan ditolak'));
+        Http::assertSent(fn ($req) => $req['target'] === '6281234560001' && str_contains($req['message'], 'PGD-WA-001') && str_contains($req['message'], 'Tanggapan selesai'));
+        Http::assertSent(fn ($req) => $req['target'] === '6281234560001' && str_contains($req['message'], 'Terverifikasi (Disetujui Admin)'));
+        Http::assertSent(fn ($req) => $req['target'] === '6281234560001' && str_contains($req['message'], 'Verifikasi Ditolak') && str_contains($req['message'], 'Foto KTP buram.'));
+    }
 }

@@ -265,7 +265,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
             <!-- KOLOM KONTEN UTAMA ARTIKEL (8 Kolom) -->
-            <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden p-6 sm:p-10 space-y-6">
+            <article class="lg:col-span-8 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden p-4 sm:p-6 lg:p-10 space-y-5 sm:space-y-6">
                 
                 <!-- 1. Metadata Header Grid (4 Kolom) -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 text-xs">
@@ -309,7 +309,7 @@
                         Dokumentasi: {{ $selectedBerita->judul }} — Kelurahan Palanro
                     </p>
                 @else
-                    <div class="rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white p-8 flex items-center justify-between shadow-inner">
+                    <div class="rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-inner">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-sky-200 block mb-1">Siaran Pers Resmi</span>
                             <h3 class="text-xl font-bold max-w-lg">{{ $selectedBerita->judul }}</h3>
@@ -628,7 +628,7 @@
                         {{ $beritaList->links() }}
                     </div>
                 @else
-                    <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center max-w-md mx-auto">
+                    <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 text-center max-w-md mx-auto">
                         <i class="fa-solid fa-file-circle-question text-3xl text-slate-400 mb-2"></i>
                         <h4 class="font-bold text-sm text-slate-800">Tidak Ada Berita Ditemukan</h4>
                         <p class="text-xs text-slate-500 mt-1">

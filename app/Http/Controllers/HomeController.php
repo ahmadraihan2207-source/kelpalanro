@@ -6,6 +6,7 @@ use App\Models\Berita;
 use App\Models\Pengaduan;
 use App\Models\PengajuanSurat;
 use App\Models\ProfilKelurahan;
+use App\Models\SiteSetting;
 use App\Models\Warga;
 use Illuminate\View\View;
 
@@ -69,9 +70,11 @@ class HomeController extends Controller
             ];
         }
 
-        // 5. Headline Pengumuman Terbaru
-        $runningAnnouncement = $beritaTerbaru->first()?->judul 
-            ?? 'Pelayanan Mandiri Masyarakat Kelurahan Palanro Kini Aktif Daring 24 Jam';
+        // 5. Headline Pengumuman Terbaru (Dari Pengaturan Website)
+        $runningAnnouncement = SiteSetting::getValue(
+            'site_announcement',
+            'Pelayanan Mandiri Masyarakat Kelurahan Palanro Kini Aktif Daring 24 Jam'
+        );
 
         return view('welcome', compact(
             'profil',

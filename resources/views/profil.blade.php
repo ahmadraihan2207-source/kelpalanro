@@ -514,7 +514,7 @@
                                     </div>
 
                                     <!-- Proporsi Gender & Verifikasi -->
-                                    <div class="grid grid-cols-3 gap-2.5 mb-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
                                         <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 text-center">
                                             <span class="text-[10px] font-bold text-slate-400 uppercase block">Laki-laki</span>
                                             <span class="text-base font-black text-sky-700">{{ $wStats['laki_laki'] ?? 0 }}</span>
@@ -977,7 +977,7 @@
             </div>
 
             <!-- Kartu Utama Visi -->
-            <div data-aos="fade-up" class="mb-10 bg-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-lg border border-slate-800 relative overflow-hidden text-center">
+            <div data-aos="fade-up" class="mb-8 sm:mb-10 bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-12 shadow-lg border border-slate-800 relative overflow-hidden text-center">
                 <!-- Garis Aksen Gradient Tegas di Bagian Atas -->
                 <div class="h-1.5 w-full bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 absolute top-0 left-0 right-0"></div>
 
@@ -1060,7 +1060,7 @@
             </script>
             <div id="bagan-organisasi-root" class="w-full">
                 <!-- Fallback Loading State -->
-                <div class="w-full min-h-[380px] flex flex-col items-center justify-center p-12 bg-white rounded-3xl border border-slate-200 text-slate-500 space-y-3">
+                <div class="w-full min-h-[280px] sm:min-h-[380px] flex flex-col items-center justify-center p-6 sm:p-12 bg-white rounded-2xl sm:rounded-3xl border border-slate-200 text-slate-500 space-y-3 text-center">
                     <i class="fa-solid fa-spinner fa-spin text-3xl text-sky-600"></i>
                     <p class="text-sm font-semibold">Memuat Bagan Struktur Organisasi Interaktif...</p>
                 </div>

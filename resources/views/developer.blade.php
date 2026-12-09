@@ -59,165 +59,93 @@
                 </div>
 
                 <!-- Bagan Formasi 3 - 3 - 2 (Statis 8 Orang, Placeholder Foto + Nama + Garis Struktur) -->
-                <div class="bg-gradient-to-b from-sky-50/40 via-white to-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-8">
+                <div class="bg-gradient-to-b from-sky-50/40 via-white to-slate-50 rounded-2xl sm:rounded-3xl border border-slate-200 p-2.5 sm:p-8">
                     <div class="flex flex-col items-center">
 
                         <!-- Baris 1: 3 Orang -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
-                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
-                                <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
-                                    <div class="tim-flip-inner">
-                                        <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
-                                            <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 1 Depan</span>
-                                        </div>
-                                        <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
-                                            <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
-                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 1 Belakang</span>
-                                        </div>
-                                    </div>
+                        <div class="grid grid-cols-3 gap-1.5 sm:gap-4 max-w-4xl w-full mx-auto">
+                            <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 hover:border-sky-400 p-2 sm:p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition duration-300">
+                                <div class="w-full max-w-[84px] sm:max-w-none sm:w-40 aspect-[2/3] mx-auto mb-1.5 sm:mb-4 shrink-0 rounded-lg sm:rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shadow-2xs">
+                                    <img src="{{ asset('images/developer/ahmad-raihan.jpg') }}" alt="AHMAD RAIHAN NOOR AZHAR" class="w-full h-full object-cover object-top">
                                 </div>
-                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Ahmad Raihan Noor Azhar</h3>
+                                <h3 class="text-[9px] sm:text-sm font-black text-slate-900 leading-tight sm:leading-snug break-words w-full">AHMAD RAIHAN NOOR AZHAR</h3>
                             </div>
 
-                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
-                                <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
-                                    <div class="tim-flip-inner">
-                                        <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
-                                            <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 2 Depan</span>
-                                        </div>
-                                        <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
-                                            <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
-                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 2 Belakang</span>
-                                        </div>
-                                    </div>
+                            <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 hover:border-sky-400 p-2 sm:p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition duration-300">
+                                <div class="w-full max-w-[84px] sm:max-w-none sm:w-40 aspect-[2/3] mx-auto mb-1.5 sm:mb-4 shrink-0 rounded-lg sm:rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shadow-2xs">
+                                    <img src="{{ asset('images/developer/jurnalia.jpg') }}" alt="JURNALIA ALTIRSA MADETEN" class="w-full h-full object-cover object-top">
                                 </div>
-                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Jurnalia Altirsa Madeten</h3>
+                                <h3 class="text-[9px] sm:text-sm font-black text-slate-900 leading-tight sm:leading-snug break-words w-full">JURNALIA ALTIRSA MADETEN</h3>
                             </div>
 
-                            <div class="tim-3d-card bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
-                                <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
-                                    <div class="tim-flip-inner">
-                                        <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
-                                            <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 3 Depan</span>
-                                        </div>
-                                        <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
-                                            <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
-                                            <span class="text-[10px] font-bold uppercase tracking-wider">Foto 3 Belakang</span>
-                                        </div>
-                                    </div>
+                            <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 hover:border-sky-400 p-2 sm:p-5 shadow-2xs hover:shadow-xl text-center h-full flex flex-col items-center transition duration-300">
+                                <div class="w-full max-w-[84px] sm:max-w-none sm:w-40 aspect-[2/3] mx-auto mb-1.5 sm:mb-4 shrink-0 rounded-lg sm:rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shadow-2xs">
+                                    <img src="{{ asset('images/developer/rahil.jpg') }}" alt="RAHIL RAHMAT HAMID" class="w-full h-full object-cover object-top">
                                 </div>
-                                <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 3</h3>
+                                <h3 class="text-[9px] sm:text-sm font-black text-slate-900 leading-tight sm:leading-snug break-words w-full">RAHIL RAHMAT HAMID</h3>
                             </div>
                         </div>
 
                         <!-- Garis Penghubung Baris 1 ke Baris 2 -->
-                        <div class="w-0.5 h-6 sm:h-7 bg-slate-300"></div>
-                        <div class="hidden sm:block w-full max-w-2xl h-0.5 bg-slate-300"></div>
+                        <div class="w-0.5 h-3.5 sm:h-7 bg-slate-300"></div>
+                        <div class="w-2/3 max-w-2xl h-0.5 bg-slate-300"></div>
 
                         <!-- Baris 2: 3 Orang -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl w-full mx-auto">
+                        <div class="grid grid-cols-3 gap-1.5 sm:gap-4 max-w-4xl w-full mx-auto">
                             <div class="flex flex-col items-center h-full">
-                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
-                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
-                                        <div class="tim-flip-inner">
-                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 4 Depan</span>
-                                            </div>
-                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 4 Belakang</span>
-                                            </div>
-                                        </div>
+                                <div class="w-0.5 h-3 sm:h-5 bg-slate-300"></div>
+                                <div class="w-full flex-1 bg-white rounded-xl sm:rounded-2xl border border-slate-200 hover:border-sky-400 p-2 sm:p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300">
+                                    <div class="w-full max-w-[84px] sm:max-w-none sm:w-40 aspect-[2/3] mx-auto mb-1.5 sm:mb-4 shrink-0 rounded-lg sm:rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shadow-2xs">
+                                        <img src="{{ asset('images/developer/jessica.jpg') }}" alt="JESSICA AGNESIA URIA" class="w-full h-full object-cover object-top">
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 4</h3>
+                                    <h3 class="text-[9px] sm:text-sm font-black text-slate-900 leading-tight sm:leading-snug break-words w-full">JESSICA AGNESIA URIA</h3>
                                 </div>
                             </div>
 
                             <div class="flex flex-col items-center h-full">
-                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
-                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
-                                        <div class="tim-flip-inner">
-                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 5 Depan</span>
-                                            </div>
-                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 5 Belakang</span>
-                                            </div>
-                                        </div>
+                                <div class="w-0.5 h-3 sm:h-5 bg-slate-300"></div>
+                                <div class="w-full flex-1 bg-white rounded-xl sm:rounded-2xl border border-slate-200 hover:border-sky-400 p-2 sm:p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300">
+                                    <div class="w-full max-w-[84px] sm:max-w-none sm:w-40 aspect-[2/3] mx-auto mb-1.5 sm:mb-4 shrink-0 rounded-lg sm:rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shadow-2xs">
+                                        <img src="{{ asset('images/developer/elda.jpg') }}" alt="ELDA SILAMBA" class="w-full h-full object-cover object-top">
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 5</h3>
+                                    <h3 class="text-[9px] sm:text-sm font-black text-slate-900 leading-tight sm:leading-snug break-words w-full">ELDA SILAMBA</h3>
                                 </div>
                             </div>
 
                             <div class="flex flex-col items-center h-full">
-                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
-                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
-                                        <div class="tim-flip-inner">
-                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 6 Depan</span>
-                                            </div>
-                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 6 Belakang</span>
-                                            </div>
-                                        </div>
+                                <div class="w-0.5 h-3 sm:h-5 bg-slate-300"></div>
+                                <div class="w-full flex-1 bg-white rounded-xl sm:rounded-2xl border border-slate-200 hover:border-sky-400 p-2 sm:p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300">
+                                    <div class="w-full max-w-[84px] sm:max-w-none sm:w-40 aspect-[2/3] mx-auto mb-1.5 sm:mb-4 shrink-0 rounded-lg sm:rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shadow-2xs">
+                                        <img src="{{ asset('images/developer/fransiska.jpg') }}" alt="FRANSISKA TUMANAN" class="w-full h-full object-cover object-top">
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 6</h3>
+                                    <h3 class="text-[9px] sm:text-sm font-black text-slate-900 leading-tight sm:leading-snug break-words w-full">FRANSISKA TUMANAN</h3>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Garis Penghubung Baris 2 ke Baris 3 -->
-                        <div class="w-0.5 h-6 sm:h-7 bg-slate-300"></div>
-                        <div class="hidden sm:block w-full max-w-sm h-0.5 bg-slate-300"></div>
+                        <div class="w-0.5 h-3.5 sm:h-7 bg-slate-300"></div>
+                        <div class="w-[38%] sm:w-full max-w-sm h-0.5 bg-slate-300"></div>
 
                         <!-- Baris 3: 2 Orang -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl w-full mx-auto">
+                        <div class="grid grid-cols-2 gap-1.5 sm:gap-4 w-[76%] sm:w-full max-w-2xl mx-auto">
                             <div class="flex flex-col items-center h-full">
-                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
-                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
-                                        <div class="tim-flip-inner">
-                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 7 Depan</span>
-                                            </div>
-                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 7 Belakang</span>
-                                            </div>
-                                        </div>
+                                <div class="w-0.5 h-3 sm:h-5 bg-slate-300"></div>
+                                <div class="w-full flex-1 bg-white rounded-xl sm:rounded-2xl border border-slate-200 hover:border-sky-400 p-2 sm:p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300">
+                                    <div class="w-full max-w-[84px] sm:max-w-none sm:w-40 aspect-[2/3] mx-auto mb-1.5 sm:mb-4 shrink-0 rounded-lg sm:rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shadow-2xs">
+                                        <img src="{{ asset('images/developer/giovano.jpg') }}" alt="GIOVANO HIZKIA LATI" class="w-full h-full object-cover object-top">
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 7</h3>
+                                    <h3 class="text-[9px] sm:text-sm font-black text-slate-900 leading-tight sm:leading-snug break-words w-full">GIOVANO HIZKIA LATI</h3>
                                 </div>
                             </div>
 
                             <div class="flex flex-col items-center h-full">
-                                <div class="hidden sm:block w-0.5 h-5 bg-slate-300"></div>
-                                <div class="tim-3d-card w-full flex-1 bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
-                                    <div class="tim-flip-wrap w-24 h-28 mx-auto mb-3 shrink-0">
-                                        <div class="tim-flip-inner">
-                                            <div class="tim-flip-front rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-user text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 8 Depan</span>
-                                            </div>
-                                            <div class="tim-flip-back rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 text-sky-600 flex flex-col items-center justify-center">
-                                                <i class="fa-solid fa-camera-rotate text-2xl mb-1"></i>
-                                                <span class="text-[10px] font-bold uppercase tracking-wider">Foto 8 Belakang</span>
-                                            </div>
-                                        </div>
+                                <div class="w-0.5 h-3 sm:h-5 bg-slate-300"></div>
+                                <div class="w-full flex-1 bg-white rounded-xl sm:rounded-2xl border border-slate-200 hover:border-sky-400 p-2 sm:p-5 shadow-2xs hover:shadow-xl text-center flex flex-col items-center transition duration-300">
+                                    <div class="w-full max-w-[84px] sm:max-w-none sm:w-40 aspect-[2/3] mx-auto mb-1.5 sm:mb-4 shrink-0 rounded-lg sm:rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden shadow-2xs">
+                                        <img src="{{ asset('images/developer/euanggelion.jpg') }}" alt="EUANGGELION KODO TODINGAN" class="w-full h-full object-cover object-top">
                                     </div>
-                                    <h3 class="text-xs sm:text-sm font-black text-slate-900 leading-snug break-words w-full">Nama Anggota 8</h3>
+                                    <h3 class="text-[9px] sm:text-sm font-black text-slate-900 leading-tight sm:leading-snug break-words w-full">EUANGGELION KODO TODINGAN</h3>
                                 </div>
                             </div>
                         </div>
@@ -246,94 +174,47 @@
                     <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-sky-500/20 blur-3xl rounded-full"></div>
 
                     <!-- Swiper 3D Coverflow -->
+                    @php
+                        $galeriSlides = [
+                            ['img' => 'images/developer/galeri/galeri-1.jpg', 'judul' => 'Penerimaan Mahasiswa KKNT', 'sub' => 'Kantor Kelurahan Palanro', 'bg' => 'from-sky-700 via-sky-900 to-slate-950', 'icon' => 'text-sky-300', 'badge' => 'text-sky-200', 'caption' => 'text-sky-300'],
+                            ['img' => 'images/developer/galeri/galeri-2.jpg', 'portrait' => true, 'judul' => 'Perancangan Sistem Layanan', 'sub' => 'Pengembangan Website Kelurahan', 'bg' => 'from-emerald-700 via-emerald-900 to-slate-950', 'icon' => 'text-emerald-300', 'badge' => 'text-emerald-200', 'caption' => 'text-emerald-300'],
+                            ['img' => 'images/developer/galeri/galeri-3.jpg', 'judul' => 'Pelatihan Perangkat Kelurahan', 'sub' => 'Pengelolaan Panel Admin', 'bg' => 'from-indigo-700 via-indigo-900 to-slate-950', 'icon' => 'text-indigo-300', 'badge' => 'text-indigo-200', 'caption' => 'text-indigo-300'],
+                            ['img' => 'images/developer/galeri/galeri-4.jpg', 'judul' => 'Sosialisasi Layanan Digital', 'sub' => 'Bersama Warga Kelurahan Palanro', 'bg' => 'from-amber-700 via-amber-900 to-slate-950', 'icon' => 'text-amber-300', 'badge' => 'text-amber-200', 'caption' => 'text-amber-300'],
+                            ['img' => 'images/developer/galeri/galeri-5.jpg', 'judul' => 'Dokumentasi Tim KKNT', 'sub' => 'KKNT UNDIPA Makassar 2026', 'bg' => 'from-rose-700 via-rose-900 to-slate-950', 'icon' => 'text-rose-300', 'badge' => 'text-rose-200', 'caption' => 'text-rose-300'],
+                            ['img' => 'images/developer/galeri/galeri-6.jpg', 'judul' => 'Observasi Wilayah & Lingkungan', 'sub' => 'Pendataan Kelurahan Palanro', 'bg' => 'from-cyan-700 via-cyan-900 to-slate-950', 'icon' => 'text-cyan-300', 'badge' => 'text-cyan-200', 'caption' => 'text-cyan-300'],
+                            ['img' => 'images/developer/galeri/galeri-7.jpg', 'judul' => 'Koordinasi Aparat Kelurahan', 'sub' => 'Sinergi Program Kerja KKNT', 'bg' => 'from-violet-700 via-violet-900 to-slate-950', 'icon' => 'text-violet-300', 'badge' => 'text-violet-200', 'caption' => 'text-violet-300'],
+                            ['img' => 'images/developer/galeri/galeri-8.jpg', 'judul' => 'Digitalisasi Arsip & Surat', 'sub' => 'Layanan Administrasi Terpadu', 'bg' => 'from-teal-700 via-teal-900 to-slate-950', 'icon' => 'text-teal-300', 'badge' => 'text-teal-200', 'caption' => 'text-teal-300'],
+                            ['img' => 'images/developer/galeri/galeri-9.jpg', 'judul' => 'Pendampingan Warga', 'sub' => 'Penggunaan Layanan Mandiri', 'bg' => 'from-orange-700 via-orange-900 to-slate-950', 'icon' => 'text-orange-300', 'badge' => 'text-orange-200', 'caption' => 'text-orange-300'],
+                            ['img' => null, 'judul' => 'Kegiatan Jumat Bersih', 'sub' => 'Kerja Bakti Lingkungan Palanro', 'bg' => 'from-lime-700 via-lime-900 to-slate-950', 'icon' => 'text-lime-300', 'badge' => 'text-lime-200', 'caption' => 'text-lime-300'],
+                            ['img' => null, 'judul' => 'Evaluasi & Uji Coba Sistem', 'sub' => 'Kantor Kelurahan Palanro', 'bg' => 'from-fuchsia-700 via-fuchsia-900 to-slate-950', 'icon' => 'text-fuchsia-300', 'badge' => 'text-fuchsia-200', 'caption' => 'text-fuchsia-300'],
+                            ['img' => null, 'judul' => 'Penarikan & Penyerahan Sistem', 'sub' => 'KKNT UNDIPA Makassar 2026', 'bg' => 'from-blue-700 via-blue-900 to-slate-950', 'icon' => 'text-blue-300', 'badge' => 'text-blue-200', 'caption' => 'text-blue-300'],
+                        ];
+                    @endphp
                     <div class="swiper galeri-3d-swiper w-full py-6 sm:py-8">
                         <div class="swiper-wrapper items-center">
-
-                            <!-- Slide 1 -->
-                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
-                                <div class="w-full h-full bg-gradient-to-br from-sky-700 via-sky-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
-                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                        <i class="fa-regular fa-image text-3xl text-sky-300"></i>
+                            @foreach ($galeriSlides as $idx => $slide)
+                                @php $num = str_pad($idx + 1, 2, '0', STR_PAD_LEFT); @endphp
+                                <!-- Slide {{ $idx + 1 }} -->
+                                <div class="swiper-slide {{ !empty($slide['portrait']) ? '!w-[160px] sm:!w-[192px] md:!w-[214px]' : '!w-[270px] sm:!w-[430px] md:!w-[500px]' }} !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
+                                    @if (!empty($slide['img']))
+                                        <img src="{{ asset($slide['img']) }}" alt="{{ $slide['judul'] }}" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                                    @else
+                                        <div class="w-full h-full bg-gradient-to-br {{ $slide['bg'] }} flex flex-col items-center justify-center text-white/80 p-4">
+                                            <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                                                <i class="fa-regular fa-image text-3xl {{ $slide['icon'] }}"></i>
+                                            </div>
+                                            <span class="text-xs font-extrabold uppercase tracking-widest {{ $slide['badge'] }}">Foto Galeri {{ $idx + 1 }}</span>
+                                        </div>
+                                    @endif
+                                    <span class="absolute top-3 left-3 z-20 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md {{ $slide['badge'] }} border border-white/15">
+                                        {{ $num }} / 12
+                                    </span>
+                                    <div class="absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent pt-8 pb-3.5 px-4 sm:px-5 text-white">
+                                        <span class="text-xs sm:text-sm font-black block">{{ $slide['judul'] }}</span>
+                                        <span class="text-[11px] {{ $slide['caption'] }} font-medium">{{ $slide['sub'] }}</span>
                                     </div>
-                                    <span class="text-xs font-extrabold uppercase tracking-widest text-sky-200">Foto Galeri 1</span>
                                 </div>
-                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-sky-200 border border-white/15">
-                                    01 / 05
-                                </span>
-                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
-                                    <span class="text-xs sm:text-sm font-black block">Penerimaan Mahasiswa KKNT</span>
-                                    <span class="text-[11px] text-sky-300 font-medium">Kantor Kelurahan Palanro</span>
-                                </div>
-                            </div>
-
-                            <!-- Slide 2 -->
-                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
-                                <div class="w-full h-full bg-gradient-to-br from-emerald-700 via-emerald-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
-                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                        <i class="fa-regular fa-image text-3xl text-emerald-300"></i>
-                                    </div>
-                                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-200">Foto Galeri 2</span>
-                                </div>
-                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-emerald-200 border border-white/15">
-                                    02 / 05
-                                </span>
-                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
-                                    <span class="text-xs sm:text-sm font-black block">Perancangan Sistem Layanan</span>
-                                    <span class="text-[11px] text-emerald-300 font-medium">Pengembangan Website Kelurahan</span>
-                                </div>
-                            </div>
-
-                            <!-- Slide 3 -->
-                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
-                                <div class="w-full h-full bg-gradient-to-br from-indigo-700 via-indigo-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
-                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                        <i class="fa-regular fa-image text-3xl text-indigo-300"></i>
-                                    </div>
-                                    <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-200">Foto Galeri 3</span>
-                                </div>
-                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-indigo-200 border border-white/15">
-                                    03 / 05
-                                </span>
-                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
-                                    <span class="text-xs sm:text-sm font-black block">Pelatihan Perangkat Kelurahan</span>
-                                    <span class="text-[11px] text-indigo-300 font-medium">Pengelolaan Panel Admin</span>
-                                </div>
-                            </div>
-
-                            <!-- Slide 4 -->
-                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
-                                <div class="w-full h-full bg-gradient-to-br from-amber-700 via-amber-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
-                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                        <i class="fa-regular fa-image text-3xl text-amber-300"></i>
-                                    </div>
-                                    <span class="text-xs font-extrabold uppercase tracking-widest text-amber-200">Foto Galeri 4</span>
-                                </div>
-                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-amber-200 border border-white/15">
-                                    04 / 05
-                                </span>
-                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
-                                    <span class="text-xs sm:text-sm font-black block">Sosialisasi Layanan Digital</span>
-                                    <span class="text-[11px] text-amber-300 font-medium">Bersama Warga Kelurahan Palanro</span>
-                                </div>
-                            </div>
-
-                            <!-- Slide 5 -->
-                            <div class="swiper-slide !w-[270px] sm:!w-[430px] md:!w-[500px] !h-60 sm:!h-72 md:!h-80 rounded-2xl overflow-hidden bg-slate-800 border border-white/20 shadow-2xl relative group">
-                                <div class="w-full h-full bg-gradient-to-br from-rose-700 via-rose-900 to-slate-950 flex flex-col items-center justify-center text-white/80 p-4">
-                                    <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                                        <i class="fa-regular fa-image text-3xl text-rose-300"></i>
-                                    </div>
-                                    <span class="text-xs font-extrabold uppercase tracking-widest text-rose-200">Foto Galeri 5</span>
-                                </div>
-                                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md text-rose-200 border border-white/15">
-                                    05 / 05
-                                </span>
-                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-4 sm:p-5 text-white">
-                                    <span class="text-xs sm:text-sm font-black block">Dokumentasi Tim KKNT</span>
-                                    <span class="text-[11px] text-rose-300 font-medium">KKNT UNDIPA Makassar 2026</span>
-                                </div>
-                            </div>
-
+                            @endforeach
                         </div>
                     </div>
 
@@ -410,36 +291,8 @@
 @endsection
 
 @push('styles')
-<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <style>
-    .tim-flip-wrap {
-        perspective: 900px;
-    }
-    .tim-flip-inner {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        transform-style: preserve-3d;
-        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .tim-3d-card:hover .tim-flip-inner,
-    .tim-3d-card.is-flipped .tim-flip-inner {
-        transform: rotateY(180deg);
-    }
-    .tim-flip-front,
-    .tim-flip-back {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-        overflow: hidden;
-    }
-    .tim-flip-back {
-        transform: rotateY(180deg);
-    }
     .galeri-3d-swiper .swiper-slide {
         transition: opacity 0.35s ease, box-shadow 0.35s ease;
         opacity: 0.55;

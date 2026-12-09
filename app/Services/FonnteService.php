@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Models\Admin;
 use App\Models\Pengaduan;
 use App\Models\PengajuanSurat;
+use App\Models\User;
+use App\Models\Warga;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -386,6 +388,116 @@ class FonnteService
 
         $msg .= "\n🔗 Cek rincian laporan: {$trackUrl}\n\n"
               . "_Pemerintah Kelurahan Palanro, Kec. Mallusetasi, Kab. Barru_";
+
+        return self::send($target, $msg);
+    }
+
+    /**
+     * Send welcome WhatsApp notification when a citizen registers a new account.
+     *
+     * @return array{success: bool, response: ?string, error: ?string}
+     */
+    public static function notifyCitizenRegistered(User $user, Warga $warga): array
+    {
+        $target = trim((string) ($warga->no_hp ?? ''));
+        if ($target === '') {
+            return [
+                'success' => false,
+                'response' => null,
+                'error' => 'Nomor WhatsApp warga belum tersedia.',
+            ];
+        }
+
+        $nik = (string) ($warga->nik ?? '');
+        $maskedNik = strlen($nik) >= 10
+            ? substr($nik, 0, 6) . '******' . substr($nik, -4)
+            : $nik;
+
+        $profileUrl = url('/profil-saya#biodata');
+
+        $msg = "👋 *PENDAFTARAN AKUN WARGA BERHASIL*\n"
+             . "Kantor Kelurahan Palanro, Barru\n"
+             . "----------------------------------------\n"
+             . "Halo Bapak/Ibu *{$user->nama}*,\n\n"
+             . "Akun layanan digital Kelurahan Palanro Anda telah *BERHASIL DIDAFTARKAN*:\n\n"
+             . "🆔 *ID Akun:* `{$user->id_user}`\n"
+             . "🪪 *NIK:* `{$maskedNik}`\n"
+             . "📧 *Email:* {$user->email}\n"
+             . "📌 *Status:* Menunggu Kelengkapan Biodata & Verifikasi Admin\n\n"
+             . "Silakan lengkapi biodata serta unggah dokumen kependudukan (KTP/KK) melalui tautan berikut agar akun Anda dapat diverifikasi admin:\n"
+             . "🔗 {$profileUrl}\n\n"
+             . "_Pesan otomatis resmi Pemerintah Kelurahan Palanro_";
+
+        $result = self::send($target, $msg);
+
+        $adminPhone = self::resolveAdminPhone();
+        if ($adminPhone !== '' && self::normalizeDigits($adminPhone) !== self::normalizeDigits($target)) {
+            $adminWargaUrl = url('/admin/data-warga');
+            $adminMsg = "🆕 *PENDAFTARAN AKUN WARGA BARU*\n"
+                      . "Kelurahan Palanro, Barru\n"
+                      . "----------------------------------------\n"
+                      . "👤 *Nama:* {$user->nama}\n"
+                      . "🪪 *NIK:* `{$maskedNik}`\n"
+                      . "📱 *No. WA:* {$target}\n\n"
+                      . "🔗 *Kelola Data Warga:* {$adminWargaUrl}";
+
+            self::send($adminPhone, $adminMsg);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Send WhatsApp notification when citizen verification status changes.
+     *
+     * @return array{success: bool, response: ?string, error: ?string}
+     */
+    public static function notifyWargaVerificationStatusUpdated(Warga $warga): array
+    {
+        $target = trim((string) ($warga->no_hp ?? ''));
+        if ($target === '') {
+            return [
+                'success' => false,
+                'response' => null,
+                'error' => 'Nomor WhatsApp warga belum tersedia.',
+            ];
+        }
+
+        $nama = $warga->nama ?? 'Warga';
+        $nik = (string) ($warga->nik ?? '');
+        $maskedNik = strlen($nik) >= 10
+            ? substr($nik, 0, 6) . '******' . substr($nik, -4)
+            : $nik;
+
+        $statusLabels = [
+            'terverifikasi' => '✅ Terverifikasi (Disetujui Admin)',
+            'menunggu' => '⏳ Menunggu Verifikasi Admin',
+            'ditolak' => '❌ Verifikasi Ditolak (Perlu Perbaikan)',
+            'belum_lengkap' => '📝 Biodata Belum Lengkap',
+        ];
+        $statusText = $statusLabels[$warga->status_verifikasi] ?? ucfirst((string) $warga->status_verifikasi);
+
+        $actionHint = match ($warga->status_verifikasi) {
+            'terverifikasi' => 'Akun Anda kini sudah aktif sepenuhnya untuk mengajukan Layanan Surat Mandiri dan Pengaduan Warga melalui: ' . url('/layanan-mandiri'),
+            'ditolak' => 'Silakan perbaiki biodata serta unggah ulang dokumen kependudukan Anda melalui: ' . url('/profil-saya#biodata'),
+            'menunggu' => 'Biodata Anda sedang dalam antrean verifikasi petugas Kelurahan Palanro. Pantau status melalui: ' . url('/profil-saya'),
+            default => 'Silakan lengkapi biodata Anda melalui: ' . url('/profil-saya#biodata'),
+        };
+
+        $msg = "🪪 *PEMBARUAN STATUS VERIFIKASI AKUN WARGA*\n"
+             . "Kantor Kelurahan Palanro, Barru\n"
+             . "----------------------------------------\n"
+             . "Halo Bapak/Ibu *{$nama}*,\n\n"
+             . "Status verifikasi data kependudukan Anda telah diperbarui:\n\n"
+             . "🪪 *NIK:* `{$maskedNik}`\n"
+             . "📌 *Status Baru:* *{$statusText}*\n";
+
+        if (! empty($warga->catatan_verifikasi)) {
+            $msg .= "🏛️ *Catatan Petugas:* \"{$warga->catatan_verifikasi}\"\n";
+        }
+
+        $msg .= "\n{$actionHint}\n\n"
+              . "_Pesan otomatis resmi Pemerintah Kelurahan Palanro_";
 
         return self::send($target, $msg);
     }

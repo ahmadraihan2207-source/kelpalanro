@@ -306,8 +306,8 @@
             const form = e.target;
             if (!form || form.tagName !== 'FORM') return;
             
-            // Abaikan jika membuka di tab baru (seperti cetak surat) atau memiliki atribut khusus
-            if (form.target === '_blank' || form.getAttribute('data-no-loader') === 'true') {
+            // Abaikan jika form ditangani AJAX (preventDefault), membuka tab baru, atau memiliki data-no-loader
+            if (e.defaultPrevented || form.target === '_blank' || form.hasAttribute('data-no-loader')) {
                 return;
             }
 

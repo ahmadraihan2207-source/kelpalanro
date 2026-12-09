@@ -7,6 +7,7 @@ use App\Models\Berita;
 use App\Models\Pengaduan;
 use App\Models\PengajuanSurat;
 use App\Models\ProfilKelurahan;
+use App\Models\SiteSetting;
 use App\Models\User;
 use App\Models\Warga;
 use App\Services\FonnteService;
@@ -21,6 +22,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -36,13 +38,48 @@ class AdminController extends Controller
             $pendingSuratCount = PengajuanSurat::where('status', 'menunggu')->count();
             $prosesSuratCount = PengajuanSurat::where('status', 'proses')->count();
             $selesaiSuratCount = PengajuanSurat::where('status', 'selesai')->count();
+            $ditolakSuratCount = PengajuanSurat::where('status', 'ditolak')->count();
 
             $totalPengaduan = Pengaduan::count();
             $pendingPengaduanCount = Pengaduan::where('status', 'menunggu')->count();
+            $prosesPengaduanCount = Pengaduan::where('status', 'proses')->count();
             $selesaiPengaduanCount = Pengaduan::where('status', 'selesai')->count();
+            $ditolakPengaduanCount = Pengaduan::where('status', 'ditolak')->count();
 
             $totalBerita = Berita::count();
             $totalWarga = Warga::count();
+
+            $wargaTerverifikasi = Warga::where('status_verifikasi', 'terverifikasi')->count();
+            $wargaMenunggu = Warga::where('status_verifikasi', 'menunggu')->count();
+            $wargaDitolak = Warga::where('status_verifikasi', 'ditolak')->count();
+            $wargaBelumLengkap = max(0, $totalWarga - ($wargaTerverifikasi + $wargaMenunggu + $wargaDitolak));
+            $wargaLaki = Warga::where('jenis_kelamin', 'Laki-laki')->count();
+            $wargaPerempuan = Warga::where('jenis_kelamin', 'Perempuan')->count();
+
+            $monthlyLabels = [];
+            $monthlySuratCounts = [];
+            $monthlyPengaduanCounts = [];
+            for ($i = 5; $i >= 0; $i--) {
+                $monthDate = now()->subMonths($i);
+                $start = $monthDate->copy()->startOfMonth()->toDateString();
+                $end = $monthDate->copy()->endOfMonth()->toDateString();
+
+                $monthlyLabels[] = $monthDate->translatedFormat('M Y');
+                $monthlySuratCounts[] = PengajuanSurat::whereBetween('tanggal_pengajuan', [$start, $end])->count();
+                $monthlyPengaduanCounts[] = Pengaduan::whereBetween('tanggal_pengajuan', [$start, $end])->count();
+            }
+
+            $topJenisSurat = PengajuanSurat::selectRaw('jenis_surat, COUNT(*) as total')
+                ->groupBy('jenis_surat')
+                ->orderByDesc('total')
+                ->take(5)
+                ->get();
+
+            $topKategoriPengaduan = Pengaduan::selectRaw("COALESCE(NULLIF(kategori, ''), 'Lainnya') as kategori_label, COUNT(*) as total")
+                ->groupBy('kategori_label')
+                ->orderByDesc('total')
+                ->take(6)
+                ->get();
 
             $recentSurat = PengajuanSurat::with('warga')
                 ->latest('tanggal_pengajuan')
@@ -65,11 +102,25 @@ class AdminController extends Controller
             $pendingSuratCount = 0;
             $prosesSuratCount = 0;
             $selesaiSuratCount = 0;
+            $ditolakSuratCount = 0;
             $totalPengaduan = 0;
             $pendingPengaduanCount = 0;
+            $prosesPengaduanCount = 0;
             $selesaiPengaduanCount = 0;
+            $ditolakPengaduanCount = 0;
             $totalBerita = 0;
             $totalWarga = 0;
+            $wargaTerverifikasi = 0;
+            $wargaMenunggu = 0;
+            $wargaDitolak = 0;
+            $wargaBelumLengkap = 0;
+            $wargaLaki = 0;
+            $wargaPerempuan = 0;
+            $monthlyLabels = [];
+            $monthlySuratCounts = [];
+            $monthlyPengaduanCounts = [];
+            $topJenisSurat = collect();
+            $topKategoriPengaduan = collect();
             $recentSurat = collect();
             $recentPengaduan = collect();
             $recentBerita = collect();
@@ -80,11 +131,29 @@ class AdminController extends Controller
             'pendingSuratCount' => $pendingSuratCount,
             'prosesSuratCount' => $prosesSuratCount,
             'selesaiSuratCount' => $selesaiSuratCount,
+            'ditolakSuratCount' => $ditolakSuratCount,
             'totalPengaduan' => $totalPengaduan,
             'pendingPengaduanCount' => $pendingPengaduanCount,
+            'prosesPengaduanCount' => $prosesPengaduanCount,
             'selesaiPengaduanCount' => $selesaiPengaduanCount,
+            'ditolakPengaduanCount' => $ditolakPengaduanCount,
             'totalBerita' => $totalBerita,
             'totalWarga' => $totalWarga,
+            'wargaStats' => [
+                'terverifikasi' => $wargaTerverifikasi,
+                'menunggu' => $wargaMenunggu,
+                'ditolak' => $wargaDitolak,
+                'belum_lengkap' => $wargaBelumLengkap,
+                'laki_laki' => $wargaLaki,
+                'perempuan' => $wargaPerempuan,
+            ],
+            'monthlyChart' => [
+                'labels' => $monthlyLabels,
+                'surat' => $monthlySuratCounts,
+                'pengaduan' => $monthlyPengaduanCounts,
+            ],
+            'topJenisSurat' => $topJenisSurat,
+            'topKategoriPengaduan' => $topKategoriPengaduan,
             'recentSurat' => $recentSurat,
             'recentPengaduan' => $recentPengaduan,
             'recentBerita' => $recentBerita,
@@ -1030,19 +1099,46 @@ class AdminController extends Controller
 
         $admin = $user->admin ?? Admin::where('user_id', $user->id_user)->first();
 
+        $emailChanged = $request->input('email') !== $user->email;
+        $passwordSubmitted = $request->filled('password');
+
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email,' . $user->id_user . ',id_user'],
-            'password' => ['nullable', 'string', 'min:6'],
-            'password_confirmation' => ['nullable', 'same:password'],
+            'current_password' => [
+                ($emailChanged || $passwordSubmitted) ? 'required' : 'nullable',
+                'string',
+                'current_password',
+            ],
+            'password' => [
+                'nullable',
+                'string',
+                'min:8',
+                'confirmed',
+                'different:current_password',
+                static function (string $attribute, mixed $value, \Closure $fail): void {
+                    $password = (string) $value;
+                    $hasUppercase = preg_match('/[A-Z]/', $password) === 1;
+                    $hasLowercase = preg_match('/[a-z]/', $password) === 1;
+                    $hasNumber = preg_match('/[0-9]/', $password) === 1;
+                    $hasSymbol = preg_match('/[\p{P}\p{S}]/u', $password) === 1;
+
+                    if (! $hasUppercase || ! $hasLowercase || ! $hasNumber || ! $hasSymbol) {
+                        $fail('Sandi 8 karakter yang kuat harus menggabungkan huruf kapital, huruf kecil, angka, dan simbol.');
+                    }
+                },
+            ],
             'no_hp' => ['nullable', 'string', 'max:20'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
         ], [
             'nama.required' => 'Nama lengkap admin wajib diisi.',
             'email.required' => 'Email wajib diisi.',
             'email.unique' => 'Email sudah digunakan akun lain.',
-            'password.min' => 'Password baru minimal 6 karakter.',
-            'password_confirmation.same' => 'Konfirmasi password baru tidak cocok.',
+            'current_password.required' => 'Password saat ini wajib diisi untuk mengubah email atau kata sandi admin.',
+            'current_password.current_password' => 'Password saat ini tidak sesuai dengan akun Anda.',
+            'password.min' => 'Password baru minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
+            'password.different' => 'Password baru harus berbeda dari password saat ini.',
             'foto.image' => 'Berkas foto harus berupa gambar.',
             'foto.mimes' => 'Format foto harus berupa JPG, JPEG, PNG, atau WebP.',
             'foto.max' => 'Ukuran foto maksimal 3MB.',
@@ -1071,14 +1167,26 @@ class AdminController extends Controller
 
         $user->save();
 
-        if ($passwordChanged) {
-            app(JwtService::class)->invalidateUserTokens((string) $user->id_user);
+        $freshJwtCookie = null;
+        if ($passwordChanged || $emailChanged) {
+            $jwtService = app(JwtService::class);
+            $jwtService->invalidateUserTokens((string) $user->id_user);
             if (config('session.driver') === 'database') {
                 DB::table(config('session.table', 'sessions'))
                     ->where('user_id', $user->id_user)
                     ->where('id', '!=', $request->session()->getId())
                     ->delete();
             }
+
+            $jwt = $jwtService->issueForUser($user, JwtService::ACTOR_ADMIN);
+            if ($request->hasSession()) {
+                $request->session()->regenerate();
+                $request->session()->put([
+                    'jwt_jti' => $jwt['jti'],
+                    'jwt_iat_us' => $jwt['iat_us'],
+                ]);
+            }
+            $freshJwtCookie = $jwtService->makeCookie(JwtService::ACTOR_ADMIN, $jwt['token'], $jwt['ttl_minutes']);
         }
 
         if ($admin) {
@@ -1109,7 +1217,54 @@ class AdminController extends Controller
             $this->saveStrukturData($struktur);
         } catch (\Throwable $e) {}
 
-        return redirect()->route('admin.profile')->with('success', 'Profil dan foto admin berhasil diperbarui!');
+        $redirect = redirect()->route('admin.profile')->with('success', 'Profil dan keamanan akun admin berhasil diperbarui!');
+        if ($freshJwtCookie !== null) {
+            $redirect->withCookie($freshJwtCookie);
+        }
+
+        return $redirect;
+    }
+
+    /**
+     * Revoke all active JWTs and database sessions on other devices for the authenticated admin.
+     */
+    public function logoutAdminOtherSessions(Request $request): RedirectResponse
+    {
+        /** @var User|null $user */
+        $user = Auth::user();
+        if (! $user) {
+            return redirect()->route('login');
+        }
+
+        $request->validate([
+            'session_password' => ['required', 'string', 'current_password'],
+        ], [
+            'session_password.required' => 'Masukkan password admin Anda untuk mengonfirmasi pencabutan sesi.',
+            'session_password.current_password' => 'Password tidak sesuai dengan akun Anda.',
+        ]);
+
+        $jwtService = app(JwtService::class);
+        $jwtService->invalidateUserTokens((string) $user->id_user);
+
+        if (config('session.driver') === 'database') {
+            DB::table(config('session.table', 'sessions'))
+                ->where('user_id', $user->id_user)
+                ->where('id', '!=', $request->session()->getId())
+                ->delete();
+        }
+
+        $jwt = $jwtService->issueForUser($user, JwtService::ACTOR_ADMIN);
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+            $request->session()->put([
+                'jwt_jti' => $jwt['jti'],
+                'jwt_iat_us' => $jwt['iat_us'],
+            ]);
+        }
+
+        return redirect()->route('admin.profile')
+            ->withCookie($jwtService->makeCookie(JwtService::ACTOR_ADMIN, $jwt['token'], $jwt['ttl_minutes']))
+            ->with('success', 'Seluruh sesi login admin di perangkat lain berhasil dikeluarkan.');
     }
 
     /**
@@ -1465,7 +1620,7 @@ class AdminController extends Controller
     /**
      * Update any staff or RT member in the organization structure.
      */
-    public function updateStaf(Request $request): RedirectResponse
+    public function updateStaf(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'staf_id' => 'required|string',
@@ -1477,23 +1632,99 @@ class AdminController extends Controller
             'remove_photo' => 'nullable|boolean',
         ]);
 
-        $stafId = $validated['staf_id'];
         $struktur = $this->getStrukturData();
-        $removePhoto = $request->boolean('remove_photo');
+        $saved = $this->applySingleStafUpdate(
+            $struktur,
+            $validated,
+            $request->file('photo'),
+            $request->boolean('remove_photo')
+        );
+        $this->saveStrukturData($struktur);
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => "Data staf / perangkat {$validated['nama']} berhasil diperbarui.",
+                'staf' => $saved,
+            ]);
+        }
+
+        return redirect()->route('admin.profil', ['tab' => 'tab-struktur'])
+            ->with('success', "Data staf / perangkat {$validated['nama']} berhasil diperbarui.");
+    }
+
+    /**
+     * Batch-update multiple staff or RT members in the organization structure at once.
+     */
+    public function updateStafBatch(Request $request): RedirectResponse|JsonResponse
+    {
+        $validated = $request->validate([
+            'items' => 'required|array|min:1',
+            'items.*.staf_id' => 'required|string',
+            'items.*.nama' => 'required|string|max:150',
+            'items.*.role' => 'nullable|string|max:150',
+            'items.*.nip' => 'nullable|string|max:150',
+            'items.*.photo' => 'nullable|image|mimes:jpg,jpeg,png|max:3072',
+            'items.*.cropped_photo_data' => 'nullable|string',
+            'items.*.remove_photo' => 'nullable|boolean',
+        ]);
+
+        $struktur = $this->getStrukturData();
+        $savedItems = [];
+
+        foreach ($validated['items'] as $idx => $item) {
+            $removeFlag = filter_var($item['remove_photo'] ?? false, FILTER_VALIDATE_BOOLEAN);
+            $savedItems[] = $this->applySingleStafUpdate(
+                $struktur,
+                $item,
+                $request->file("items.{$idx}.photo"),
+                $removeFlag
+            );
+        }
+
+        $this->saveStrukturData($struktur);
+        $count = count($savedItems);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => "Semua perubahan ({$count} data) berhasil disimpan.",
+                'items' => $savedItems,
+            ]);
+        }
+
+        return redirect()->route('admin.profil', ['tab' => 'tab-struktur'])
+            ->with('success', "Semua perubahan ({$count} data) berhasil disimpan.");
+    }
+
+    /**
+     * Apply a single staff/RT update to the structure array.
+     *
+     * @param  array<string, mixed>  $struktur
+     * @param  array<string, mixed>  $validated
+     * @return array<string, string>
+     */
+    private function applySingleStafUpdate(
+        array &$struktur,
+        array $validated,
+        ?\Illuminate\Http\UploadedFile $photoFile = null,
+        bool $removePhoto = false
+    ): array {
+        $stafId = (string) $validated['staf_id'];
         $photoUrl = null;
         $croppedData = $validated['cropped_photo_data'] ?? '';
+
         if (! $removePhoto && is_string($croppedData) && preg_match('/^data:image\/(png|jpeg|jpg|webp);base64,(.+)$/', $croppedData, $matches)) {
             $binary = base64_decode($matches[2], true);
             if ($binary !== false && strlen($binary) <= 3145728) {
                 $ext = $matches[1] === 'jpeg' ? 'jpg' : $matches[1];
                 $cropPath = 'staf/staf_crop_' . Str::random(12) . '.' . $ext;
-                \Illuminate\Support\Facades\Storage::disk('public')->put($cropPath, $binary);
+                Storage::disk('public')->put($cropPath, $binary);
                 $photoUrl = '/storage/' . $cropPath;
                 $removePhoto = false;
             }
-        } elseif ($request->hasFile('photo')) {
-            $path = $request->file('photo')->store('staf', 'public');
+        } elseif ($photoFile !== null) {
+            $path = $photoFile->store('staf', 'public');
             $photoUrl = '/storage/' . $path;
             $removePhoto = false;
         }
@@ -1504,54 +1735,56 @@ class AdminController extends Controller
             } elseif ($removePhoto) {
                 $oldPhoto = (string) ($target['photo'] ?? '');
                 if (str_starts_with($oldPhoto, '/storage/staf/')) {
-                    \Illuminate\Support\Facades\Storage::disk('public')->delete(substr($oldPhoto, strlen('/storage/')));
+                    Storage::disk('public')->delete(substr($oldPhoto, strlen('/storage/')));
                 }
                 $target['photo'] = '';
             }
         };
 
+        $nipProvided = array_key_exists('nip', $validated);
+        $nipValue = trim((string) ($validated['nip'] ?? ''));
         $updated = false;
+        $savedPhoto = $photoUrl ?? ($removePhoto ? '' : '');
 
-        // Check if Lurah
         if ($stafId === 'lurah') {
             $struktur['lurah']['name'] = strtoupper($validated['nama']);
-            if (isset($validated['nip'])) {
-                $struktur['lurah']['nip'] = $validated['nip'];
+            if ($nipProvided) {
+                $struktur['lurah']['nip'] = $nipValue;
             }
             if (! empty($validated['role'])) {
                 $struktur['lurah']['title'] = strtoupper($validated['role']);
             }
             $applyPhotoUpdate($struktur['lurah']);
+            $savedPhoto = (string) ($struktur['lurah']['photo'] ?? '');
             $updated = true;
         }
 
-        // Check if Seklur
         if (! $updated && $stafId === 'seklur') {
             $struktur['sekretariat']['seklur']['name'] = strtoupper($validated['nama']);
-            if (isset($validated['nip'])) {
-                $struktur['sekretariat']['seklur']['nip'] = $validated['nip'];
+            if ($nipProvided) {
+                $struktur['sekretariat']['seklur']['nip'] = $nipValue;
             }
             if (! empty($validated['role'])) {
                 $struktur['sekretariat']['seklur']['title'] = strtoupper($validated['role']);
             }
             $applyPhotoUpdate($struktur['sekretariat']['seklur']);
+            $savedPhoto = (string) ($struktur['sekretariat']['seklur']['photo'] ?? '');
             $updated = true;
         }
 
-        // Check if Operator
         if (! $updated && $stafId === 'op_seklur') {
             $struktur['sekretariat']['operator']['name'] = strtoupper($validated['nama']);
             if (! empty($validated['role'])) {
                 $struktur['sekretariat']['operator']['role'] = $validated['role'];
             }
-            if (isset($validated['nip'])) {
-                $struktur['sekretariat']['operator']['nip'] = $validated['nip'];
+            if ($nipProvided) {
+                $struktur['sekretariat']['operator']['nip'] = $nipValue;
             }
             $applyPhotoUpdate($struktur['sekretariat']['operator']);
+            $savedPhoto = (string) ($struktur['sekretariat']['operator']['photo'] ?? '');
             $updated = true;
         }
 
-        // Check Sekretariat Staff
         if (! $updated && isset($struktur['sekretariat']['staff'])) {
             foreach ($struktur['sekretariat']['staff'] as &$st) {
                 if (($st['id'] ?? '') === $stafId || ($st['name'] ?? '') === $stafId) {
@@ -1559,28 +1792,29 @@ class AdminController extends Controller
                     if (! empty($validated['role'])) {
                         $st['role'] = $validated['role'];
                     }
-                    if (isset($validated['nip'])) {
-                        $st['nip'] = $validated['nip'];
+                    if ($nipProvided) {
+                        $st['nip'] = $nipValue;
                     }
                     $applyPhotoUpdate($st);
+                    $savedPhoto = (string) ($st['photo'] ?? '');
                     $updated = true;
                     break;
                 }
             }
         }
 
-        // Check Seksi Kasi and Staff
         if (! $updated && isset($struktur['seksi'])) {
             foreach ($struktur['seksi'] as &$seksi) {
                 if ($seksi['id'] === $stafId) {
                     $seksi['kasi']['name'] = strtoupper($validated['nama']);
-                    if (isset($validated['nip'])) {
-                        $seksi['kasi']['nip'] = $validated['nip'];
+                    if ($nipProvided) {
+                        $seksi['kasi']['nip'] = $nipValue;
                     }
                     if (! empty($validated['role'])) {
                         $seksi['title'] = strtoupper($validated['role']);
                     }
                     $applyPhotoUpdate($seksi['kasi']);
+                    $savedPhoto = (string) ($seksi['kasi']['photo'] ?? '');
                     $updated = true;
                     break;
                 }
@@ -1591,10 +1825,11 @@ class AdminController extends Controller
                             if (! empty($validated['role'])) {
                                 $st['role'] = $validated['role'];
                             }
-                            if (isset($validated['nip'])) {
-                                $st['nip'] = $validated['nip'];
+                            if ($nipProvided) {
+                                $st['nip'] = $nipValue;
                             }
                             $applyPhotoUpdate($st);
+                            $savedPhoto = (string) ($st['photo'] ?? '');
                             $updated = true;
                             break 2;
                         }
@@ -1603,18 +1838,18 @@ class AdminController extends Controller
             }
         }
 
-        // Check Lingkungan Kaling and RTs
         if (! $updated && isset($struktur['lingkungan'])) {
             foreach ($struktur['lingkungan'] as &$lingk) {
                 if ($lingk['id'] === $stafId || ('kaling_' . $lingk['id']) === $stafId) {
                     $lingk['kaling']['name'] = strtoupper($validated['nama']);
-                    if (isset($validated['nip'])) {
-                        $lingk['kaling']['nip'] = $validated['nip'];
+                    if ($nipProvided) {
+                        $lingk['kaling']['nip'] = $nipValue;
                     }
                     if (! empty($validated['role'])) {
                         $lingk['title'] = strtoupper($validated['role']);
                     }
                     $applyPhotoUpdate($lingk['kaling']);
+                    $savedPhoto = (string) ($lingk['kaling']['photo'] ?? '');
                     $updated = true;
                     break;
                 }
@@ -1625,10 +1860,11 @@ class AdminController extends Controller
                             if (! empty($validated['role'])) {
                                 $rt['no'] = $validated['role'];
                             }
-                            if (isset($validated['nip'])) {
-                                $rt['nip'] = $validated['nip'];
+                            if ($nipProvided) {
+                                $rt['nip'] = $nipValue;
                             }
                             $applyPhotoUpdate($rt);
+                            $savedPhoto = (string) ($rt['photo'] ?? '');
                             $updated = true;
                             break 2;
                         }
@@ -1637,9 +1873,13 @@ class AdminController extends Controller
             }
         }
 
-        $this->saveStrukturData($struktur);
-
-        return redirect()->back()->with('success', "Data staf / perangkat {$validated['nama']} berhasil diperbarui.");
+        return [
+            'id' => $stafId,
+            'nama' => strtoupper($validated['nama']),
+            'nip' => $nipValue,
+            'role' => (string) ($validated['role'] ?? ''),
+            'photo' => $savedPhoto,
+        ];
     }
 
     /**
@@ -2165,7 +2405,7 @@ class AdminController extends Controller
         }
 
         $daftarWarga = $query->latest('created_at')
-            ->paginate(4)
+            ->paginate(10)
             ->withQueryString();
 
         // Summary counts
@@ -2350,7 +2590,12 @@ class AdminController extends Controller
                 'catatan_verifikasi' => null,
             ]);
 
-            return redirect()->route('admin.warga')->with('success', "Akun & NIK warga {$warga->nama} ({$warga->nik}) berhasil diverifikasi (ACC).");
+            $waResult = FonnteService::notifyWargaVerificationStatusUpdated($warga->fresh());
+            $waNote = $waResult['success']
+                ? ' Notifikasi WhatsApp Fonnte telah dikirim ke warga.'
+                : ' (WhatsApp tidak terkirim: ' . ($waResult['error'] ?? 'gagal') . ')';
+
+            return redirect()->route('admin.warga')->with('success', "Akun & NIK warga {$warga->nama} ({$warga->nik}) berhasil diverifikasi (ACC).{$waNote}");
         }
 
         $warga->update([
@@ -2360,7 +2605,12 @@ class AdminController extends Controller
             'catatan_verifikasi' => $validated['catatan_verifikasi'] ?? 'Data kependudukan / NIK perlu diperbaiki oleh warga.',
         ]);
 
-        return redirect()->route('admin.warga')->with('success', "Verifikasi warga {$warga->nama} ({$warga->nik}) ditandai ditolak.");
+        $waResult = FonnteService::notifyWargaVerificationStatusUpdated($warga->fresh());
+        $waNote = $waResult['success']
+            ? ' Notifikasi WhatsApp Fonnte telah dikirim ke warga.'
+            : ' (WhatsApp tidak terkirim: ' . ($waResult['error'] ?? 'gagal') . ')';
+
+        return redirect()->route('admin.warga')->with('warning', "Verifikasi warga {$warga->nama} ({$warga->nik}) ditandai ditolak.{$waNote}");
     }
 
     /**
@@ -2469,6 +2719,7 @@ class AdminController extends Controller
             $updateData['pas_foto'] = $request->file('pas_foto')->store('warga/pasfoto', 'local');
         }
 
+        $wasVerified = $warga->status_verifikasi === 'terverifikasi';
         $warga->update($updateData);
 
         // Sync name to user account if exists
@@ -2476,6 +2727,10 @@ class AdminController extends Controller
             $warga->user->update([
                 'nama' => strtoupper($validated['nama']),
             ]);
+        }
+
+        if (! $wasVerified) {
+            FonnteService::notifyWargaVerificationStatusUpdated($warga->fresh());
         }
 
         return redirect()->route('admin.warga')->with('success', "Data warga {$warga->nama} (NIK: {$warga->nik}) berhasil diperbarui.");
@@ -2749,6 +3004,94 @@ class AdminController extends Controller
     private function ensureSamplePengaduanExist(): void
     {
         // Sample creation disabled by user preference
+    }
+
+    /**
+     * Display website settings page (SEO, Maintenance Mode, and General Website Settings).
+     */
+    public function pengaturan(): View
+    {
+        return view('admin.pengaturan', [
+            'settings' => SiteSetting::getAllCached(),
+            'isMaintenanceActive' => SiteSetting::isMaintenanceActive(),
+        ]);
+    }
+
+    /**
+     * Persist website settings (SEO, Maintenance Mode schedule, and General settings).
+     */
+    public function updatePengaturan(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'seo_meta_title' => ['required', 'string', 'max:160'],
+            'seo_meta_description' => ['nullable', 'string', 'max:320'],
+            'seo_meta_keywords' => ['nullable', 'string', 'max:300'],
+            'seo_robots' => ['required', Rule::in(['index, follow', 'noindex, nofollow', 'index, nofollow', 'noindex, follow'])],
+            'seo_og_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+
+            'maintenance_enabled' => ['nullable', 'in:0,1'],
+            'maintenance_start' => ['nullable', 'date'],
+            'maintenance_end' => ['nullable', 'date', 'after_or_equal:maintenance_start'],
+            'maintenance_title' => ['required', 'string', 'max:150'],
+            'maintenance_message' => ['required', 'string', 'max:600'],
+
+            'site_name' => ['required', 'string', 'max:150'],
+            'site_tagline' => ['nullable', 'string', 'max:150'],
+            'site_announcement' => ['nullable', 'string', 'max:300'],
+            'site_contact_email' => ['nullable', 'email', 'max:150'],
+            'site_contact_phone' => ['nullable', 'string', 'max:50'],
+            'site_footer_copyright' => ['nullable', 'string', 'max:200'],
+            'google_analytics_id' => ['nullable', 'string', 'max:50'],
+            'allow_registration' => ['nullable', 'in:0,1'],
+        ], [
+            'seo_meta_title.required' => 'Judul SEO (Meta Title) wajib diisi.',
+            'maintenance_end.after_or_equal' => 'Waktu selesai maintenance harus sama atau setelah waktu mulai.',
+            'maintenance_title.required' => 'Judul halaman maintenance wajib diisi.',
+            'maintenance_message.required' => 'Pesan halaman maintenance wajib diisi.',
+            'site_name.required' => 'Nama website wajib diisi.',
+        ]);
+
+        $payload = [
+            'seo_meta_title' => $validated['seo_meta_title'],
+            'seo_meta_description' => $validated['seo_meta_description'] ?? '',
+            'seo_meta_keywords' => $validated['seo_meta_keywords'] ?? '',
+            'seo_robots' => $validated['seo_robots'],
+
+            'maintenance_enabled' => $request->boolean('maintenance_enabled') ? '1' : '0',
+            'maintenance_start' => $validated['maintenance_start'] ?? '',
+            'maintenance_end' => $validated['maintenance_end'] ?? '',
+            'maintenance_title' => $validated['maintenance_title'],
+            'maintenance_message' => $validated['maintenance_message'],
+
+            'site_name' => $validated['site_name'],
+            'site_tagline' => $validated['site_tagline'] ?? '',
+            'site_announcement' => $validated['site_announcement'] ?? '',
+            'site_contact_email' => $validated['site_contact_email'] ?? '',
+            'site_contact_phone' => $validated['site_contact_phone'] ?? '',
+            'site_footer_copyright' => $validated['site_footer_copyright'] ?? '',
+            'google_analytics_id' => $validated['google_analytics_id'] ?? '',
+            'allow_registration' => $request->boolean('allow_registration') ? '1' : '0',
+        ];
+
+        if ($request->boolean('remove_og_image')) {
+            $oldImage = SiteSetting::getValue('seo_og_image');
+            if ($oldImage !== '' && Storage::disk('public')->exists($oldImage)) {
+                Storage::disk('public')->delete($oldImage);
+            }
+            $payload['seo_og_image'] = '';
+        }
+
+        if ($request->hasFile('seo_og_image')) {
+            $oldImage = SiteSetting::getValue('seo_og_image');
+            if ($oldImage !== '' && Storage::disk('public')->exists($oldImage)) {
+                Storage::disk('public')->delete($oldImage);
+            }
+            $payload['seo_og_image'] = $request->file('seo_og_image')->store('seo', 'public');
+        }
+
+        SiteSetting::setMany($payload);
+
+        return redirect()->route('admin.pengaturan')->with('success', 'Pengaturan website (SEO, Maintenance, & Umum) berhasil disimpan!');
     }
 }
 

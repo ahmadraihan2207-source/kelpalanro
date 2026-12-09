@@ -21,8 +21,11 @@ class AdminSuratPreviewFormatTest extends TestCase
             'role' => 'admin',
         ]);
 
-        $response = $this->actingAs($admin)->get(route('admin.surat'));
+        $suratResponse = $this->actingAs($admin)->get(route('admin.surat'));
+        $suratResponse->assertStatus(200);
+        $suratResponse->assertDontSee('Pratinjau Format:');
 
+        $response = $this->actingAs($admin)->get(route('admin.pengaturan'));
         $response->assertStatus(200);
 
         $expectedLinks = [

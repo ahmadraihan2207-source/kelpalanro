@@ -42,33 +42,6 @@
         </div>
     </div>
 
-    <!-- FLASH MESSAGE NOTIFIKASI -->
-    @if(session('success'))
-        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center justify-between shadow-2xs">
-            <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-circle-check text-base text-emerald-600"></i>
-                <span class="font-bold">{{ is_array(session('success')) ? (session('success')['pesan'] ?? 'Operasi berhasil disimpan.') : session('success') }}</span>
-            </div>
-            <button type="button" onclick="this.parentElement.remove()" class="text-emerald-600 hover:text-emerald-900">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-    @endif
-
-    @if(isset($errors) && $errors->any())
-        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1 shadow-2xs">
-            <div class="flex items-center gap-2 font-bold">
-                <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
-                <span>Terdapat kesalahan pengisian data:</span>
-            </div>
-            <ul class="list-disc list-inside pl-5 text-[11px] space-y-0.5 text-rose-700">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <!-- TAB NAVIGASI PENGELOLAAN (SESUAI REQUEST: 4 TABS PROFIL KELURAHAN UTAMA DI DEPAN, BARU STRUKTUR, VISI, FAQ, KONTAK) -->
     <div class="bg-white rounded-2xl p-2 border border-slate-200/90 shadow-2xs flex items-center gap-1.5 overflow-x-auto text-xs font-bold scrollbar-none">
         <button type="button" onclick="pindahTab('tab-sambutan')" id="btn-tab-sambutan" class="tab-btn px-3.5 py-2.5 rounded-xl transition flex items-center gap-2 bg-sky-600 text-white shadow-xs whitespace-nowrap">
@@ -364,12 +337,12 @@
                             </div>
                             <div>
                                 <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-slate-900 text-xs">Mode Sumber: Otomatis Real-Time Database</span>
+                                    <span class="font-extrabold text-slate-900 text-xs">Sumber Data: Pembaruan Otomatis Terkini</span>
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
                                         <i class="fa-solid fa-check text-[9px]"></i> Aktif
                                     </span>
                                 </div>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Statistik kuantitatif kependudukan dan layanan otomatis diambil langsung dari basis data sistem secara real-time.</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Data statistik kependudukan dan layanan ditampilkan secara otomatis berdasarkan catatan terkini.</p>
                             </div>
                         </div>
                     </div>
@@ -457,7 +430,7 @@
                     <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                         <div class="flex items-center gap-2">
                             <i class="fa-solid fa-database text-sky-600"></i>
-                            <span class="font-extrabold text-slate-800">Metrik Database Sistem Saat Ini:</span>
+                            <span class="font-extrabold text-slate-800">Ringkasan Data Terkini:</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs flex-wrap font-semibold">
                             <span class="text-slate-700">Total Warga: <strong class="text-slate-900">{{ number_format($wargaCount ?? 0, 0, ',', '.') }}</strong> <span class="text-[10px] text-slate-400 font-normal">(L: {{ $wargaLakiCount ?? 0 }}, P: {{ $wargaPerempuanCount ?? 0 }})</span></span>
@@ -714,7 +687,7 @@
             </div>
 
             <div id="bagan-organisasi-root" class="w-full">
-                <div class="w-full min-h-[360px] flex flex-col items-center justify-center p-10 bg-slate-50 rounded-2xl border border-slate-200 text-slate-500 space-y-2">
+                <div class="w-full min-h-[240px] sm:min-h-[360px] flex flex-col items-center justify-center p-5 sm:p-10 bg-slate-50 rounded-2xl border border-slate-200 text-slate-500 space-y-2 text-center">
                     <i class="fa-solid fa-spinner fa-spin text-2xl text-sky-600"></i>
                     <p class="text-xs font-semibold">Memuat Bagan Struktur Interaktif...</p>
                 </div>
@@ -862,7 +835,7 @@
                         </span>
                         <div>
                             <h3 class="text-sm font-extrabold text-slate-900">Sekretariat Kelurahan Palanro</h3>
-                            <p class="text-[11px] text-slate-400">Sekretaris lurah, operator sistem data, dan staf administrasi umum</p>
+                            <p class="text-[11px] text-slate-400">Sekretaris lurah, pengelola data, dan staf administrasi umum</p>
                         </div>
                     </div>
                     <button type="button" onclick="bukaModalTambahStafKhusus('seklur')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
@@ -1369,7 +1342,7 @@
                 </span>
                 <div>
                     <h3 class="text-sm font-extrabold text-slate-900">Daftar Tanya Jawab Aktif Terdaftar</h3>
-                    <p class="text-[11px] text-slate-400">Total {{ count($profilData['faq'] ?? []) }} pertanyaan tanya jawab terdaftar di sistem</p>
+                    <p class="text-[11px] text-slate-400">Total {{ count($profilData['faq'] ?? []) }} pertanyaan tanya jawab tercatat pada portal kelurahan</p>
                 </div>
             </div>
 
@@ -1495,7 +1468,7 @@
                             Kode Iframe Embed Google Maps:
                         </label>
                         <textarea name="maps_iframe" rows="3" placeholder='Tempelkan kode &lt;iframe src="https://www.google.com/maps/embed?..."&gt;&lt;/iframe&gt;' class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-[11px] text-slate-800 focus:outline-none focus:border-sky-500 bg-white">{{ old('maps_iframe', $profilData['geografis']['maps_iframe'] ?? '') }}</textarea>
-                        <span class="text-[10px] text-slate-400 block mt-1">Dapat diisi link URL embed langsung atau keseluruhan tag &lt;iframe src="..."&gt;&lt;/iframe&gt;. Sistem akan memprosesnya otomatis.</span>
+                        <span class="text-[10px] text-slate-400 block mt-1">Dapat diisi tautan peta Google Maps secara langsung. Tampilan peta akan disesuaikan secara otomatis.</span>
                     </div>
 
                     <!-- Live Iframe Preview -->
@@ -1627,7 +1600,7 @@
             </button>
         </div>
 
-        <form action="{{ route('admin.profil.staf.update') }}" method="POST" enctype="multipart/form-data" id="form-edit-staf" onsubmit="siapkanHasilCropStaf()" class="space-y-4 text-xs">
+        <form action="{{ route('admin.profil.staf.update') }}" method="POST" enctype="multipart/form-data" id="form-edit-staf" data-no-loader="true" onsubmit="return simpanEditStafAjax(event)" class="space-y-4 text-xs">
             @csrf
             <input type="hidden" name="staf_id" id="edit-staf-id" value="">
             <input type="hidden" name="cropped_photo_data" id="edit-staf-cropped-data" value="">
@@ -1735,11 +1708,33 @@
                 <button type="button" onclick="tutupModalEditStaf()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
                     Batal
                 </button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs transition shadow-xs flex items-center gap-1.5">
-                    <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+                <button type="submit" id="btn-submit-edit-staf" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs transition shadow-xs flex items-center gap-1.5">
+                    <i class="fa-solid fa-check"></i> <span>Terapkan (Belum Disimpan)</span>
                 </button>
             </div>
         </form>
+    </div>
+</div>
+
+<!-- FLOATING BAR SIMPAN SEMUA PERUBAHAN STRUKTUR -->
+<div id="bar-simpan-semua-struktur" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] w-[94vw] max-w-2xl bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 text-xs">
+        <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-layer-group"></i>
+        </span>
+        <div>
+            <span class="font-extrabold block leading-tight"><span id="jumlah-draft-struktur">0</span> perubahan struktur belum disimpan</span>
+            <span class="text-[11px] text-slate-300">Lanjutkan edit RT/staf lain, lalu klik Simpan Semua.</span>
+        </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+        <button type="button" onclick="batalSemuaDraftStruktur()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-600 transition">
+            Batal
+        </button>
+        <button type="button" id="btn-simpan-semua-struktur" onclick="simpanSemuaPerubahanStruktur()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Semua Perubahan</span>
+        </button>
     </div>
 </div>
 
@@ -1791,6 +1786,13 @@
             setTimeout(inisialisasiSignatureLurah, 200);
             setTimeout(inisialisasiSignatureTapem, 200);
         }
+
+        try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('tab', tabId);
+            url.searchParams.delete('subtab');
+            window.history.replaceState(null, '', url.toString());
+        } catch (err) {}
     }
 
     // Sub-tab Sambutan & Kartu Pelayanan Switching Function
@@ -2058,6 +2060,14 @@
 
     // Modal Edit Universal untuk Staf, RT, Kaling, Seklur, Operator, Kasi
     function bukaModalEditStaf(id, nama, role, photo, nip = '') {
+        const draft = (window.pendingStrukturEdits || {})[id];
+        if (draft) {
+            nama = draft.nama;
+            role = draft.role;
+            nip = draft.nip;
+            photo = draft.remove_photo ? '' : (draft.previewPhoto || photo);
+        }
+
         document.getElementById('edit-staf-id').value = id;
         document.getElementById('edit-staf-nama').value = nama;
         document.getElementById('edit-staf-role').value = role || '';
@@ -2270,6 +2280,191 @@
     function tutupModalEditStaf() {
         hancurkanCropperStaf();
         document.getElementById('modal-edit-staf').classList.add('hidden');
+    }
+
+    function tampilToastStruktur(pesan, isError = false) {
+        const old = document.getElementById('struktur-ajax-toast');
+        if (old) old.remove();
+        const toast = document.createElement('div');
+        toast.id = 'struktur-ajax-toast';
+        toast.className = `fixed bottom-5 right-5 z-[90] px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2 transition-all duration-300 ${
+            isError
+                ? 'bg-rose-600 text-white border-rose-500'
+                : 'bg-emerald-600 text-white border-emerald-500'
+        }`;
+        toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${pesan}</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 2800);
+    }
+
+    window.pendingStrukturEdits = window.pendingStrukturEdits || {};
+
+    function perbaruiBarDraftStruktur() {
+        const count = Object.keys(window.pendingStrukturEdits).length;
+        const bar = document.getElementById('bar-simpan-semua-struktur');
+        const countEl = document.getElementById('jumlah-draft-struktur');
+        if (countEl) countEl.textContent = String(count);
+        if (bar) {
+            if (count > 0) bar.classList.remove('hidden');
+            else bar.classList.add('hidden');
+        }
+    }
+
+    function batalSemuaDraftStruktur() {
+        window.pendingStrukturEdits = {};
+        window.location.href = "{{ route('admin.profil', ['tab' => 'tab-struktur']) }}";
+    }
+
+    function perbaruiKartuStrukturDom(staf, isDraft = false) {
+        if (!staf || !staf.id) return;
+        const escJs = (v) => String(v ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const buttons = document.querySelectorAll(`button[onclick*="bukaModalEditStaf('${staf.id}'"]`);
+        buttons.forEach((btn) => {
+            const newOnclick = `bukaModalEditStaf('${escJs(staf.id)}', '${escJs(staf.nama)}', '${escJs(staf.role)}', '${escJs(staf.photo)}', '${escJs(staf.nip)}')`;
+            btn.setAttribute('onclick', newOnclick);
+
+            const card = btn.closest('.p-3\\.5, .p-2\\.5, .p-4, .p-5');
+            if (!card) return;
+            const img = card.querySelector('img');
+            if (img && staf.photo) {
+                img.src = staf.photo;
+            }
+            const nameEl = card.querySelector('h5, h4, .font-bold.text-slate-800');
+            if (nameEl && staf.nama) {
+                nameEl.textContent = staf.nama;
+            }
+            const nipEl = card.querySelector('.text-emerald-600');
+            if (staf.nip) {
+                if (nipEl) {
+                    nipEl.textContent = 'NIP. ' + staf.nip;
+                } else if (nameEl && nameEl.parentElement) {
+                    const p = document.createElement('p');
+                    p.className = 'text-[10px] text-emerald-600 font-semibold truncate';
+                    p.textContent = 'NIP. ' + staf.nip;
+                    nameEl.parentElement.appendChild(p);
+                }
+            } else if (nipEl) {
+                nipEl.remove();
+            }
+
+            let draftBadge = card.querySelector('.staf-draft-badge');
+            if (isDraft) {
+                card.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50/30');
+                if (!draftBadge && nameEl && nameEl.parentElement) {
+                    draftBadge = document.createElement('span');
+                    draftBadge.className = 'staf-draft-badge inline-block mt-0.5 text-[9px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-1.5 py-0.5 rounded-md';
+                    draftBadge.textContent = 'Belum Disimpan';
+                    nameEl.parentElement.appendChild(draftBadge);
+                }
+            } else {
+                card.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50/30');
+                if (draftBadge) draftBadge.remove();
+            }
+        });
+    }
+
+    function simpanEditStafAjax(event) {
+        event.preventDefault();
+        siapkanHasilCropStaf();
+
+        const stafId = document.getElementById('edit-staf-id')?.value || '';
+        const nama = (document.getElementById('edit-staf-nama')?.value || '').trim();
+        const role = (document.getElementById('edit-staf-role')?.value || '').trim();
+        const nip = (document.getElementById('edit-staf-nip')?.value || '').trim();
+        const croppedData = document.getElementById('edit-staf-cropped-data')?.value || '';
+        const removePhoto = Boolean(document.getElementById('edit-staf-remove-photo')?.checked);
+        const photoInput = document.getElementById('edit-staf-photo-input');
+        const photoFile = (photoInput && photoInput.files && photoInput.files[0]) ? photoInput.files[0] : null;
+        const previewImgSrc = document.getElementById('edit-staf-preview-img')?.getAttribute('src') || '';
+
+        if (!stafId || !nama) {
+            tampilToastStruktur('Nama wajib diisi.', true);
+            return false;
+        }
+
+        const previewPhoto = removePhoto ? '' : (croppedData || previewImgSrc);
+
+        window.pendingStrukturEdits[stafId] = {
+            staf_id: stafId,
+            nama: nama,
+            role: role,
+            nip: nip,
+            cropped_photo_data: croppedData,
+            remove_photo: removePhoto ? '1' : '0',
+            photoFile: croppedData ? null : photoFile,
+            previewPhoto: previewPhoto,
+        };
+
+        perbaruiKartuStrukturDom({
+            id: stafId,
+            nama: nama.toUpperCase(),
+            role: role,
+            nip: nip,
+            photo: previewPhoto,
+        }, true);
+
+        perbaruiBarDraftStruktur();
+        tutupModalEditStaf();
+        tampilToastStruktur(`Perubahan ${nama} masuk antrean. Klik "Simpan Semua Perubahan" setelah selesai edit.`);
+        return false;
+    }
+
+    async function simpanSemuaPerubahanStruktur() {
+        const entries = Object.values(window.pendingStrukturEdits || {});
+        if (!entries.length) return;
+
+        const btn = document.getElementById('btn-simpan-semua-struktur');
+        const origHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan Semua...</span>';
+        }
+
+        try {
+            const fd = new FormData();
+            fd.append('_token', '{{ csrf_token() }}');
+            entries.forEach((item, idx) => {
+                fd.append(`items[${idx}][staf_id]`, item.staf_id);
+                fd.append(`items[${idx}][nama]`, item.nama);
+                fd.append(`items[${idx}][role]`, item.role || '');
+                fd.append(`items[${idx}][nip]`, item.nip || '');
+                fd.append(`items[${idx}][remove_photo]`, item.remove_photo || '0');
+                if (item.cropped_photo_data) {
+                    fd.append(`items[${idx}][cropped_photo_data]`, item.cropped_photo_data);
+                } else if (item.photoFile) {
+                    fd.append(`items[${idx}][photo]`, item.photoFile);
+                }
+            });
+
+            const response = await fetch("{{ route('admin.profil.staf.batch') }}", {
+                method: 'POST',
+                body: fd,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                },
+            });
+
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || 'Gagal menyimpan semua perubahan.');
+            }
+
+            (data.items || []).forEach((staf) => perbaruiKartuStrukturDom(staf, false));
+            window.pendingStrukturEdits = {};
+            perbaruiBarDraftStruktur();
+            tampilToastStruktur(data.message || 'Semua perubahan berhasil disimpan.');
+        } catch (err) {
+            tampilToastStruktur(err.message || 'Terjadi kendala saat menyimpan semua perubahan.', true);
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
     }
 
     // Tambah dan Hapus Baris Misi Dinamis

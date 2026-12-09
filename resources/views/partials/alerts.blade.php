@@ -1,186 +1,16 @@
 {{-- Reusable Alert Flash Notification: Sukses, Gagal / Error, Peringatan / Warning --}}
 @php
     $flashEnabled = $flashEnabled ?? true;
-    $alertWrapperClass = $alertWrapperClass ?? 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2';
+    $hasFlashAlerts = $flashEnabled && (
+        session('success')
+        || session('success_password')
+        || session('error')
+        || session('gagal')
+        || session('warning')
+        || session('peringatan')
+        || (isset($errors) && $errors->any())
+    );
 @endphp
-
-@if($flashEnabled && (session('success') || session('error') || session('gagal') || session('warning') || session('peringatan') || (isset($errors) && $errors->any())))
-    <div class="{{ $alertWrapperClass }}" id="flash-alerts-container">
-        
-        {{-- ========================================================= --}}
-        {{-- 1. ALERT SUKSES (SUCCESS)                                 --}}
-        {{-- ========================================================= --}}
-        @if(session('success'))
-            @php
-                $successData = session('success');
-                $isSuratArray = is_array($successData) && isset($successData['id_pengajuan']) && str_starts_with($successData['id_pengajuan'], 'SRT-');
-                $isPengaduanArray = is_array($successData) && isset($successData['id_pengajuan']) && str_starts_with($successData['id_pengajuan'], 'PGD-');
-            @endphp
-
-            <div id="alert-success" class="mb-4 p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-950 shadow-md shadow-emerald-500/10 flex flex-col sm:flex-row items-start justify-between gap-4 transition duration-300 relative overflow-hidden" role="alert">
-                <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-emerald-500"></div>
-                
-                <div class="flex items-start gap-3.5 flex-1 pl-1">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-base shrink-0 shadow-xs mt-0.5">
-                        <i class="fa-solid fa-circle-check"></i>
-                    </div>
-                    
-                    <div class="flex-1">
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-200">
-                                Berhasil
-                            </span>
-                            <h4 class="font-black text-sm sm:text-base text-emerald-950">
-                                @if($isSuratArray)
-                                    Permohonan Surat Berhasil Dikirimkan!
-                                @elseif($isPengaduanArray)
-                                    Laporan Pengaduan Berhasil Terdaftar!
-                                @else
-                                    Aksi Berhasil Diproses!
-                                @endif
-                            </h4>
-                        </div>
-
-                        @if(is_array($successData))
-                            <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed font-medium">
-                                {{ $successData['pesan'] ?? 'Permohonan Anda telah berhasil dikirim dan akan segera diproses.' }}
-                            </p>
-
-                            @if(isset($successData['id_pengajuan']))
-                                <div class="mt-3 p-3 bg-white/90 rounded-xl border border-emerald-200 flex flex-wrap items-center justify-between gap-3 text-xs">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-slate-500 font-bold">Kode Tiket:</span>
-                                        <span class="font-mono font-black text-emerald-700 bg-emerald-100/70 px-2.5 py-1 rounded-lg border border-emerald-300 text-xs tracking-wider">
-                                            {{ $successData['id_pengajuan'] }}
-                                        </span>
-                                        <button type="button" onclick="salinKodeTiket('{{ $successData['id_pengajuan'] }}', this)" class="text-emerald-700 hover:text-emerald-900 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100/70 hover:bg-emerald-200/80 border border-emerald-300 transition flex items-center gap-1">
-                                            <i class="fa-regular fa-copy"></i>
-                                            <span>Salin Kode</span>
-                                        </button>
-                                    </div>
-                                    
-                                    @if(isset($successData['jenis_surat']))
-                                        <div class="text-[11px] text-slate-600 font-medium">
-                                            Surat: <strong class="text-slate-800">{{ $successData['jenis_surat'] }}</strong>
-                                        </div>
-                                    @elseif(isset($successData['judul']))
-                                        <div class="text-[11px] text-slate-600 font-medium">
-                                            Judul: <strong class="text-slate-800">"{{ $successData['judul'] }}"</strong>
-                                        </div>
-                                    @endif
-
-                                    @if($isSuratArray)
-                                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-bold text-xs">
-                                            <i class="fa-solid fa-clock"></i> Menunggu Persetujuan untuk Cetak
-                                        </span>
-                                    @endif
-                                </div>
-                            @endif
-                        @else
-                            <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed font-medium">
-                                {{ $successData }}
-                            </p>
-                        @endif
-                    </div>
-                </div>
-
-                <button type="button" onclick="document.getElementById('alert-success').remove()" class="text-emerald-600 hover:text-emerald-900 text-sm p-1 transition" title="Tutup pemberitahuan">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
-        @endif
-
-        {{-- ========================================================= --}}
-        {{-- 2. ALERT GAGAL / ERROR                                    --}}
-        {{-- ========================================================= --}}
-        @if(session('error') || session('gagal') || (isset($errors) && $errors->any()))
-            <div id="alert-error" class="mb-4 p-4 sm:p-5 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-950 shadow-md shadow-rose-500/10 flex flex-col sm:flex-row items-start justify-between gap-4 transition duration-300 relative overflow-hidden" role="alert">
-                <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-rose-500"></div>
-
-                <div class="flex items-start gap-3.5 flex-1 pl-1">
-                    <div class="w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center text-base shrink-0 shadow-xs mt-0.5">
-                        <i class="fa-solid fa-circle-xmark"></i>
-                    </div>
-
-                    <div class="flex-1">
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-800 bg-rose-100 px-2 py-0.5 rounded-full border border-rose-200">
-                                Gagal / Error
-                            </span>
-                            <h4 class="font-black text-sm sm:text-base text-rose-950">
-                                Terjadi Kendala Pada Proses Anda
-                            </h4>
-                        </div>
-
-                        @if(session('error'))
-                            <p class="text-xs sm:text-sm text-rose-900 leading-relaxed font-semibold">
-                                {{ session('error') }}
-                            </p>
-                        @endif
-
-                        @if(session('gagal'))
-                            <p class="text-xs sm:text-sm text-rose-900 leading-relaxed font-semibold">
-                                {{ session('gagal') }}
-                            </p>
-                        @endif
-
-                        @if(isset($errors) && $errors->any())
-                            <div class="mt-2.5 text-xs text-rose-900 bg-white/90 p-3.5 rounded-xl border border-rose-200">
-                                <p class="font-bold mb-1.5 text-rose-950 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Mohon lengkapi atau perbaiki kolom berikut:
-                                </p>
-                                <ul class="list-disc list-inside space-y-1 text-rose-800 font-medium pl-1">
-                                    @foreach($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-
-                <button type="button" onclick="document.getElementById('alert-error').remove()" class="text-rose-600 hover:text-rose-900 text-sm p-1 transition" title="Tutup pemberitahuan">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
-        @endif
-
-        {{-- ========================================================= --}}
-        {{-- 3. ALERT PERINGATAN (WARNING)                             --}}
-        {{-- ========================================================= --}}
-        @if(session('warning') || session('peringatan'))
-            <div id="alert-warning" class="mb-4 p-4 sm:p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 shadow-md shadow-amber-500/10 flex flex-col sm:flex-row items-start justify-between gap-4 transition duration-300 relative overflow-hidden" role="alert">
-                <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500"></div>
-
-                <div class="flex items-start gap-3.5 flex-1 pl-1">
-                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-base shrink-0 shadow-xs mt-0.5">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                    </div>
-
-                    <div class="flex-1">
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">
-                                Peringatan / Himbauan
-                            </span>
-                            <h4 class="font-black text-sm sm:text-base text-amber-950">
-                                Perhatian Sebelum Memproses
-                            </h4>
-                        </div>
-
-                        <p class="text-xs sm:text-sm text-amber-900 leading-relaxed font-semibold">
-                            {{ session('warning') ?? session('peringatan') }}
-                        </p>
-                    </div>
-                </div>
-
-                <button type="button" onclick="document.getElementById('alert-warning').remove()" class="text-amber-600 hover:text-amber-900 text-sm p-1 transition" title="Tutup pemberitahuan">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
-        @endif
-
-    </div>
-@endif
 
 @once
     <style>
@@ -189,7 +19,7 @@
             top: 1.25rem;
             right: 1.25rem;
             z-index: 9999;
-            width: min(26rem, calc(100vw - 2rem));
+            width: min(27rem, calc(100vw - 2rem));
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
@@ -201,7 +31,7 @@
             border-radius: 1rem;
             border-width: 2px;
             border-style: solid;
-            padding: 0.9rem 1rem;
+            padding: 0.9rem 1rem 1rem;
             box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.22);
             display: flex;
             align-items: flex-start;
@@ -209,7 +39,7 @@
             gap: 0.75rem;
             position: relative;
             overflow: hidden;
-            transition: opacity 0.2s ease, transform 0.2s ease;
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
         .reusable-toast-card-bar {
             position: absolute;
@@ -217,6 +47,19 @@
             top: 0;
             bottom: 0;
             width: 5px;
+        }
+        .reusable-toast-progress {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            transform-origin: left center;
+            animation: reusableToastShrink 6s linear forwards;
+        }
+        @keyframes reusableToastShrink {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
         }
         .reusable-confirm-backdrop {
             position: fixed;
@@ -246,9 +89,128 @@
             .no-print { display: none !important; }
         }
     </style>
+@endonce
 
-    {{-- Reusable Toast Container --}}
-    <div id="reusable-toast-container" class="reusable-toast-container no-print" aria-live="polite"></div>
+{{-- Reusable Floating Toast Container (Top-Right, 6s Auto-Dismiss) --}}
+<div id="reusable-toast-container" class="reusable-toast-container no-print" aria-live="polite">
+    @if($hasFlashAlerts)
+        {{-- 1. ALERT SUKSES --}}
+        @if(session('success') || session('success_password'))
+            @php
+                $successData = session('success') ?? session('success_password');
+                $isSuratArray = is_array($successData) && isset($successData['id_pengajuan']) && str_starts_with($successData['id_pengajuan'], 'SRT-');
+                $isPengaduanArray = is_array($successData) && isset($successData['id_pengajuan']) && str_starts_with($successData['id_pengajuan'], 'PGD-');
+            @endphp
+            <div id="alert-success" data-auto-dismiss="6000" class="reusable-toast-card" role="alert" style="background: #ecfdf5; border-color: #6ee7b7; color: #064e3b;">
+                <div class="reusable-toast-card-bar" style="background: #10b981;"></div>
+                <div style="display:flex; align-items:flex-start; gap:0.7rem; flex:1; padding-left:0.25rem; min-width:0;">
+                    <div style="width:2rem; height:2rem; border-radius:0.65rem; background:#10b981; color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; margin-top:0.1rem;">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <span style="display:inline-block; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; padding:0.1rem 0.45rem; border-radius:9999px; background:#d1fae5; color:#065f46; margin-bottom:0.2rem;">
+                            Berhasil
+                        </span>
+                        <div style="font-size:0.82rem; font-weight:800; line-height:1.25;">
+                            @if($isSuratArray)
+                                Permohonan Surat Berhasil Dikirimkan!
+                            @elseif($isPengaduanArray)
+                                Laporan Pengaduan Berhasil Terdaftar!
+                            @else
+                                Aksi Berhasil Diproses!
+                            @endif
+                        </div>
+                        @if(is_array($successData))
+                            <div style="font-size:0.76rem; font-weight:600; line-height:1.45; margin-top:0.2rem;">
+                                {{ $successData['pesan'] ?? 'Permohonan Anda telah berhasil dikirim dan akan segera diproses.' }}
+                            </div>
+                            @if(isset($successData['id_pengajuan']))
+                                <div class="mt-2 p-2 bg-white/90 rounded-lg border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                    <span class="font-mono font-black text-emerald-700">{{ $successData['id_pengajuan'] }}</span>
+                                    <button type="button" onclick="salinKodeTiket('{{ $successData['id_pengajuan'] }}', this)" class="text-emerald-700 hover:text-emerald-900 font-bold px-2 py-0.5 rounded bg-emerald-100 border border-emerald-300 transition flex items-center gap-1">
+                                        <i class="fa-regular fa-copy"></i> <span>Salin</span>
+                                    </button>
+                                </div>
+                            @endif
+                        @else
+                            <div style="font-size:0.76rem; font-weight:600; line-height:1.45; margin-top:0.2rem;">
+                                {{ $successData }}
+                            </div>
+                        @endif
+                    </div>
+                </div>
+                <button type="button" onclick="dismissFloatingAlert(this.closest('[role=alert]'))" aria-label="Tutup pemberitahuan" style="border:none; background:transparent; color:#064e3b; opacity:0.65; cursor:pointer; padding:0.2rem; font-size:0.85rem;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="reusable-toast-progress" style="background: #10b981;"></div>
+            </div>
+        @endif
+
+        {{-- 2. ALERT GAGAL / ERROR --}}
+        @if(session('error') || session('gagal') || (isset($errors) && $errors->any()))
+            <div id="alert-error" data-auto-dismiss="6000" class="reusable-toast-card" role="alert" style="background: #fff1f2; border-color: #fda4af; color: #881337;">
+                <div class="reusable-toast-card-bar" style="background: #f43f5e;"></div>
+                <div style="display:flex; align-items:flex-start; gap:0.7rem; flex:1; padding-left:0.25rem; min-width:0;">
+                    <div style="width:2rem; height:2rem; border-radius:0.65rem; background:#f43f5e; color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; margin-top:0.1rem;">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <span style="display:inline-block; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; padding:0.1rem 0.45rem; border-radius:9999px; background:#ffe4e6; color:#9f1239; margin-bottom:0.2rem;">
+                            Gagal / Error
+                        </span>
+                        <div style="font-size:0.82rem; font-weight:800; line-height:1.25;">
+                            Terjadi Kendala Pada Proses Anda
+                        </div>
+                        @if(session('error'))
+                            <div style="font-size:0.76rem; font-weight:600; line-height:1.45; margin-top:0.2rem;">{{ session('error') }}</div>
+                        @endif
+                        @if(session('gagal'))
+                            <div style="font-size:0.76rem; font-weight:600; line-height:1.45; margin-top:0.2rem;">{{ session('gagal') }}</div>
+                        @endif
+                        @if(isset($errors) && $errors->any())
+                            <ul class="list-disc list-inside space-y-0.5 text-[11px] font-semibold mt-1.5 max-h-28 overflow-y-auto">
+                                @foreach($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </div>
+                </div>
+                <button type="button" onclick="dismissFloatingAlert(this.closest('[role=alert]'))" aria-label="Tutup pemberitahuan" style="border:none; background:transparent; color:#881337; opacity:0.65; cursor:pointer; padding:0.2rem; font-size:0.85rem;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="reusable-toast-progress" style="background: #f43f5e;"></div>
+            </div>
+        @endif
+
+        {{-- 3. ALERT PERINGATAN --}}
+        @if(session('warning') || session('peringatan'))
+            <div id="alert-warning" data-auto-dismiss="6000" class="reusable-toast-card" role="alert" style="background: #fffbeb; border-color: #fcd34d; color: #78350f;">
+                <div class="reusable-toast-card-bar" style="background: #f59e0b;"></div>
+                <div style="display:flex; align-items:flex-start; gap:0.7rem; flex:1; padding-left:0.25rem; min-width:0;">
+                    <div style="width:2rem; height:2rem; border-radius:0.65rem; background:#f59e0b; color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; margin-top:0.1rem;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <span style="display:inline-block; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; padding:0.1rem 0.45rem; border-radius:9999px; background:#fef3c7; color:#92400e; margin-bottom:0.2rem;">
+                            Peringatan
+                        </span>
+                        <div style="font-size:0.82rem; font-weight:800; line-height:1.25;">Perhatian Sebelum Memproses</div>
+                        <div style="font-size:0.76rem; font-weight:600; line-height:1.45; margin-top:0.2rem;">
+                            {{ session('warning') ?? session('peringatan') }}
+                        </div>
+                    </div>
+                </div>
+                <button type="button" onclick="dismissFloatingAlert(this.closest('[role=alert]'))" aria-label="Tutup pemberitahuan" style="border:none; background:transparent; color:#78350f; opacity:0.65; cursor:pointer; padding:0.2rem; font-size:0.85rem;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="reusable-toast-progress" style="background: #f59e0b;"></div>
+            </div>
+        @endif
+    @endif
+</div>
+
+@once
 
     {{-- Reusable Incomplete Data Popup Modal --}}
     <div id="reusable-incomplete-modal" class="reusable-confirm-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="reusable-incomplete-title">
@@ -341,7 +303,21 @@
                 }
             };
 
-            window.showReusableAlert = function(message, type = 'info', title = null, duration = 4200) {
+            window.dismissFloatingAlert = function(el) {
+                if (!el) return;
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-4px)';
+                setTimeout(() => el.remove(), 220);
+            };
+
+            document.querySelectorAll('#reusable-toast-container [data-auto-dismiss]').forEach(function(alertEl) {
+                const ms = parseInt(alertEl.getAttribute('data-auto-dismiss') || '6000', 10);
+                if (ms > 0) {
+                    setTimeout(() => window.dismissFloatingAlert(alertEl), ms);
+                }
+            });
+
+            window.showReusableAlert = function(message, type = 'info', title = null, duration = 6000) {
                 const container = document.getElementById('reusable-toast-container');
                 if (!container) return;
 
@@ -421,6 +397,7 @@
                     <button type="button" aria-label="Tutup pemberitahuan" style="border:none; background:transparent; color:${p.text}; opacity:0.65; cursor:pointer; padding:0.2rem; font-size:0.85rem;">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
+                    ${duration > 0 ? `<div class="reusable-toast-progress" style="background: ${p.bar}; animation-duration: ${duration}ms;"></div>` : ''}
                 `;
 
                 const closeBtn = toast.querySelector('button');

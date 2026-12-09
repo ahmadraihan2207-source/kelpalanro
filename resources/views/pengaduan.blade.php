@@ -51,7 +51,7 @@
                 </div>
 
                 <!-- Prinsip Pelayanan Pengaduan -->
-                <div data-aos="fade-up" data-aos-delay="400" class="mt-8 pt-6 border-t border-slate-200/70 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div data-aos="fade-up" data-aos-delay="400" class="mt-8 pt-6 border-t border-slate-200/70 grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="flex items-center gap-2.5">
                         <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center text-sm font-bold">
                             <i class="fa-solid fa-bolt"></i>
@@ -149,60 +149,6 @@
     </div>
 </section>
 
-<!-- Notifikasi Berhasil (Flash Message) -->
-@if(session('success'))
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-    <div data-aos="zoom-in" class="bg-gradient-to-r from-sky-600 via-sky-700 to-blue-700 text-white rounded-2xl p-6 sm:p-7 shadow-xl relative overflow-hidden" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important; color: #ffffff !important;">
-        <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div class="flex items-start gap-3.5">
-                <div class="w-12 h-12 rounded-xl bg-white text-sky-600 flex items-center justify-center text-xl font-bold flex-shrink-0 shadow-md">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-                <div>
-                    <h3 class="text-lg font-bold">Laporan Pengaduan Berhasil Terkirim!</h3>
-                    <p class="text-sky-100 text-xs sm:text-sm mt-1 max-w-2xl">
-                        {{ session('success')['pesan'] }}
-                    </p>
-                    <div class="mt-3 flex flex-wrap items-center gap-2">
-                        <span class="text-xs text-white/80">Kode Tiket Aduan:</span>
-                        <span class="font-mono font-extrabold text-sm bg-white/20 px-3 py-1 rounded-lg tracking-wider border border-white/30">
-                            {{ session('success')['id_pengaduan'] }}
-                        </span>
-                        <button onclick="navigator.clipboard.writeText('{{ session('success')['id_pengaduan'] }}'); showReusableAlert('Kode tiket aduan berhasil disalin ke clipboard!', 'success', 'Kode Tersalin');" 
-                            class="text-xs bg-white text-sky-800 hover:bg-sky-50 font-bold px-2.5 py-1 rounded-lg transition shadow-xs flex items-center gap-1">
-                            <i class="fa-regular fa-copy"></i> Salin Kode
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <a href="#lacak-pengaduan" class="w-full sm:w-auto text-center px-4 py-2.5 bg-white text-sky-800 hover:bg-sky-50 font-bold text-xs rounded-xl shadow-md transition">
-                Pantau Tindak Lanjut
-            </a>
-        </div>
-    </div>
-</section>
-@endif
-
-<!-- Alert Kesalahan Validasi Form -->
-@if(isset($errors) && $errors->any())
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-    <div data-aos="shake" class="bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-5 shadow-sm">
-        <div class="flex items-start gap-3">
-            <i class="fa-solid fa-triangle-exclamation text-rose-500 text-lg mt-0.5"></i>
-            <div>
-                <h4 class="font-bold text-sm">Terdapat kesalahan pada data aduan yang Anda isi:</h4>
-                <ul class="mt-2 list-disc list-inside text-xs space-y-1 text-rose-700">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-@endif
-
 <!-- SECTION PELACAKAN STATUS PENGADUAN -->
 <section id="lacak-pengaduan" class="py-12 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -219,13 +165,13 @@
             </p>
 
             <!-- Form Pencarian Lacak Pengaduan -->
-            <form action="{{ route('pengaduan') }}#lacak-pengaduan" method="GET" class="mt-6 flex flex-col sm:flex-row items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-2xl shadow-inner focus-within:bg-white focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-100 transition">
-                <div class="pl-3 text-slate-400">
-                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+            <form action="{{ route('pengaduan') }}#lacak-pengaduan" method="GET" class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-2xl shadow-inner focus-within:bg-white focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-100 transition">
+                <div class="relative flex-1 flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-base"></i>
+                    <input type="text" name="track" value="{{ request('track') }}" required
+                        placeholder="Masukkan Kode Tiket Pengaduan atau NIK Pelapor..." 
+                        class="w-full bg-transparent border-none text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none pl-10 pr-2 py-2.5 sm:py-2">
                 </div>
-                <input type="text" name="track" value="{{ request('track') }}" required
-                    placeholder="Masukkan Kode Tiket Pengaduan atau NIK Pelapor..." 
-                    class="w-full bg-transparent border-none text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none px-2 py-2">
                 <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition flex items-center justify-center gap-2 flex-shrink-0">
                     <i class="fa-solid fa-arrow-right"></i>
                     <span>Cari Aduan</span>
@@ -241,7 +187,7 @@
                         <i class="fa-solid fa-user-lock text-3xl text-sky-600 mb-2"></i>
                         <h4 class="font-bold text-sm">Masuk Akun untuk Melihat Laporan</h4>
                         <p class="text-xs text-sky-700 mt-1 max-w-md mx-auto">
-                            Demi menjaga privasi pelapor, status dan detail laporan pengaduan hanya dapat dilihat oleh pemilik akun yang sedang login.
+                            Demi menjaga privasi pelapor, status dan detail laporan pengaduan hanya dapat dilihat oleh pemilik akun yang sedang masuk.
                         </p>
                         <div class="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
                             <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold transition shadow-xs">
@@ -322,15 +268,21 @@
 
                                     <!-- Foto Bukti / Lampiran -->
                                     <div class="md:col-span-4 flex flex-col justify-between">
-                                        @if($aduan->foto)
+                                        @if(count($aduan->all_fotos) > 0)
                                             <div>
-                                                <span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider mb-1">Foto Bukti Terlampir:</span>
-                                                <a href="{{ asset('storage/' . $aduan->foto) }}" target="_blank" class="block group relative overflow-hidden rounded-xl border border-slate-200 aspect-video bg-slate-100">
-                                                    <img src="{{ asset('storage/' . $aduan->foto) }}" alt="Foto Aduan" class="w-full h-full object-cover group-hover:scale-105 transition duration-200">
-                                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-bold text-xs gap-1.5">
-                                                        <i class="fa-solid fa-magnifying-glass-plus"></i> Lihat Foto Penuh
-                                                    </div>
-                                                </a>
+                                                <span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider mb-1.5">
+                                                    Foto Bukti Terlampir ({{ count($aduan->all_fotos) }}):
+                                                </span>
+                                                <div class="grid {{ count($aduan->all_fotos) > 1 ? 'grid-cols-2' : 'grid-cols-1' }} gap-2">
+                                                    @foreach($aduan->all_fotos as $fotoItem)
+                                                        <a href="{{ asset('storage/' . $fotoItem) }}" target="_blank" class="block group relative overflow-hidden rounded-xl border border-slate-200 aspect-video bg-slate-100">
+                                                            <img src="{{ asset('storage/' . $fotoItem) }}" alt="Foto Aduan" class="w-full h-full object-cover group-hover:scale-105 transition duration-200">
+                                                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-bold text-[11px] gap-1">
+                                                                <i class="fa-solid fa-magnifying-glass-plus"></i> Lihat
+                                                            </div>
+                                                        </a>
+                                                    @endforeach
+                                                </div>
                                             </div>
                                         @else
                                             <div class="p-3 bg-white rounded-xl border border-slate-200 text-center text-slate-400 text-xs">
@@ -511,7 +463,7 @@
                 $authWarga = $authUser?->warga ?? ($authUser ? \App\Models\Warga::where('user_id', $authUser->id_user)->first() : null);
             @endphp
 
-            <form action="{{ route('pengaduan.store') }}" method="POST" enctype="multipart/form-data" novalidate data-validate-required-stars class="p-6 sm:p-8 space-y-8">
+            <form action="{{ route('pengaduan.store') }}" method="POST" enctype="multipart/form-data" novalidate data-validate-required-stars class="p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8">
                 @csrf
 
                 <!-- BAGIAN 1: IDENTITAS PELAPOR -->
@@ -651,29 +603,31 @@
                         </div>
 
                         <!-- Upload Foto Bukti Pengaduan -->
-                        <div>
-                            <label for="foto" class="block font-bold text-slate-700 mb-1">
-                                Foto Bukti Kejadian / Kondisi Lapangan (Opsional / Dianjurkan)
+                        <div id="foto-bukti-wrapper">
+                            <label for="foto" id="foto-bukti-label" class="block font-bold text-slate-700 mb-1">
+                                Foto Bukti Kejadian / Kondisi Lapangan <span class="text-rose-500">*</span> <span class="text-xs font-semibold text-rose-600">(Wajib dilampirkan)</span>
                             </label>
-                            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-200 border-dashed rounded-2xl hover:border-sky-400 transition bg-slate-50/50">
+                            <div id="foto-dropzone" class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-200 border-dashed rounded-2xl hover:border-sky-400 transition bg-slate-50/50">
                                 <div class="space-y-1 text-center">
                                     <i class="fa-solid fa-camera text-3xl text-slate-400"></i>
                                     <div class="flex text-xs text-slate-600 justify-center">
-                                        <label for="foto" class="relative cursor-pointer bg-white rounded-md font-bold text-sky-600 hover:text-sky-500 focus-within:outline-none px-2 py-0.5 border border-slate-200 shadow-2xs">
+                                        <label for="foto" class="relative cursor-pointer bg-white rounded-md font-bold text-sky-600 hover:text-sky-500 focus-within:outline-none px-2.5 py-1 border border-slate-200 shadow-2xs">
                                             <span>Pilih Foto Bukti</span>
-                                            <input id="foto" name="foto" type="file" accept="image/png,image/jpeg,image/jpg" class="sr-only" onchange="previewPhotoName(this)">
+                                            <input id="foto" name="foto[]" type="file" accept="image/png,image/jpeg,image/jpg" multiple class="sr-only" onchange="previewPhotoName(this)">
                                         </label>
-                                        <p class="pl-1 text-slate-500">dari ponsel atau komputer</p>
+                                        <p class="pl-1 pt-0.5 text-slate-500">bisa pilih lebih dari 1 foto</p>
                                     </div>
                                     <p class="text-[11px] text-slate-400">
-                                        Format gambar: JPG, JPEG, atau PNG (Maksimal 5MB).
+                                        Format gambar: JPG, JPEG, atau PNG (Maksimal 5 foto, masing-masing maks. 5MB).
                                     </p>
                                     <p id="photo-name-preview" class="text-xs font-semibold text-emerald-600 hidden pt-2"></p>
+                                    <div id="photo-multi-preview" class="hidden pt-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-left"></div>
                                 </div>
                             </div>
-                            @error('foto')
-                                <p class="text-rose-600 text-[11px] mt-1">{{ $message }}</p>
-                            @enderror
+                            <p id="foto-client-error" class="hidden text-rose-600 text-[11px] font-semibold mt-1.5"></p>
+                            @if($errors->has('foto') || $errors->has('foto.*'))
+                                <p class="text-rose-600 text-[11px] mt-1">{{ $errors->first('foto') ?: $errors->first('foto.*') }}</p>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -809,7 +763,7 @@
                     @endforeach
                 </div>
             @else
-                <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center max-w-md mx-auto">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 text-center max-w-md mx-auto">
                     <div class="w-12 h-12 rounded-full bg-sky-50 text-sky-500 flex items-center justify-center text-xl mx-auto mb-3">
                         <i class="fa-solid fa-inbox"></i>
                     </div>
@@ -823,7 +777,7 @@
                 </div>
             @endif
         @else
-            <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center max-w-lg mx-auto shadow-xs">
+            <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 text-center max-w-lg mx-auto shadow-xs">
                 <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center text-xl mx-auto mb-3">
                     <i class="fa-solid fa-user-lock"></i>
                 </div>
@@ -847,20 +801,112 @@
 
 @push('scripts')
 <script>
-    function previewPhotoName(input) {
-        const preview = document.getElementById('photo-name-preview');
-        if (input.files && input.files[0]) {
-            preview.textContent = 'Foto dipilih: ' + input.files[0].name;
-            preview.classList.remove('hidden');
-        } else {
-            preview.classList.add('hidden');
+    const KATEGORI_FOTO_OPSIONAL = ['Bantuan Sosial & Warga', 'Pelayanan Kantor Kelurahan'];
+
+    function isFotoWajibKategori() {
+        const select = document.getElementById('kategori');
+        if (!select || !select.value) return true;
+        return !KATEGORI_FOTO_OPSIONAL.includes(select.value);
+    }
+
+    function updateFotoRequirement() {
+        const label = document.getElementById('foto-bukti-label');
+        const clientErr = document.getElementById('foto-client-error');
+        const dropzone = document.getElementById('foto-dropzone');
+        const wajib = isFotoWajibKategori();
+
+        if (label) {
+            if (wajib) {
+                label.innerHTML = 'Foto Bukti Kejadian / Kondisi Lapangan <span class="text-rose-500">*</span> <span class="text-xs font-semibold text-rose-600">(Wajib dilampirkan)</span>';
+            } else {
+                label.innerHTML = 'Foto Bukti Kejadian / Kondisi Lapangan <span class="text-xs font-normal text-slate-500">(Opsional untuk kategori ini)</span>';
+            }
         }
+        if (!wajib && clientErr) {
+            clientErr.classList.add('hidden');
+            clientErr.textContent = '';
+            if (dropzone) dropzone.classList.remove('border-rose-400', 'bg-rose-50/40');
+        }
+    }
+
+    let pengaduanSelectedFiles = new DataTransfer();
+
+    function renderPengaduanPhotoPreviews() {
+        const preview = document.getElementById('photo-name-preview');
+        const grid = document.getElementById('photo-multi-preview');
+        const fotoInput = document.getElementById('foto');
+        if (!grid || !fotoInput) return;
+
+        const files = Array.from(pengaduanSelectedFiles.files);
+        fotoInput.files = pengaduanSelectedFiles.files;
+
+        if (!files.length) {
+            if (preview) preview.classList.add('hidden');
+            grid.innerHTML = '';
+            grid.classList.add('hidden');
+            return;
+        }
+
+        if (preview) {
+            preview.textContent = `${files.length} foto dipilih (maks. 5 foto)`;
+            preview.classList.remove('hidden');
+        }
+
+        grid.innerHTML = '';
+        files.forEach((file, idx) => {
+            const url = URL.createObjectURL(file);
+            const card = document.createElement('div');
+            card.className = 'relative rounded-xl overflow-hidden border border-slate-200 bg-white shadow-2xs aspect-square group';
+            card.innerHTML = `
+                <img src="${url}" alt="Preview ${idx + 1}" class="w-full h-full object-cover">
+                <button type="button" onclick="hapusFotoPengaduan(${idx})"
+                        class="absolute top-1.5 right-1.5 w-6 h-6 rounded-lg bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center text-[11px] shadow-md transition"
+                        title="Hapus foto ini">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            grid.appendChild(card);
+        });
+        grid.classList.remove('hidden');
+    }
+
+    function hapusFotoPengaduan(index) {
+        const nextTransfer = new DataTransfer();
+        Array.from(pengaduanSelectedFiles.files).forEach((f, idx) => {
+            if (idx !== index) nextTransfer.items.add(f);
+        });
+        pengaduanSelectedFiles = nextTransfer;
+        renderPengaduanPhotoPreviews();
+    }
+
+    function previewPhotoName(input) {
+        const clientErr = document.getElementById('foto-client-error');
+        const dropzone = document.getElementById('foto-dropzone');
+
+        if (input.files && input.files.length) {
+            Array.from(input.files).forEach(file => {
+                if (pengaduanSelectedFiles.files.length >= 5) return;
+                if (file.size > 5 * 1024 * 1024) {
+                    if (typeof window.showReusableAlert === 'function') {
+                        window.showReusableAlert(`Foto "${file.name}" melebihi ukuran maksimal 5MB.`, 'warning', 'Ukuran Foto Terlalu Besar');
+                    }
+                    return;
+                }
+                pengaduanSelectedFiles.items.add(file);
+            });
+
+            if (clientErr) clientErr.classList.add('hidden');
+            if (dropzone) dropzone.classList.remove('border-rose-400', 'bg-rose-50/40');
+        }
+
+        renderPengaduanPhotoPreviews();
     }
 
     function pilihKategori(namaKategori) {
         const select = document.getElementById('kategori');
         if (select) {
             select.value = namaKategori;
+            updateFotoRequirement();
             const formSection = document.getElementById('form-pengaduan');
             if (formSection) {
                 formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -872,6 +918,35 @@
             }, 1500);
         }
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const select = document.getElementById('kategori');
+        const fotoInput = document.getElementById('foto');
+        const form = select ? select.closest('form') : null;
+
+        if (select) {
+            select.addEventListener('change', updateFotoRequirement);
+            updateFotoRequirement();
+        }
+
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                if (isFotoWajibKategori() && (!fotoInput || !fotoInput.files || !fotoInput.files.length)) {
+                    e.preventDefault();
+                    const clientErr = document.getElementById('foto-client-error');
+                    const dropzone = document.getElementById('foto-dropzone');
+                    if (clientErr) {
+                        clientErr.textContent = 'Foto bukti kejadian wajib dilampirkan untuk kategori pengaduan yang dipilih.';
+                        clientErr.classList.remove('hidden');
+                    }
+                    if (dropzone) {
+                        dropzone.classList.add('border-rose-400', 'bg-rose-50/40');
+                        dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+        }
+    });
 </script>
 @endpush
 @endsection

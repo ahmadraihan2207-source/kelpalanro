@@ -21,56 +21,6 @@
                     Verifikasi berkas, perbarui status pengajuan, dan cetak dokumen resmi layanan surat Kelurahan Palanro.
                 </p>
             </div>
-
-            <!-- Format Cetak Cepat Template -->
-            <div class="flex items-center gap-2 flex-wrap lg:justify-end">
-                <span class="text-xs font-bold text-slate-500">Pratinjau Format:</span>
-                <a href="{{ route('layanan.preview_template', 'n1') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition border border-slate-200" title="Model N1 (Surat Pengantar Nikah)">
-                    N1
-                </a>
-                <a href="{{ route('layanan.preview_template', 'n2') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition border border-slate-200" title="Model N2 (Permohonan Kehendak Nikah)">
-                    N2
-                </a>
-                <a href="{{ route('layanan.preview_template', 'n4') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition border border-slate-200" title="Model N4 (Persetujuan Calon Pengantin)">
-                    N4
-                </a>
-                <a href="{{ route('layanan.preview_template', 'n5') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition border border-slate-200" title="Model N5 (Izin Orang Tua)">
-                    N5
-                </a>
-                <a href="{{ route('layanan.preview_template', 'catin') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition border border-slate-200" title="Pengantar Catin Sehat">
-                    Catin
-                </a>
-                <a href="{{ route('layanan.preview_template', 'sku') }}?sub=offline" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition border border-emerald-200" title="Surat Keterangan Usaha (Format Offline / Biasa)">
-                    SKU (Offline)
-                </a>
-                <a href="{{ route('layanan.preview_template', 'sku') }}?sub=online" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition border border-emerald-200" title="Surat Keterangan Usaha (Format Online - Pendampingan OSS / NIB)">
-                    SKU (Online OSS)
-                </a>
-                <a href="{{ route('layanan.preview_template', 'sktm') }}?sub=bpjs" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold transition border border-teal-200" title="SKTM 1. BPJS (Tabel Anggota Keluarga)">
-                    SKTM (BPJS)
-                </a>
-                <a href="{{ route('layanan.preview_template', 'sktm') }}?sub=pelajar" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition border border-indigo-200" title="SKTM 2. Pelajar (Siswa/Mahasiswa & Orang Tua)">
-                    SKTM (Pelajar)
-                </a>
-                <a href="{{ route('layanan.preview_template', 'sktm') }}?sub=umum" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold transition border border-sky-200" title="SKTM 3. Umum (Perorangan Warga)">
-                    SKTM (Umum)
-                </a>
-                <a href="{{ route('layanan.preview_template', 'kematian') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold transition border border-rose-200" title="Surat Keterangan Kematian">
-                    Ket. Kematian
-                </a>
-                <a href="{{ route('layanan.preview_template', 'hilang') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition border border-amber-200" title="Surat Keterangan Pengantar Hilang">
-                    Pengantar Hilang
-                </a>
-                <a href="{{ route('layanan.preview_template', 'tidak_berada') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-bold transition border border-purple-200" title="Surat Keterangan Tidak Berada Di Tempat">
-                    Tidak Berada di Tempat
-                </a>
-                <a href="{{ route('layanan.preview_template', 'rekomendasi') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-800 text-xs font-bold transition border border-cyan-200" title="Surat Rekomendasi Kegiatan">
-                    Rekomendasi
-                </a>
-                <a href="{{ route('layanan.preview_template', 'pekerjaan') }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-800 text-xs font-bold transition border border-orange-200" title="Surat Keterangan Pekerjaan">
-                    Ket. Pekerjaan
-                </a>
-            </div>
         </div>
 
         <!-- FORM FILTER & PENCARIAN -->

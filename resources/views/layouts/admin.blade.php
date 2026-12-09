@@ -180,6 +180,24 @@
                 </ul>
             </div>
 
+            <!-- KELOMPOK 4: SISTEM & PENGATURAN -->
+            <div>
+                <span class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-2">
+                    Pengaturan Portal
+                </span>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="{{ route('admin.pengaturan') }}" 
+                            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.pengaturan*') ? 'bg-sky-600 text-white shadow-md shadow-sky-600/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center {{ request()->routeIs('admin.pengaturan*') ? 'bg-white/20 text-white' : 'text-slate-400' }}">
+                                <i class="fa-solid fa-sliders"></i>
+                            </span>
+                            <span>Pengaturan Website</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
             <!-- KELOMPOK 4: PINTASAN WEBSITE PUBLIK -->
             <div>
                 <span class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-2">
@@ -251,7 +269,7 @@
                         <span class="font-bold text-slate-800">@yield('page_title', 'Dashboard')</span>
                     </div>
                     <h2 class="text-base font-extrabold text-slate-900 tracking-tight leading-tight hidden sm:block">
-                        @yield('header_title', 'Sistem Administrasi Kelurahan Palanro')
+                        @yield('header_title', 'Layanan Administrasi Kelurahan Palanro')
                     </h2>
                 </div>
             </div>
@@ -291,7 +309,7 @@
                     </button>
 
                     <!-- Dropdown Notifikasi -->
-                    <div id="admin-notification-dropdown" class="hidden absolute right-0 mt-2.5 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/90 py-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                    <div id="admin-notification-dropdown" class="hidden absolute right-0 mt-2.5 w-[calc(100vw-2rem)] max-w-sm sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/90 py-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                         
                         <!-- Header Notifikasi -->
                         <div class="px-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
@@ -522,7 +540,7 @@
                                 </span>
                                 <div class="flex-1 min-w-0 text-left">
                                     <span class="text-xs font-bold block leading-tight">Profil Akun Saya</span>
-                                    <span class="text-[10.5px] text-slate-400 block truncate">Pengaturan akun & data login</span>
+                                    <span class="text-[10.5px] text-slate-400 block truncate">Pengaturan akun dan kata sandi</span>
                                 </div>
                                 <i class="fa-solid fa-arrow-right text-[10px] text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition"></i>
                             </a>
@@ -562,7 +580,7 @@
         </header>
 
         <!-- MAIN SCROLLABLE CONTENT AREA -->
-        <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-slate-100">
+        <main class="flex-1 overflow-y-auto p-3.5 sm:p-6 lg:p-8 bg-slate-100 min-w-0">
             
             <!-- REUSABLE FLASH NOTIFICATION & INTERACTIVE ALERT / CONFIRM -->
             @include('partials.alerts', ['alertWrapperClass' => 'mb-6'])
@@ -572,7 +590,7 @@
 
             <!-- MINIMAL ADMIN FOOTER -->
             <footer class="mt-12 pt-6 border-t border-slate-200/80 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-                <p>© {{ date('Y') }} Kantor Pemerintah Kelurahan Palanro. Seluruh hak cipta dilindungi.</p>
+                <p>© {{ date('Y') }} Kantor Pemerintah Kelurahan Palanro. Seluruh hak cipta dilindungi. &bull; <a href="{{ route('developer') }}" class="hover:text-sky-600 transition">Powered by <span class="font-semibold text-slate-600">KKN Universitas Dipa Makassar 2026</span></a></p>
                 <p class="text-[11px] text-slate-400">Kecamatan Mallusetasi, Kabupaten Barru, Sulawesi Selatan</p>
             </footer>
 
@@ -591,7 +609,7 @@
                     </div>
                     <div>
                         <h3 class="text-base font-extrabold text-slate-800">Edit Profil & Nama Admin</h3>
-                        <p class="text-xs text-slate-500">Perbarui identitas Lurah / Administrator sistem</p>
+                        <p class="text-xs text-slate-500">Perbarui identitas Lurah dan pengelola portal</p>
                     </div>
                 </div>
                 <button type="button" onclick="tutupModalEditAdmin()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 flex items-center justify-center transition">

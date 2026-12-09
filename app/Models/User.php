@@ -54,6 +54,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'foto_profil',
     ];
 
     /**
@@ -77,6 +78,18 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get the public URL for the user's profile photo if available.
+     */
+    public function getFotoProfilUrlAttribute(): ?string
+    {
+        if (! $this->foto_profil) {
+            return null;
+        }
+
+        return asset('storage/' . ltrim($this->foto_profil, '/'));
     }
 
     /**

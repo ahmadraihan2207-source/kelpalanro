@@ -136,7 +136,23 @@ class PengaduanController extends Controller
             return redirect()->route('profile')->with('error', 'Akun Anda belum diverifikasi oleh admin. Lengkapi biodata di halaman profil dan tunggu verifikasi.');
         }
 
-        $validated = $request->validate([
+        $kategoriFotoOpsional = [
+            'Bantuan Sosial & Warga',
+            'Pelayanan Kantor Kelurahan',
+        ];
+        $isFotoOptional = in_array((string) $request->input('kategori'), $kategoriFotoOpsional, true);
+
+        $fotoIsArray = is_array($request->file('foto')) || is_array($request->input('foto'));
+        $fotoRules = $fotoIsArray
+            ? [
+                'foto' => [$isFotoOptional ? 'nullable' : 'required', 'array', 'max:5'],
+                'foto.*' => ['image', 'mimes:jpg,jpeg,png', 'max:5120'],
+            ]
+            : [
+                'foto' => [$isFotoOptional ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png', 'max:5120'],
+            ];
+
+        $validated = $request->validate(array_merge([
             // Identitas Pelapor / Warga
             'nik' => ['required', 'digits:16'],
             'nama' => ['required', 'string', 'max:150'],
@@ -147,8 +163,7 @@ class PengaduanController extends Controller
             'kategori' => ['required', 'string', 'max:100'],
             'judul' => ['required', 'string', 'max:200'],
             'isi_pengaduan' => ['required', 'string', 'max:3000'],
-            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:5120'], // Max 5MB
-        ], [
+        ], $fotoRules), [
             'nik.required' => 'Nomor Induk Kependudukan (NIK) pelapor wajib diisi.',
             'nik.digits' => 'NIK harus berjumlah 16 digit angka sesuai KTP.',
             'nama.required' => 'Nama lengkap pelapor wajib diisi.',
@@ -156,9 +171,14 @@ class PengaduanController extends Controller
             'kategori.required' => 'Pilih jenis atau kategori masalah yang ingin Anda laporkan.',
             'judul.required' => 'Judul pengaduan / laporan wajib diisi.',
             'isi_pengaduan.required' => 'Uraikan isi permasalahan, kronologi, serta lokasi kejadian dengan jelas.',
+            'foto.required' => 'Foto bukti kejadian wajib dilampirkan untuk kategori pengaduan ini.',
+            'foto.array' => 'Format unggahan foto tidak valid.',
+            'foto.max' => 'Maksimal 5 foto bukti kejadian yang dapat diunggah.',
             'foto.image' => 'File foto bukti kejadian harus berupa gambar.',
             'foto.mimes' => 'Format foto harus berupa JPG, JPEG, atau PNG.',
-            'foto.max' => 'Ukuran foto maksimal 5MB.',
+            'foto.*.image' => 'Setiap berkas foto bukti kejadian harus berupa gambar.',
+            'foto.*.mimes' => 'Format setiap foto harus berupa JPG, JPEG, atau PNG.',
+            'foto.*.max' => 'Ukuran setiap foto maksimal 5MB.',
         ]);
 
         // Gunakan data warga milik user login; tolak pengambilalihan NIK milik warga lain
@@ -206,11 +226,18 @@ class PengaduanController extends Controller
             $authUser->update(['nama' => $validated['nama']]);
         }
 
-        // Handle upload foto bukti
-        $fotoPath = null;
-        if ($request->hasFile('foto')) {
-            $fotoPath = $request->file('foto')->store('pengaduan', 'public');
+        // Handle upload foto bukti (mendukung 1 atau banyak foto hingga 5 foto)
+        $fotoPaths = [];
+        $rawFotos = $request->file('foto');
+        if ($rawFotos) {
+            $fotoFiles = is_array($rawFotos) ? $rawFotos : [$rawFotos];
+            foreach (array_slice($fotoFiles, 0, 5) as $file) {
+                if ($file && $file->isValid()) {
+                    $fotoPaths[] = $file->store('pengaduan', 'public');
+                }
+            }
         }
+        $fotoPath = $fotoPaths[0] ?? null;
 
         // Generate unique ID Pengaduan (misal: PGD-20261102-7K2M)
         $idPengaduan = 'PGD-' . date('Ymd') . '-' . strtoupper(Str::random(5));
@@ -224,6 +251,7 @@ class PengaduanController extends Controller
                 'judul' => $validated['judul'],
                 'isi_pengaduan' => $validated['isi_pengaduan'],
                 'foto' => $fotoPath,
+                'foto_lampiran' => $fotoPaths,
                 'status' => 'menunggu',
                 'tanggapan' => 'Laporan telah diterima sistem dan segera diteruskan kepada Kepala Seksi terkait untuk ditinjau.',
                 'tanggal_pengaduan' => now()->toDateString(),

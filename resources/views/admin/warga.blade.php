@@ -8,7 +8,7 @@
 <div class="space-y-6">
 
     <!-- 1. STATISTIK RINGKASAN KEPENDUDUKAN -->
-    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Total Warga -->
         <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs flex items-center gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 text-xl shrink-0">
@@ -299,57 +299,75 @@
                                 </div>
                             </td>
 
-                            <!-- Aksi Tindakan -->
+                            <!-- Aksi Tindakan (Menu Titik 3) -->
                             <td class="py-4 px-4 sm:px-6 text-center whitespace-nowrap">
-                                <div class="flex items-center justify-center gap-1.5">
-                                    
-                                    @if($warga->status_verifikasi !== 'terverifikasi')
-                                        <form action="{{ route('admin.warga.verify', $warga->id_warga) }}" method="POST" class="inline">
-                                            @csrf
-                                            <input type="hidden" name="action" value="approve">
-                                            <button type="submit" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition shadow-2xs text-xs" title="Verifikasi / ACC Akun Warga">
-                                                <i class="fa-solid fa-user-check"></i>
-                                            </button>
-                                        </form>
-                                    @endif
-
-                                    @if($warga->status_verifikasi !== 'ditolak')
-                                        <form action="{{ route('admin.warga.verify', $warga->id_warga) }}" method="POST" class="inline">
-                                            @csrf
-                                            <input type="hidden" name="action" value="reject">
-                                            <button type="submit" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition shadow-2xs text-xs" title="Tolak / Batalkan Verifikasi Warga">
-                                                <i class="fa-solid fa-user-xmark"></i>
-                                            </button>
-                                        </form>
-                                    @endif
-
-                                    <!-- Detail Modal Trigger -->
-                                    <button type="button" onclick="bukaModalDetailWarga('{{ $warga->id_warga }}')" class="p-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 border border-slate-200 transition shadow-2xs text-xs" title="Lihat Detail Lengkap">
-                                        <i class="fa-solid fa-eye"></i>
-                                    </button>
-
-                                    <!-- Edit Modal Trigger -->
-                                    <button type="button" onclick="bukaModalEditWarga({{ json_encode($warga) }})" class="p-2 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-600 hover:text-sky-600 border border-slate-200 transition shadow-2xs text-xs" title="Perbarui Data Warga">
-                                        <i class="fa-solid fa-pen-to-square"></i>
-                                    </button>
-
-                                    <!-- Kelola Akun Trigger -->
+                                <div class="relative inline-block text-left">
                                     <button type="button"
-                                            data-id="{{ $warga->id_warga }}"
-                                            data-nama="{{ $warga->nama }}"
-                                            data-nik="{{ $warga->nik }}"
-                                            data-email="{{ $warga->user->email ?? '' }}"
-                                            onclick="bukaModalAkunWarga(this.dataset.id, this.dataset.nama, this.dataset.nik, this.dataset.email)"
-                                            class="p-2 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-600 border border-slate-200 transition shadow-2xs text-xs"
-                                            title="Kelola Akun Login">
-                                        <i class="fa-solid fa-key"></i>
+                                            onclick="toggleWargaAksiMenu(event, 'warga-aksi-menu-{{ $warga->id_warga }}')"
+                                            class="w-9 h-9 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 transition shadow-2xs inline-flex items-center justify-center text-sm cursor-pointer"
+                                            title="Menu Aksi Warga"
+                                            aria-haspopup="true"
+                                            aria-expanded="false">
+                                        <i class="fa-solid fa-ellipsis-vertical"></i>
                                     </button>
 
-                                    <!-- Delete Button Trigger -->
-                                    <button type="button" onclick="bukaModalHapusWarga('{{ $warga->id_warga }}', '{{ addslashes($warga->nama) }}', '{{ $warga->nik }}')" class="p-2 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 transition shadow-2xs text-xs" title="Hapus Data Warga">
-                                        <i class="fa-solid fa-trash-can"></i>
-                                    </button>
+                                    <div id="warga-aksi-menu-{{ $warga->id_warga }}"
+                                         class="warga-aksi-dropdown hidden fixed z-50 w-56 rounded-2xl bg-white border border-slate-200 shadow-xl py-1.5 text-left text-xs font-semibold text-slate-700">
+                                        @if($warga->status_verifikasi !== 'terverifikasi')
+                                            <form action="{{ route('admin.warga.verify', $warga->id_warga) }}" method="POST">
+                                                @csrf
+                                                <input type="hidden" name="action" value="approve">
+                                                <button type="submit" class="w-full px-3.5 py-2 text-left hover:bg-emerald-50 text-emerald-700 flex items-center gap-2.5 transition">
+                                                    <i class="fa-solid fa-user-check w-4 text-center"></i>
+                                                    <span>Verifikasi / ACC Akun</span>
+                                                </button>
+                                            </form>
+                                        @endif
 
+                                        @if($warga->status_verifikasi !== 'ditolak')
+                                            <form action="{{ route('admin.warga.verify', $warga->id_warga) }}" method="POST">
+                                                @csrf
+                                                <input type="hidden" name="action" value="reject">
+                                                <button type="submit" class="w-full px-3.5 py-2 text-left hover:bg-amber-50 text-amber-700 flex items-center gap-2.5 transition">
+                                                    <i class="fa-solid fa-user-xmark w-4 text-center"></i>
+                                                    <span>Tolak Verifikasi</span>
+                                                </button>
+                                            </form>
+                                        @endif
+
+                                        <div class="my-1 border-t border-slate-100"></div>
+
+                                        <button type="button" onclick="tutupSemuaWargaAksiMenu(); bukaModalDetailWarga('{{ $warga->id_warga }}')"
+                                                class="w-full px-3.5 py-2 text-left hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 flex items-center gap-2.5 transition">
+                                            <i class="fa-solid fa-eye w-4 text-center text-indigo-500"></i>
+                                            <span>Lihat Detail Lengkap</span>
+                                        </button>
+
+                                        <button type="button" onclick="tutupSemuaWargaAksiMenu(); bukaModalEditWarga({{ json_encode($warga) }})"
+                                                class="w-full px-3.5 py-2 text-left hover:bg-sky-50 text-slate-700 hover:text-sky-700 flex items-center gap-2.5 transition">
+                                            <i class="fa-solid fa-pen-to-square w-4 text-center text-sky-500"></i>
+                                            <span>Perbarui Data Warga</span>
+                                        </button>
+
+                                        <button type="button"
+                                                data-id="{{ $warga->id_warga }}"
+                                                data-nama="{{ $warga->nama }}"
+                                                data-nik="{{ $warga->nik }}"
+                                                data-email="{{ $warga->user->email ?? '' }}"
+                                                onclick="tutupSemuaWargaAksiMenu(); bukaModalAkunWarga(this.dataset.id, this.dataset.nama, this.dataset.nik, this.dataset.email)"
+                                                class="w-full px-3.5 py-2 text-left hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 flex items-center gap-2.5 transition">
+                                            <i class="fa-solid fa-key w-4 text-center text-emerald-500"></i>
+                                            <span>Kelola Akun Warga</span>
+                                        </button>
+
+                                        <div class="my-1 border-t border-slate-100"></div>
+
+                                        <button type="button" onclick="tutupSemuaWargaAksiMenu(); bukaModalHapusWarga('{{ $warga->id_warga }}', '{{ addslashes($warga->nama) }}', '{{ $warga->nik }}')"
+                                                class="w-full px-3.5 py-2 text-left hover:bg-rose-50 text-rose-600 flex items-center gap-2.5 transition">
+                                            <i class="fa-solid fa-trash-can w-4 text-center"></i>
+                                            <span>Hapus Data Warga</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </td>
 
@@ -552,7 +570,7 @@
                             <label class="block font-bold text-slate-700 mb-1">NIK Ayah:</label>
                             <input type="text" name="nik_ayah" maxlength="16" placeholder="NIK 16 digit ayah..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono text-slate-900">
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
                                 <label class="block font-bold text-slate-700 mb-1">Tempat Lahir:</label>
                                 <input type="text" name="tempat_lahir_ayah" placeholder="Kota lahir..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-slate-900">
@@ -581,7 +599,7 @@
                             <label class="block font-bold text-slate-700 mb-1">NIK Ibu:</label>
                             <input type="text" name="nik_ibu" maxlength="16" placeholder="NIK 16 digit ibu..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono text-slate-900">
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
                                 <label class="block font-bold text-slate-700 mb-1">Tempat Lahir:</label>
                                 <input type="text" name="tempat_lahir_ibu" placeholder="Kota lahir..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-slate-900">
@@ -602,7 +620,7 @@
             <!-- SECTION C: BERKAS DOKUMEN & AKUN LOGIN PORTAL -->
             <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/90 space-y-3.5">
                 <span class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
-                    <i class="fa-solid fa-cloud-arrow-up text-amber-600"></i> C. Berkas & Pengaturan Akun Login
+                    <i class="fa-solid fa-cloud-arrow-up text-amber-600"></i> C. Berkas & Pengaturan Akun Warga
                 </span>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -634,7 +652,7 @@
 
                     <div id="akun_fields_container" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
                         <div>
-                            <label class="block font-bold text-slate-700 mb-1">Alamat Email Login:</label>
+                            <label class="block font-bold text-slate-700 mb-1">Alamat Email Akun:</label>
                             <input type="email" name="email" placeholder="contoh: warga@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold text-slate-900">
                         </div>
                         <div>
@@ -821,7 +839,7 @@
                             <label class="block font-bold text-slate-700 mb-1">NIK Ayah:</label>
                             <input type="text" name="nik_ayah" id="edit_nik_ayah" maxlength="16" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono text-slate-900">
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
                                 <label class="block font-bold text-slate-700 mb-1">Tempat Lahir:</label>
                                 <input type="text" name="tempat_lahir_ayah" id="edit_tempat_lahir_ayah" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-slate-900">
@@ -850,7 +868,7 @@
                             <label class="block font-bold text-slate-700 mb-1">NIK Ibu:</label>
                             <input type="text" name="nik_ibu" id="edit_nik_ibu" maxlength="16" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono text-slate-900">
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
                                 <label class="block font-bold text-slate-700 mb-1">Tempat Lahir:</label>
                                 <input type="text" name="tempat_lahir_ibu" id="edit_tempat_lahir_ibu" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-slate-900">
@@ -938,7 +956,7 @@
                 <span class="text-xs font-extrabold text-slate-900 block border-b border-slate-200 pb-1.5">
                     Data Kependudukan Pribadi
                 </span>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <span class="text-[10px] text-slate-400 block font-bold">Jenis Kelamin:</span>
                         <span id="detail_kelamin" class="font-extrabold text-slate-800">-</span>
@@ -1010,7 +1028,7 @@
                 <span class="text-[11px] font-extrabold text-slate-800 block">
                     Berkas KTP & Pas Foto
                 </span>
-                <div class="grid grid-cols-2 gap-3" id="detail_berkas_container">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="detail_berkas_container">
                     <div id="detail_ktp_box" class="p-3 bg-white rounded-xl border border-slate-200 text-center">
                         <span class="text-[10px] text-slate-400 font-bold block mb-1">Foto KTP</span>
                         <div id="detail_ktp_img_wrap" class="h-24 flex items-center justify-center">
@@ -1027,7 +1045,7 @@
             </div>
 
             <!-- STATISTIK LAYANAN WARGA -->
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="p-3 bg-indigo-50/60 border border-indigo-100 rounded-xl flex items-center gap-3">
                     <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
                         <i class="fa-solid fa-file-lines"></i>
@@ -1073,7 +1091,7 @@
                     <i class="fa-solid fa-key"></i>
                 </span>
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">Kelola Akun Login Portal Warga</h3>
+                    <h3 class="text-sm font-extrabold text-slate-900">Kelola Akun Portal Warga</h3>
                     <p class="text-[11px] text-slate-400">Atur kredensial email & password mandiri</p>
                 </div>
             </div>
@@ -1140,7 +1158,7 @@
                 Apakah Anda yakin ingin menghapus data warga <strong id="hapus_warga_nama" class="text-slate-900">-</strong> (<span id="hapus_warga_nik" class="font-mono font-bold">-</span>)?
             </p>
             <p class="text-[10px] text-rose-600 font-semibold mt-2 bg-rose-50 p-2 rounded-xl border border-rose-100">
-                *Tindakan ini juga akan menghapus akun login portal dan dokumen berkas yang bersangkutan.
+                *Tindakan ini juga akan menghapus akun portal warga dan dokumen berkas yang bersangkutan.
             </p>
         </div>
 
@@ -1384,9 +1402,52 @@
         document.getElementById('modal-hapus-warga').classList.add('hidden');
     }
 
+    function tutupSemuaWargaAksiMenu() {
+        document.querySelectorAll('.warga-aksi-dropdown').forEach(menu => {
+            menu.classList.add('hidden');
+        });
+    }
+
+    function toggleWargaAksiMenu(event, menuId) {
+        event.stopPropagation();
+        const targetMenu = document.getElementById(menuId);
+        if (!targetMenu) return;
+
+        const wasHidden = targetMenu.classList.contains('hidden');
+        tutupSemuaWargaAksiMenu();
+
+        if (!wasHidden) return;
+
+        const btn = event.currentTarget;
+        const rect = btn.getBoundingClientRect();
+        targetMenu.classList.remove('hidden');
+
+        const menuHeight = targetMenu.offsetHeight || 220;
+        const menuWidth = targetMenu.offsetWidth || 224;
+        const spaceBelow = window.innerHeight - rect.bottom;
+
+        const topPos = spaceBelow >= menuHeight + 12
+            ? rect.bottom + 6
+            : Math.max(12, rect.top - menuHeight - 6);
+        const leftPos = Math.max(12, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 12));
+
+        targetMenu.style.top = `${topPos}px`;
+        targetMenu.style.left = `${leftPos}px`;
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.warga-aksi-dropdown')) {
+            tutupSemuaWargaAksiMenu();
+        }
+    });
+
+    window.addEventListener('scroll', tutupSemuaWargaAksiMenu, true);
+    window.addEventListener('resize', tutupSemuaWargaAksiMenu);
+
     // Close on Escape key
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
+            tutupSemuaWargaAksiMenu();
             tutupModalTambahWarga();
             tutupModalEditWarga();
             tutupModalDetailWarga();

@@ -7,33 +7,6 @@
 @section('content')
 <div class="space-y-6">
 
-    <!-- FLASH NOTIFIKASI SUKSES / ERROR -->
-    @if(session('success'))
-        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center justify-between shadow-2xs">
-            <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-circle-check text-base text-emerald-600 shrink-0"></i>
-                <span class="font-bold">{{ is_array(session('success')) ? (session('success')['pesan'] ?? 'Operasi berhasil disimpan.') : session('success') }}</span>
-            </div>
-            <button type="button" onclick="this.parentElement.remove()" class="text-emerald-600 hover:text-emerald-900">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-    @endif
-
-    @if(isset($errors) && $errors->any())
-        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1 shadow-2xs">
-            <div class="flex items-center gap-2 font-bold">
-                <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
-                <span>Terdapat kesalahan pengisian formulir:</span>
-            </div>
-            <ul class="list-disc list-inside pl-5 text-[11px] space-y-0.5 text-rose-700">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <!-- 1. KARTU HEADER BANNER PROFIL ADMIN -->
     <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-800 relative overflow-hidden">
         <!-- Garis Aksen Gradient Tegas di Bagian Atas -->
@@ -53,7 +26,7 @@
                 <div>
                     <div class="flex items-center gap-2 flex-wrap mb-1.5">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30">
-                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+                            <i class="fa-solid fa-user-shield text-[10px]"></i>
                             ADMINISTRATOR KELURAHAN
                         </span>
                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
@@ -237,11 +210,33 @@
                         </span>
                         <div>
                             <h3 class="text-sm font-extrabold text-slate-900">Keamanan & Ganti Kata Sandi</h3>
-                            <p class="text-[11px] text-slate-400">Kosongkan kolom ini jika Anda tidak ingin mengubah password akun</p>
+                            <p class="text-[11px] text-slate-400">Wajib masukkan password saat ini jika mengubah email atau password baru</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <!-- Password Saat Ini -->
+                        <div class="sm:col-span-2 space-y-1.5">
+                            <label for="input-current-password-admin" class="block font-bold text-slate-700">
+                                Password Saat Ini <span class="text-[10px] font-semibold text-amber-700">(Wajib jika mengubah email / password)</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-shield-halved text-xs"></i>
+                                </span>
+                                <input type="password"
+                                       name="current_password"
+                                       id="input-current-password-admin"
+                                       placeholder="Masukkan password admin saat ini..."
+                                       class="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition">
+                                <button type="button"
+                                        onclick="toggleLihatPassword('input-current-password-admin', 'icon-eye-0')"
+                                        class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
+                                    <i id="icon-eye-0" class="fa-solid fa-eye-slash text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
                         <!-- Password Baru -->
                         <div class="space-y-1.5">
                             <label for="password" class="block font-bold text-slate-700">
@@ -254,7 +249,8 @@
                                 <input type="password" 
                                        name="password" 
                                        id="input-password-admin" 
-                                       placeholder="Minimal 6 karakter"
+                                       minlength="8"
+                                       placeholder="Minimal 8 karakter (kapital, kecil, angka, simbol)"
                                        class="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition">
                                 <button type="button" 
                                         onclick="toggleLihatPassword('input-password-admin', 'icon-eye-1')"
@@ -276,6 +272,7 @@
                                 <input type="password" 
                                        name="password_confirmation" 
                                        id="input-confirm-admin" 
+                                       minlength="8"
                                        placeholder="Ketik ulang password baru"
                                        class="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition">
                                 <button type="button" 
@@ -286,14 +283,15 @@
                             </div>
                         </div>
                     </div>
+                    <p class="text-[11px] text-slate-400">Sandi 8 karakter yang kuat harus menggabungkan huruf kapital, huruf kecil, angka, dan simbol.</p>
                 </div>
 
                 <!-- SUBMIT BUTTON BAR -->
-                <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs">
                     <span class="text-[11px] text-slate-500 font-medium">
-                        <i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Data disimpan langsung ke server
+                        <i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Perubahan data akan langsung disimpan
                     </span>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs shadow-md transition flex items-center gap-2 active:scale-95 cursor-pointer">
+                    <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs shadow-md transition flex items-center justify-center gap-2 active:scale-95 cursor-pointer">
                         <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan Profil Admin
                     </button>
                 </div>
@@ -301,6 +299,30 @@
             </div>
         </div>
     </form>
+
+    <!-- 3. KEAMANAN SESI & PERANGKAT ADMIN -->
+    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center text-base font-bold shrink-0">
+                    <i class="fa-solid fa-laptop-file"></i>
+                </span>
+                <div>
+                    <h3 class="text-sm font-extrabold text-slate-900">Keamanan Sesi & Perangkat Administrator</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Keluarkan seluruh akses akun pengelola yang sedang masuk pada perangkat lain apabila terdapat aktivitas yang mencurigakan.</p>
+                </div>
+            </div>
+
+            <form action="{{ route('admin.profile.sessions.logout') }}" method="POST" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+                @csrf
+                <input type="password" name="session_password" required placeholder="Password admin saat ini..."
+                       class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:border-rose-500 bg-white">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket"></i> Keluar Semua Perangkat Lain
+                </button>
+            </form>
+        </div>
+    </div>
 
 </div>
 

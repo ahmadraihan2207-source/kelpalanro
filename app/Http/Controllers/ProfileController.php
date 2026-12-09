@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -36,7 +37,7 @@ class ProfileController extends Controller
             $warga = Warga::where('user_id', $user->id_user)->first();
         }
 
-        // Ambil riwayat pengajuan surat lengkap milik pemohon
+        // Ambil riwayat pengajuan surat lengkap milik pemohon (paginasi 5 per halaman)
         $riwayatSurat = PengajuanSurat::with('warga')
             ->where(function ($q) use ($user, $warga) {
                 $q->where('user_id', $user->id_user);
@@ -49,9 +50,11 @@ class ProfileController extends Controller
             })
             ->latest('tanggal_pengajuan')
             ->latest('created_at')
-            ->get();
+            ->paginate(5, ['*'], 'surat_page')
+            ->withQueryString()
+            ->fragment('riwayat-surat');
 
-        // Ambil riwayat aduan warga lengkap milik pemohon
+        // Ambil riwayat aduan warga lengkap milik pemohon (paginasi 5 per halaman)
         $riwayatPengaduan = Pengaduan::with('warga')
             ->where(function ($q) use ($user, $warga) {
                 $q->where('user_id', $user->id_user);
@@ -64,7 +67,9 @@ class ProfileController extends Controller
             })
             ->latest('tanggal_pengaduan')
             ->latest('created_at')
-            ->get();
+            ->paginate(5, ['*'], 'aduan_page')
+            ->withQueryString()
+            ->fragment('riwayat-pengaduan');
 
         return view('profile', [
             'user' => $user,
@@ -85,13 +90,20 @@ class ProfileController extends Controller
         $warga = $user->warga ?? Warga::where('user_id', $user->id_user)->first();
         $wargaId = $warga?->id_warga;
 
+        $emailChanged = $request->input('email') !== $user->email;
+
         // Aturan validasi
         $validated = $request->validate([
             // Akun User
             'nama' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email,' . $user->id_user . ',id_user'],
-            'current_password' => ['nullable', 'required_with:password', 'string', 'current_password'],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'current_password' => [
+                $emailChanged ? 'required' : 'nullable',
+                'required_with:password',
+                'string',
+                'current_password',
+            ],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed', $this->strongPasswordRule()],
 
             // Data Warga
             'nik' => ['required', 'digits:16', 'unique:warga,nik,' . ($wargaId ?? 'NULL') . ',id_warga'],
@@ -139,8 +151,10 @@ class ProfileController extends Controller
             'nama.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Alamat email wajib diisi.',
             'email.unique' => 'Alamat email ini sudah digunakan akun lain.',
-            'password.min' => 'Password minimal 6 karakter.',
+            'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'current_password.required' => 'Password saat ini wajib diisi untuk mengubah alamat email.',
+            'current_password.current_password' => 'Password saat ini tidak sesuai dengan akun Anda.',
             'no_hp.required' => 'Nomor WhatsApp / HP aktif wajib diisi.',
         ]);
 
@@ -252,7 +266,7 @@ class ProfileController extends Controller
 
         $validated = $request->validate([
             'current_password' => ['required', 'string', 'current_password'],
-            'password' => ['required', 'string', 'min:8', 'confirmed', 'different:current_password'],
+            'password' => ['required', 'string', 'min:8', 'confirmed', 'different:current_password', $this->strongPasswordRule()],
         ], [
             'current_password.required' => 'Password saat ini wajib diisi.',
             'current_password.current_password' => 'Password saat ini tidak sesuai dengan akun Anda.',
@@ -289,7 +303,109 @@ class ProfileController extends Controller
 
         return redirect()->route('profile')
             ->withCookie($jwtService->makeCookie($actor, $jwt['token'], $jwt['ttl_minutes']))
-            ->with('success_password', 'Password akun Anda berhasil diperbarui!');
+            ->with('success_password', 'Password akun Anda berhasil diperbarui dan sesi perangkat lain telah dicabut!');
+    }
+
+    /**
+     * Revoke all active JWTs and database sessions on other devices for the authenticated user.
+     */
+    public function logoutOtherSessions(Request $request): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        $request->validate([
+            'session_password' => ['required', 'string', 'current_password'],
+        ], [
+            'session_password.required' => 'Masukkan password akun Anda untuk mengonfirmasi pencabutan sesi.',
+            'session_password.current_password' => 'Password tidak sesuai dengan akun Anda.',
+        ]);
+
+        $jwtService = app(JwtService::class);
+        $jwtService->invalidateUserTokens((string) $user->id_user);
+
+        if (config('session.driver') === 'database') {
+            DB::table(config('session.table', 'sessions'))
+                ->where('user_id', $user->id_user)
+                ->where('id', '!=', $request->session()->getId())
+                ->delete();
+        }
+
+        $actor = $user->role === 'admin' ? JwtService::ACTOR_ADMIN : JwtService::ACTOR_WARGA;
+        $jwt = $jwtService->issueForUser($user, $actor);
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+            $request->session()->put([
+                'jwt_jti' => $jwt['jti'],
+                'jwt_iat_us' => $jwt['iat_us'],
+            ]);
+        }
+
+        return redirect()->to(route('profile') . '#keamanan')
+            ->withCookie($jwtService->makeCookie($actor, $jwt['token'], $jwt['ttl_minutes']))
+            ->with('success_password', 'Seluruh sesi login di perangkat lain berhasil dikeluarkan.');
+    }
+
+    /**
+     * Enforce strong password composition matching registration requirements.
+     */
+    private function strongPasswordRule(): \Closure
+    {
+        return static function (string $attribute, mixed $value, \Closure $fail): void {
+            $password = (string) $value;
+            $hasUppercase = preg_match('/[A-Z]/', $password) === 1;
+            $hasLowercase = preg_match('/[a-z]/', $password) === 1;
+            $hasNumber = preg_match('/[0-9]/', $password) === 1;
+            $hasSymbol = preg_match('/[\p{P}\p{S}]/u', $password) === 1;
+
+            if (! $hasUppercase || ! $hasLowercase || ! $hasNumber || ! $hasSymbol) {
+                $fail('Sandi 8 karakter yang kuat harus menggabungkan huruf kapital, huruf kecil, angka, dan simbol.');
+            }
+        };
+    }
+
+    /**
+     * Upload or replace the authenticated user's profile photo.
+     */
+    public function updatePhoto(Request $request): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        $validated = $request->validate([
+            'foto_profil' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ], [
+            'foto_profil.required' => 'Pilih file foto profil terlebih dahulu.',
+            'foto_profil.image' => 'Berkas yang diunggah harus berupa gambar.',
+            'foto_profil.mimes' => 'Format foto profil harus JPG, JPEG, PNG, atau WEBP.',
+            'foto_profil.max' => 'Ukuran foto profil maksimal 2MB.',
+        ]);
+
+        if ($user->foto_profil && Storage::disk('public')->exists($user->foto_profil)) {
+            Storage::disk('public')->delete($user->foto_profil);
+        }
+
+        $path = $validated['foto_profil']->store('foto_profil', 'public');
+        $user->update(['foto_profil' => $path]);
+
+        return redirect()->route('profile')->with('success', 'Foto profil berhasil diperbarui!');
+    }
+
+    /**
+     * Remove the authenticated user's profile photo.
+     */
+    public function deletePhoto(): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        if ($user->foto_profil && Storage::disk('public')->exists($user->foto_profil)) {
+            Storage::disk('public')->delete($user->foto_profil);
+        }
+
+        $user->update(['foto_profil' => null]);
+
+        return redirect()->route('profile')->with('success', 'Foto profil berhasil dihapus.');
     }
 
     /**

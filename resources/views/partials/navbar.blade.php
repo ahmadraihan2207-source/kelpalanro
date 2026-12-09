@@ -64,7 +64,11 @@
                     <a href="{{ route('profile') }}" 
                         class="hidden sm:inline-flex items-center gap-2 text-xs font-bold text-slate-800 bg-slate-100 hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300 px-3 py-1.5 rounded-xl border border-slate-200 transition group"
                         title="Buka & Kelola Profil Saya">
-                        <i class="fa-solid fa-circle-user text-sky-600 group-hover:scale-110 transition"></i>
+                        @if(Auth::user()->foto_profil_url)
+                            <img src="{{ Auth::user()->foto_profil_url }}" alt="{{ Auth::user()->nama }}" class="w-5 h-5 rounded-full object-cover border border-slate-300 shrink-0">
+                        @else
+                            <i class="fa-solid fa-circle-user text-sky-600 group-hover:scale-110 transition"></i>
+                        @endif
                         <span class="max-w-[120px] truncate">{{ Auth::user()->nama }}</span>
                     </a>
                 @endif
@@ -109,8 +113,15 @@
                 </a>
             @else
                 <a href="{{ route('profile') }}" class="px-3 py-2 rounded-lg bg-sky-50 text-sky-800 font-bold mb-2 flex items-center justify-between hover:bg-sky-100 transition group">
-                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-user text-sky-600 group-hover:scale-110 transition"></i> {{ Auth::user()->nama }}</span>
-                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-sky-200 text-sky-800 flex items-center gap-1">
+                    <span class="flex items-center gap-2 min-w-0">
+                        @if(Auth::user()->foto_profil_url)
+                            <img src="{{ Auth::user()->foto_profil_url }}" alt="{{ Auth::user()->nama }}" class="w-6 h-6 rounded-full object-cover border border-sky-200 shrink-0">
+                        @else
+                            <i class="fa-solid fa-circle-user text-sky-600 group-hover:scale-110 transition"></i>
+                        @endif
+                        <span class="truncate">{{ Auth::user()->nama }}</span>
+                    </span>
+                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-sky-200 text-sky-800 flex items-center gap-1 shrink-0">
                         <i class="fa-solid fa-user-gear"></i> Profil
                     </span>
                 </a>

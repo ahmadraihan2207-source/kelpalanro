@@ -593,11 +593,38 @@ class LayananSuratController extends Controller
         }
 
         $validated = $request->validate($rules, [
+            'required' => ':attribute wajib diisi.',
+            'digits' => ':attribute harus terdiri dari :digits digit angka.',
+            'numeric' => ':attribute harus berupa angka.',
+            'date' => ':attribute harus berupa tanggal yang valid.',
+            'email' => ':attribute harus berupa alamat email yang valid.',
+            'max' => 'Ukuran atau panjang :attribute melebihi batas maksimal.',
+            'mimes' => 'Format :attribute harus sesuai ketentuan.',
+            'in' => 'Pilihan :attribute tidak valid.',
             'nik.required' => 'NIK pemohon wajib diisi.',
             'nik.digits' => 'NIK harus 16 digit angka.',
+            'nik_suami.required' => 'NIK Calon Suami wajib diisi.',
+            'nik_suami.digits' => 'NIK Calon Suami harus terdiri dari 16 digit angka.',
+            'nik_istri.required' => 'NIK Calon Istri wajib diisi.',
+            'nik_istri.digits' => 'NIK Calon Istri harus terdiri dari 16 digit angka.',
+            'nik_ayah.digits' => 'NIK Ayah harus terdiri dari 16 digit angka.',
+            'nik_ibu.digits' => 'NIK Ibu harus terdiri dari 16 digit angka.',
             'nama.required' => 'Nama pemohon wajib diisi.',
             'no_hp.required' => 'Nomor WhatsApp / HP wajib diisi untuk pelacakan surat.',
             'lampiran.max' => 'Ukuran berkas lampiran maksimal 5MB.',
+        ], [
+            'nik_suami' => 'NIK Calon Suami',
+            'nik_istri' => 'NIK Calon Istri',
+            'nama_suami' => 'Nama Calon Suami',
+            'nama_istri' => 'Nama Calon Istri',
+            'nik_ayah' => 'NIK Ayah',
+            'nik_ibu' => 'NIK Ibu',
+            'no_hp' => 'Nomor WhatsApp / HP',
+            'lampiran' => 'Berkas Lampiran',
+            'berkas_akta_kelahiran' => 'Berkas Akta Kelahiran',
+            'berkas_pas_foto' => 'Berkas Pas Foto',
+            'berkas_persetujuan_catin' => 'Berkas Persetujuan Calon Mempelai',
+            'berkas_pengantar_kelurahan' => 'Berkas Pengantar Kelurahan',
         ]);
 
         // Ambil data user yang sedang login beserta record warga miliknya

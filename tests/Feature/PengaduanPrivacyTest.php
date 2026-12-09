@@ -44,6 +44,7 @@ class PengaduanPrivacyTest extends TestCase
             'alamat' => 'Kelurahan Palanro',
             'no_hp' => '081200000001',
             'status_pernikahan' => 'jejaka',
+            'status_verifikasi' => 'terverifikasi',
         ]);
 
         Pengaduan::create([

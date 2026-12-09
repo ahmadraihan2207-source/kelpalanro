@@ -40,7 +40,7 @@
                 <ul class="space-y-2 text-slate-500">
                     <li><a href="{{ route('home') }}#hero" class="hover:text-sky-600 transition">Beranda Utama</a></li>
                     <li><a href="{{ route('profil') }}" class="hover:text-sky-600 transition">Profil Kelurahan</a></li>
-                    @if(!Auth::check() || Auth::user()->role !== 'admin')
+                    @if(!Auth::check() || Auth::user()->canAccessCitizenServices())
                         <li><a href="{{ route('layanan') }}" class="hover:text-sky-600 transition">Pengajuan Surat Online</a></li>
                         <li><a href="{{ route('pengaduan') }}" class="hover:text-sky-600 transition">Pengaduan Masyarakat</a></li>
                     @endif

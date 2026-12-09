@@ -51,7 +51,7 @@ class JwtAuthActorTest extends TestCase
             'login_type' => 'warga',
         ]);
 
-        $response->assertRedirect(route('layanan'));
+        $response->assertRedirect(route('profile'));
         $response->assertCookie('kelpalanro_jwt_warga');
 
         $claims = app(JwtService::class)->verifyToken(

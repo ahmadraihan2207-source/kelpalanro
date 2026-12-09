@@ -9,9 +9,11 @@ use App\Models\User;
 use App\Models\Warga;
 use App\Services\FonnteService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class FonnteNotificationTest extends TestCase
@@ -42,6 +44,7 @@ class FonnteNotificationTest extends TestCase
             'alamat' => 'Kelurahan Palanro',
             'no_hp' => '081234560001',
             'status_pernikahan' => 'jejaka',
+            'status_verifikasi' => 'terverifikasi',
         ]);
 
         return [$user, $warga];
@@ -182,6 +185,7 @@ class FonnteNotificationTest extends TestCase
     public function test_complaint_submission_and_status_update_trigger_fonnte_whatsapp(): void
     {
         Config::set('services.fonnte.token', 'test-fonnte-token');
+        Storage::fake('public');
         Http::fake([
             'https://api.fonnte.com/send' => Http::response(['status' => true, 'detail' => 'success'], 200),
         ]);
@@ -197,6 +201,7 @@ class FonnteNotificationTest extends TestCase
             'kategori' => 'Jalan & Drainase',
             'judul' => 'Drainase Tersumbat',
             'isi_pengaduan' => 'Air meluap saat hujan deras di depan pasar.',
+            'foto' => UploadedFile::fake()->image('drainase.jpg'),
         ]);
 
         $submitRes->assertRedirect();

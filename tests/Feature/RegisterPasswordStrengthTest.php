@@ -59,7 +59,7 @@ class RegisterPasswordStrengthTest extends TestCase
             'password_confirmation' => 'Palanro#2026',
         ]);
 
-        $response->assertRedirect(route('layanan'));
+        $response->assertRedirect(route('profile'));
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', [
             'email' => 'siti.daftar@example.com',

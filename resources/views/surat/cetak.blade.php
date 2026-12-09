@@ -425,15 +425,6 @@
 
         <!-- Control Buttons -->
         <div class="toolbar-right">
-            @if(!$is_preview)
-                <button type="button" onclick="bukaModalTtd('lurah')" class="btn-toolbar" style="background: #0369a1; color: #ffffff; border: 1px solid #075985; font-weight: bold; display: inline-flex; align-items: center; gap: 6px;">
-                    <i class="fa-solid fa-signature"></i> TTD Lurah
-                </button>
-                <button type="button" onclick="bukaModalTtd('seksi_tapem')" class="btn-toolbar" style="background: #165b33; color: #ffffff; border: 1px solid #14532d; font-weight: bold; display: inline-flex; align-items: center; gap: 6px;">
-                    <i class="fa-solid fa-signature"></i> TTD Kasi Pemerintahan
-                </button>
-            @endif
-
             <button type="button" onclick="window.print()" class="btn-toolbar btn-print">
                 <i class="fa-solid fa-print"></i> Cetak Dokumen / Simpan PDF
             </button>

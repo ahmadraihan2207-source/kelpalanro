@@ -37,6 +37,7 @@ class SuratPrintLockTest extends TestCase
             'alamat' => 'Kelurahan Palanro',
             'no_hp' => '081524960626',
             'status_pernikahan' => 'perawan',
+            'status_verifikasi' => 'terverifikasi',
         ]);
 
         PengajuanSurat::create([

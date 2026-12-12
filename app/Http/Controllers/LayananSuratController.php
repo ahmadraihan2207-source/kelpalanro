@@ -1383,13 +1383,41 @@ class LayananSuratController extends Controller
     }
 
     /**
-     * Render the approved official letter view into HTML for automated archiving (e.g. Google Drive).
+     * Render the approved official letter view into clean HTML (without screen toolbar) for Google Drive PDF conversion.
      */
     public function renderApprovedLetterHtml(PengajuanSurat $pengajuan): string
     {
         $letterData = $this->buildLetterViewData($pengajuan);
+        $letterData['is_drive_export'] = true;
 
-        return view('surat.cetak', $letterData)->render();
+        $html = view('surat.cetak', $letterData)->render();
+
+        return (string) preg_replace_callback('/src=["\']([^"\']+)["\']/', function (array $matches): string {
+            $url = $matches[1];
+            $path = parse_url($url, PHP_URL_PATH) ?: '';
+            $relative = ltrim($path, '/');
+
+            $localFile = null;
+            if (str_starts_with($relative, 'images/') || str_starts_with($relative, 'storage/')) {
+                $candidate = public_path($relative);
+                if (is_file($candidate)) {
+                    $localFile = $candidate;
+                }
+            }
+
+            if (! $localFile) {
+                return $matches[0];
+            }
+
+            $raw = file_get_contents($localFile);
+            if ($raw === false) {
+                return $matches[0];
+            }
+
+            $mime = mime_content_type($localFile) ?: 'image/png';
+
+            return 'src="data:' . $mime . ';base64,' . base64_encode($raw) . '"';
+        }, $html);
     }
 
     /**

@@ -203,17 +203,26 @@ class GoogleDriveService
      *
      * @return array{success: bool, file_id?: string, error?: string}
      */
-    public function uploadContent(string $accessToken, string $content, string $fileName, string $mimeType, ?string $folderId = null): array
-    {
+    public function uploadContent(
+        string $accessToken,
+        string $content,
+        string $fileName,
+        string $mimeType,
+        ?string $folderId = null,
+        ?string $targetMimeType = null
+    ): array {
         $metadata = ['name' => $fileName];
         if ($folderId) {
             $metadata['parents'] = [$folderId];
+        }
+        if ($targetMimeType) {
+            $metadata['mimeType'] = $targetMimeType;
         }
 
         $boundary = 'kelpalanro_' . bin2hex(random_bytes(8));
         $body = "--{$boundary}\r\n"
             . "Content-Type: application/json; charset=UTF-8\r\n\r\n"
-            . json_encode($metadata) . "\r\n"
+            . json_encode($metadata, JSON_UNESCAPED_SLASHES) . "\r\n"
             . "--{$boundary}\r\n"
             . "Content-Type: {$mimeType}\r\n\r\n"
             . $content . "\r\n"
@@ -276,9 +285,9 @@ class GoogleDriveService
         }
 
         $jenisSlug = Str::slug($surat->jenis_surat ?: 'surat', '_');
-        $fileName = "Surat_{$jenisSlug}_{$surat->id_pengajuan}.html";
+        $pdfFileName = "Surat_{$jenisSlug}_{$surat->id_pengajuan}.pdf";
 
-        $result = $this->uploadContent($accessToken, $htmlContent, $fileName, 'text/html', $folderId);
+        $result = $this->convertHtmlToPdfAndUpload($accessToken, $htmlContent, $pdfFileName, $folderId);
         if (! $result['success']) {
             return [
                 'synced' => false,
@@ -300,6 +309,67 @@ class GoogleDriveService
             'connected' => true,
             'file_id' => $fileId,
         ];
+    }
+
+    /**
+     * Convert rendered letter HTML to PDF via Google Drive Document conversion and store the final PDF file.
+     *
+     * @return array{success: bool, file_id?: string, error?: string}
+     */
+    private function convertHtmlToPdfAndUpload(
+        string $accessToken,
+        string $htmlContent,
+        string $pdfFileName,
+        ?string $folderId = null
+    ): array {
+        $docName = pathinfo($pdfFileName, PATHINFO_FILENAME);
+
+        // 1. Upload HTML and ask Google Drive to convert it into a Google Doc
+        $docUpload = $this->uploadContent(
+            $accessToken,
+            $htmlContent,
+            $docName,
+            'text/html',
+            $folderId,
+            'application/vnd.google-apps.document'
+        );
+
+        if (! $docUpload['success'] || empty($docUpload['file_id'])) {
+            return $docUpload;
+        }
+
+        $tempDocId = (string) $docUpload['file_id'];
+
+        try {
+            // 2. Export the converted Google Doc as a real PDF binary
+            $exportResponse = Http::withToken($accessToken)
+                ->timeout(30)
+                ->get(self::DRIVE_FILES_URL . '/' . $tempDocId . '/export', [
+                    'mimeType' => 'application/pdf',
+                ]);
+
+            if ($exportResponse->successful() && $exportResponse->body() !== '') {
+                $pdfUpload = $this->uploadContent(
+                    $accessToken,
+                    $exportResponse->body(),
+                    $pdfFileName,
+                    'application/pdf',
+                    $folderId
+                );
+
+                if ($pdfUpload['success'] && ! empty($pdfUpload['file_id'])) {
+                    // 3. Remove the temporary Google Doc so only the clean PDF remains
+                    Http::withToken($accessToken)->timeout(10)->delete(self::DRIVE_FILES_URL . '/' . $tempDocId);
+
+                    return $pdfUpload;
+                }
+            }
+        } catch (\Throwable $e) {
+            Log::warning('GoogleDriveService PDF export fallback to Google Doc: ' . $e->getMessage());
+        }
+
+        // Fallback: keep the converted Google Doc (still a real document, never raw HTML)
+        return $docUpload;
     }
 
     /**

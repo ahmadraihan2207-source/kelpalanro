@@ -217,10 +217,11 @@ class GoogleDriveIntegrationTest extends TestCase
         ])->assertRedirect(route('admin.dashboard'));
 
         Http::fake([
-            'https://www.googleapis.com/upload/drive/v3/files*' => Http::response([
-                'id' => 'drive-letter-file-999',
-                'name' => 'Surat_surat_keterangan_domisili_SRT-20261212-DRV01.html',
-            ], 200),
+            'https://www.googleapis.com/upload/drive/v3/files*' => Http::sequence()
+                ->push(['id' => 'temp-google-doc-111'], 200)
+                ->push(['id' => 'drive-letter-file-999', 'name' => 'Surat_surat_keterangan_domisili_SRT-20261212-DRV01.pdf'], 200),
+            'https://www.googleapis.com/drive/v3/files/temp-google-doc-111/export*' => Http::response('%PDF-1.4 fake-pdf-content', 200),
+            'https://www.googleapis.com/drive/v3/files/temp-google-doc-111' => Http::response([], 200),
             '*' => Http::response(['status' => false], 200),
         ]);
 
@@ -239,7 +240,13 @@ class GoogleDriveIntegrationTest extends TestCase
 
         Http::assertSent(function ($request) {
             return str_contains($request->url(), 'https://www.googleapis.com/upload/drive/v3/files')
-                && str_contains($request->body(), 'SRT-20261212-DRV01');
+                && str_contains($request->body(), 'application/vnd.google-apps.document')
+                && ! str_contains($request->body(), 'Cetak Dokumen / Simpan PDF');
+        });
+        Http::assertSent(function ($request) {
+            return str_contains($request->url(), 'https://www.googleapis.com/upload/drive/v3/files')
+                && str_contains($request->body(), 'application/pdf')
+                && str_contains($request->body(), 'Surat_surat_keterangan_domisili_SRT-20261212-DRV01.pdf');
         });
 
         // Verify citizen profile shows the Google Drive link for the approved letter
@@ -309,12 +316,14 @@ class GoogleDriveIntegrationTest extends TestCase
             'https://www.googleapis.com/oauth2/v2/userinfo' => Http::response([
                 'email' => 'warga.autosync@gmail.com',
             ], 200),
+            'https://www.googleapis.com/drive/v3/files/temp-auto-doc-1/export*' => Http::response('%PDF-1.4 fake-auto-pdf', 200),
+            'https://www.googleapis.com/drive/v3/files/temp-auto-doc-1' => Http::response([], 200),
             'https://www.googleapis.com/drive/v3/files*' => Http::response([
                 'files' => [['id' => 'folder-auto-123', 'name' => 'Kelurahan Palanro - Berkas Warga']],
             ], 200),
-            'https://www.googleapis.com/upload/drive/v3/files*' => Http::response([
-                'id' => 'drive-oldacc-file-777',
-            ], 200),
+            'https://www.googleapis.com/upload/drive/v3/files*' => Http::sequence()
+                ->push(['id' => 'temp-auto-doc-1'], 200)
+                ->push(['id' => 'drive-oldacc-file-777'], 200),
         ]);
 
         $response = $this->withSession(['google_drive_oauth_state' => 'state-auto-sync'])

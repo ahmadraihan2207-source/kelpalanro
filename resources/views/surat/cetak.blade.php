@@ -403,6 +403,7 @@
 </head>
 <body>
 
+    @if(empty($is_drive_export))
     <!-- SCREEN ONLY: CONTROL TOOLBAR -->
     <div class="toolbar-wrapper no-print">
         <div class="toolbar-left">
@@ -430,6 +431,7 @@
             </button>
         </div>
     </div>
+    @endif
 
     <!-- PRINTABLE PAPER CONTAINER -->
     <div class="paper-container surat-word-calibri">

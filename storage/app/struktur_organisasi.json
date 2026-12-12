@@ -2,11 +2,11 @@
     "lurah": {
         "id": "lurah",
         "title": "LURAH",
-        "name": "ADMIN KEAMANAN",
+        "name": "3 GOAT KATANYA",
         "nip": "197707242006041015",
-        "photo": "/storage/lurah/xtprVAP4fxVZ7e6N3c8utHRwA6AHMfhKGLwaoA5A.jpg",
+        "photo": "/storage/lurah/Oa8K4nLiX5d446fKsw2rqZ9G3S4OR1M5akZ8R1yX.jpg",
         "badge": "Pimpinan Wilayah",
-        "signature": "/storage/ttd/ttd_lurah_1796834801.png"
+        "signature": "/storage/ttd/ttd_lurah_1796792950.png"
     },
     "sekretariat": {
         "seklur": {
@@ -60,7 +60,8 @@
                     "id": "st_tapem_2",
                     "name": "KASMIN, S.SOS",
                     "role": "Staff Tata Pemerintahan",
-                    "photo": "/storage/staf/staf_crop_HotMZA9eCcdl.jpg"
+                    "photo": "/storage/staf/staf_crop_gTgli07j8BSr.jpg",
+                    "nip": ""
                 },
                 {
                     "id": "st_tapem_3",

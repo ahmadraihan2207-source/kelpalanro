@@ -519,13 +519,17 @@ class ProfileController extends Controller
         ]);
 
         $emailLabel = $result['email'] ? " ({$result['email']})" : '';
+        $syncedLetters = $driveService->syncAllApprovedLettersForUser($user);
+        $letterNote = $syncedLetters > 0
+            ? " {$syncedLetters} surat yang telah disetujui otomatis disimpan ke Google Drive Anda."
+            : '';
 
         return redirect()->to(route('profile') . '#biodata')
-            ->with('success', "Akun Google Drive{$emailLabel} berhasil dihubungkan!");
+            ->with('success', "Akun Google Drive{$emailLabel} berhasil dihubungkan!{$letterNote}");
     }
 
     /**
-     * Back up the citizen's uploaded identity documents to their connected Google Drive folder.
+     * Back up the citizen's uploaded identity documents and approved letters to their connected Google Drive folder.
      */
     public function syncGoogleDrive(GoogleDriveService $driveService): RedirectResponse
     {
@@ -539,55 +543,63 @@ class ProfileController extends Controller
         }
 
         $warga = $user->warga ?? Warga::where('user_id', $user->id_user)->first();
-        if (! $warga) {
-            return redirect()->to(route('profile') . '#biodata')
-                ->with('warning', 'Belum ada berkas kependudukan untuk dicadangkan. Silakan lengkapi biodata terlebih dahulu.');
-        }
 
         $folderId = $user->google_drive_folder_id ?: $driveService->ensureFolder($accessToken);
         if ($folderId && $folderId !== $user->google_drive_folder_id) {
             $user->update(['google_drive_folder_id' => $folderId]);
         }
 
-        $docs = [
-            'KTP' => $warga->foto_ktp,
-            'Kartu_Keluarga' => $warga->foto_keluarga,
-            'Pas_Foto' => $warga->pas_foto,
-            'Akta_Kelahiran' => $warga->foto_akte_kelahiran,
-        ];
-
         $uploadedCount = 0;
-        foreach ($docs as $label => $relativePath) {
-            if (empty($relativePath)) {
-                continue;
-            }
+        if ($warga) {
+            $docs = [
+                'KTP' => $warga->foto_ktp,
+                'Kartu_Keluarga' => $warga->foto_keluarga,
+                'Pas_Foto' => $warga->pas_foto,
+                'Akta_Kelahiran' => $warga->foto_akte_kelahiran,
+            ];
 
-            $disk = Storage::disk('local')->exists($relativePath)
-                ? 'local'
-                : (Storage::disk('public')->exists($relativePath) ? 'public' : null);
+            foreach ($docs as $label => $relativePath) {
+                if (empty($relativePath)) {
+                    continue;
+                }
 
-            if (! $disk) {
-                continue;
-            }
+                $disk = Storage::disk('local')->exists($relativePath)
+                    ? 'local'
+                    : (Storage::disk('public')->exists($relativePath) ? 'public' : null);
 
-            $fullPath = Storage::disk($disk)->path($relativePath);
-            $ext = pathinfo($fullPath, PATHINFO_EXTENSION) ?: 'dat';
-            $mime = Storage::disk($disk)->mimeType($relativePath) ?: 'application/octet-stream';
-            $fileName = "{$label}_{$warga->nik}.{$ext}";
+                if (! $disk) {
+                    continue;
+                }
 
-            $res = $driveService->uploadFile($accessToken, $fullPath, $fileName, $mime, $folderId);
-            if ($res['success']) {
-                $uploadedCount++;
+                $fullPath = Storage::disk($disk)->path($relativePath);
+                $ext = pathinfo($fullPath, PATHINFO_EXTENSION) ?: 'dat';
+                $mime = Storage::disk($disk)->mimeType($relativePath) ?: 'application/octet-stream';
+                $fileName = "{$label}_{$warga->nik}.{$ext}";
+
+                $res = $driveService->uploadFile($accessToken, $fullPath, $fileName, $mime, $folderId);
+                if ($res['success']) {
+                    $uploadedCount++;
+                }
             }
         }
 
-        if ($uploadedCount === 0) {
+        $syncedLetters = $driveService->syncAllApprovedLettersForUser($user);
+
+        if ($uploadedCount === 0 && $syncedLetters === 0) {
             return redirect()->to(route('profile') . '#biodata')
-                ->with('warning', 'Belum ada berkas kependudukan yang tersimpan untuk dicadangkan ke Google Drive.');
+                ->with('warning', 'Belum ada berkas kependudukan atau surat yang disetujui untuk dicadangkan ke Google Drive.');
+        }
+
+        $parts = [];
+        if ($uploadedCount > 0) {
+            $parts[] = "{$uploadedCount} berkas kependudukan";
+        }
+        if ($syncedLetters > 0) {
+            $parts[] = "{$syncedLetters} surat yang telah disetujui";
         }
 
         return redirect()->to(route('profile') . '#biodata')
-            ->with('success', "{$uploadedCount} berkas kependudukan berhasil dicadangkan ke Google Drive Anda!");
+            ->with('success', implode(' dan ', $parts) . ' berhasil dicadangkan ke Google Drive Anda!');
     }
 
     /**

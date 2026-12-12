@@ -18,6 +18,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::view('/kebijakan-privasi', 'legal.kebijakan-privasi')->name('privacy');
+Route::view('/syarat-ketentuan', 'legal.syarat-ketentuan')->name('terms');
+
 Route::get('/profil-kelurahan', [AdminController::class, 'publicProfil'])->name('profil');
 
 Route::get('/layanan-mandiri', [LayananSuratController::class, 'index'])->name('layanan')->middleware(DenyAdminActorMiddleware::class);

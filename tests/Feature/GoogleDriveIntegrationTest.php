@@ -255,4 +255,82 @@ class GoogleDriveIntegrationTest extends TestCase
         $profileResponse->assertSee('https://drive.google.com/file/d/drive-letter-file-999/view');
         $profileResponse->assertSee('Tersimpan di Drive');
     }
+
+    public function test_public_privacy_and_terms_pages_are_accessible(): void
+    {
+        $this->get(route('privacy'))->assertOk()->assertSee('Kebijakan Privasi');
+        $this->get(route('terms'))->assertOk()->assertSee('Syarat dan Ketentuan Layanan');
+    }
+
+    public function test_connecting_google_drive_automatically_syncs_existing_approved_letters(): void
+    {
+        $user = $this->loginAsWarga();
+
+        $warga = Warga::create([
+            'id_warga' => 'WRG-GD-AUTO-1',
+            'user_id' => $user->id_user,
+            'nama' => 'Warga Auto Sync',
+            'nik' => '7372010101900088',
+            'jenis_kelamin' => 'Laki-laki',
+            'tempat_lahir' => 'Barru',
+            'tanggal_lahir' => '1990-01-01',
+            'pekerjaan' => 'Wiraswasta',
+            'agama' => 'Islam',
+            'alamat' => 'Jl. Palanro',
+            'status_pernikahan' => 'jejaka',
+        ]);
+
+        $approvedSurat = PengajuanSurat::create([
+            'id_pengajuan' => 'SRT-20261212-OLDACC',
+            'warga_id' => $warga->id_warga,
+            'user_id' => $user->id_user,
+            'jenis_surat' => 'Surat Keterangan Domisili',
+            'keperluan' => 'Administrasi bank',
+            'status' => 'selesai',
+            'tanggal_pengajuan' => now()->toDateString(),
+        ]);
+
+        $pendingSurat = PengajuanSurat::create([
+            'id_pengajuan' => 'SRT-20261212-WAIT1',
+            'warga_id' => $warga->id_warga,
+            'user_id' => $user->id_user,
+            'jenis_surat' => 'Surat Keterangan Usaha',
+            'keperluan' => 'Modal usaha',
+            'status' => 'menunggu',
+            'tanggal_pengajuan' => now()->toDateString(),
+        ]);
+
+        Http::fake([
+            'https://oauth2.googleapis.com/token' => Http::response([
+                'access_token' => 'fake-access-token',
+                'refresh_token' => 'fake-refresh-token',
+                'expires_in' => 3600,
+            ], 200),
+            'https://www.googleapis.com/oauth2/v2/userinfo' => Http::response([
+                'email' => 'warga.autosync@gmail.com',
+            ], 200),
+            'https://www.googleapis.com/drive/v3/files*' => Http::response([
+                'files' => [['id' => 'folder-auto-123', 'name' => 'Kelurahan Palanro - Berkas Warga']],
+            ], 200),
+            'https://www.googleapis.com/upload/drive/v3/files*' => Http::response([
+                'id' => 'drive-oldacc-file-777',
+            ], 200),
+        ]);
+
+        $response = $this->withSession(['google_drive_oauth_state' => 'state-auto-sync'])
+            ->get(route('profile.google_drive.callback', [
+                'state' => 'state-auto-sync',
+                'code' => 'auth-code-auto',
+            ]));
+
+        $response->assertRedirect(route('profile') . '#biodata');
+        $response->assertSessionHas('success');
+
+        $approvedSurat->refresh();
+        $pendingSurat->refresh();
+
+        $this->assertSame('drive-oldacc-file-777', $approvedSurat->google_drive_file_id);
+        $this->assertNotNull($approvedSurat->google_drive_synced_at);
+        $this->assertNull($pendingSurat->google_drive_file_id);
+    }
 }

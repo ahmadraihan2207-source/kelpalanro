@@ -2,8 +2,10 @@
 
 namespace App\Services;
 
+use App\Http\Controllers\LayananSuratController;
 use App\Models\PengajuanSurat;
 use App\Models\User;
+use App\Models\Warga;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -246,14 +248,14 @@ class GoogleDriveService
      *
      * @return array{synced: bool, connected: bool, file_id?: string, error?: string}
      */
-    public function syncApprovedLetter(PengajuanSurat $surat, string $htmlContent): array
+    public function syncApprovedLetter(PengajuanSurat $surat, string $htmlContent, ?User $targetOwner = null): array
     {
         if (! $this->isConfigured()) {
             return ['synced' => false, 'connected' => false];
         }
 
         $surat->loadMissing(['user', 'warga.user']);
-        $owner = $surat->user ?? $surat->warga?->user;
+        $owner = $targetOwner ?? ($surat->user ?? $surat->warga?->user);
 
         if (! $owner || ! $owner->isGoogleDriveConnected()) {
             return ['synced' => false, 'connected' => false];
@@ -298,6 +300,53 @@ class GoogleDriveService
             'connected' => true,
             'file_id' => $fileId,
         ];
+    }
+
+    /**
+     * Automatically sync all approved (selesai) letters belonging to a user that are not yet saved in Google Drive.
+     */
+    public function syncAllApprovedLettersForUser(User $user): int
+    {
+        if (! $this->isConfigured() || ! $user->isGoogleDriveConnected()) {
+            return 0;
+        }
+
+        $warga = $user->warga ?? Warga::where('user_id', $user->id_user)->first();
+
+        $letters = PengajuanSurat::with(['user', 'warga.user'])
+            ->where('status', 'selesai')
+            ->whereNull('google_drive_file_id')
+            ->where(function ($q) use ($user, $warga) {
+                $q->where('user_id', $user->id_user);
+                if ($warga?->id_warga) {
+                    $q->orWhere('warga_id', $warga->id_warga);
+                }
+                if ($warga?->nik) {
+                    $q->orWhereHas('warga', fn ($w) => $w->where('nik', $warga->nik));
+                }
+            })
+            ->get();
+
+        if ($letters->isEmpty()) {
+            return 0;
+        }
+
+        $letterRenderer = app(LayananSuratController::class);
+        $syncedCount = 0;
+
+        foreach ($letters as $surat) {
+            try {
+                $html = $letterRenderer->renderApprovedLetterHtml($surat);
+                $res = $this->syncApprovedLetter($surat, $html, $user);
+                if ($res['synced']) {
+                    $syncedCount++;
+                }
+            } catch (\Throwable $e) {
+                Log::warning("GoogleDriveService syncAllApprovedLettersForUser failed for {$surat->id_pengajuan}: " . $e->getMessage());
+            }
+        }
+
+        return $syncedCount;
     }
 
     /**

@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $pengajuan->jenis_surat ?? 'Format Surat Resmi' }} - Kelurahan Palanro</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/logo-barru.png') }}">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    @if(empty($is_drive_export))
+        <link rel="icon" type="image/png" href="{{ asset('images/logo-barru.png') }}">
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    @endif
     
     <style>
         /* Basic reset and paper layout */
@@ -399,6 +400,24 @@
                 margin: 10mm 15mm 10mm 15mm;
             }
         }
+        @if(!empty($is_drive_export))
+        @page {
+            margin: 12mm 16mm 12mm 16mm;
+        }
+        body {
+            background-color: #ffffff !important;
+        }
+        .paper-container {
+            max-width: 100% !important;
+            min-height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+        }
+        .no-print {
+            display: none !important;
+        }
+        @endif
     </style>
 </head>
 <body>
@@ -2812,6 +2831,7 @@
 
     </div>
 
+    @if(empty($is_drive_export))
     <!-- MODAL POPUP LEMONADEJS SIGNATURE PAD (DISEMBUNYIKAN SAAT PRINT) -->
     <div id="modal-ttd-catin" class="no-print" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); z-index: 99999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
         <div style="background: #ffffff; border-radius: 20px; width: 90%; max-width: 520px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); border: 1px solid #e2e8f0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;">
@@ -3033,6 +3053,7 @@
         }
     });
     </script>
+    @endif
 </body>
 </html>
 

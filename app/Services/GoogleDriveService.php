@@ -6,6 +6,7 @@ use App\Http\Controllers\LayananSuratController;
 use App\Models\PengajuanSurat;
 use App\Models\User;
 use App\Models\Warga;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -286,8 +287,16 @@ class GoogleDriveService
 
         $jenisSlug = Str::slug($surat->jenis_surat ?: 'surat', '_');
         $pdfFileName = "Surat_{$jenisSlug}_{$surat->id_pengajuan}.pdf";
+        $isF4 = str_contains(strtolower((string) $surat->jenis_surat), 'n2')
+            || str_contains(strtolower((string) $surat->jenis_surat), 'kehendak nikah');
+        $paper = $isF4 ? [0, 0, 609.45, 935.43] : 'a4';
 
-        $result = $this->convertHtmlToPdfAndUpload($accessToken, $htmlContent, $pdfFileName, $folderId);
+        $pdfBinary = Pdf::loadHTML($htmlContent)
+            ->setPaper($paper, 'portrait')
+            ->setOption('isRemoteEnabled', false)
+            ->output();
+
+        $result = $this->uploadContent($accessToken, $pdfBinary, $pdfFileName, 'application/pdf', $folderId);
         if (! $result['success']) {
             return [
                 'synced' => false,
@@ -309,67 +318,6 @@ class GoogleDriveService
             'connected' => true,
             'file_id' => $fileId,
         ];
-    }
-
-    /**
-     * Convert rendered letter HTML to PDF via Google Drive Document conversion and store the final PDF file.
-     *
-     * @return array{success: bool, file_id?: string, error?: string}
-     */
-    private function convertHtmlToPdfAndUpload(
-        string $accessToken,
-        string $htmlContent,
-        string $pdfFileName,
-        ?string $folderId = null
-    ): array {
-        $docName = pathinfo($pdfFileName, PATHINFO_FILENAME);
-
-        // 1. Upload HTML and ask Google Drive to convert it into a Google Doc
-        $docUpload = $this->uploadContent(
-            $accessToken,
-            $htmlContent,
-            $docName,
-            'text/html',
-            $folderId,
-            'application/vnd.google-apps.document'
-        );
-
-        if (! $docUpload['success'] || empty($docUpload['file_id'])) {
-            return $docUpload;
-        }
-
-        $tempDocId = (string) $docUpload['file_id'];
-
-        try {
-            // 2. Export the converted Google Doc as a real PDF binary
-            $exportResponse = Http::withToken($accessToken)
-                ->timeout(30)
-                ->get(self::DRIVE_FILES_URL . '/' . $tempDocId . '/export', [
-                    'mimeType' => 'application/pdf',
-                ]);
-
-            if ($exportResponse->successful() && $exportResponse->body() !== '') {
-                $pdfUpload = $this->uploadContent(
-                    $accessToken,
-                    $exportResponse->body(),
-                    $pdfFileName,
-                    'application/pdf',
-                    $folderId
-                );
-
-                if ($pdfUpload['success'] && ! empty($pdfUpload['file_id'])) {
-                    // 3. Remove the temporary Google Doc so only the clean PDF remains
-                    Http::withToken($accessToken)->timeout(10)->delete(self::DRIVE_FILES_URL . '/' . $tempDocId);
-
-                    return $pdfUpload;
-                }
-            }
-        } catch (\Throwable $e) {
-            Log::warning('GoogleDriveService PDF export fallback to Google Doc: ' . $e->getMessage());
-        }
-
-        // Fallback: keep the converted Google Doc (still a real document, never raw HTML)
-        return $docUpload;
     }
 
     /**

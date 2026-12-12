@@ -6,6 +6,7 @@ use App\Models\Pengaduan;
 use App\Models\PengajuanSurat;
 use App\Models\User;
 use App\Models\Warga;
+use App\Services\GoogleDriveService;
 use App\Services\JwtService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -455,6 +456,151 @@ class ProfileController extends Controller
         }
 
         abort(404);
+    }
+
+    /**
+     * Redirect the authenticated citizen to Google OAuth consent screen for Google Drive.
+     */
+    public function connectGoogleDrive(Request $request, GoogleDriveService $driveService): RedirectResponse
+    {
+        if (! $driveService->isConfigured()) {
+            return redirect()->to(route('profile') . '#biodata')
+                ->with('error', 'Integrasi Google Drive belum dikonfigurasi oleh pengelola.');
+        }
+
+        $state = Str::random(40);
+        if ($request->hasSession()) {
+            $request->session()->put('google_drive_oauth_state', $state);
+        }
+
+        return redirect()->away($driveService->getAuthUrl($state));
+    }
+
+    /**
+     * Handle Google Drive OAuth2 callback and persist tokens on the user account.
+     */
+    public function callbackGoogleDrive(Request $request, GoogleDriveService $driveService): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        if ($request->filled('error')) {
+            return redirect()->to(route('profile') . '#biodata')
+                ->with('error', 'Koneksi Google Drive dibatalkan atau ditolak oleh pengguna.');
+        }
+
+        $expectedState = $request->hasSession() ? (string) $request->session()->pull('google_drive_oauth_state', '') : '';
+        $receivedState = (string) $request->query('state', '');
+        if ($expectedState === '' || ! hash_equals($expectedState, $receivedState)) {
+            return redirect()->to(route('profile') . '#biodata')
+                ->with('error', 'Permintaan otorisasi Google Drive tidak valid atau kedaluwarsa. Silakan coba lagi.');
+        }
+
+        $code = (string) $request->query('code', '');
+        if ($code === '') {
+            return redirect()->to(route('profile') . '#biodata')
+                ->with('error', 'Kode otorisasi dari Google tidak ditemukan.');
+        }
+
+        $result = $driveService->exchangeCode($code);
+        if (! ($result['success'] ?? false) || empty($result['access_token'])) {
+            return redirect()->to(route('profile') . '#biodata')
+                ->with('error', 'Gagal menghubungkan Google Drive: ' . ($result['error'] ?? 'Terjadi kesalahan.'));
+        }
+
+        $folderId = $driveService->ensureFolder((string) $result['access_token']);
+
+        $user->update([
+            'google_drive_email' => $result['email'] ?? $user->google_drive_email,
+            'google_drive_access_token' => (string) $result['access_token'],
+            'google_drive_refresh_token' => $result['refresh_token'] ?: $user->google_drive_refresh_token,
+            'google_drive_token_expires_at' => now()->addSeconds(max(60, (int) ($result['expires_in'] ?? 3600) - 60)),
+            'google_drive_folder_id' => $folderId ?: $user->google_drive_folder_id,
+        ]);
+
+        $emailLabel = $result['email'] ? " ({$result['email']})" : '';
+
+        return redirect()->to(route('profile') . '#biodata')
+            ->with('success', "Akun Google Drive{$emailLabel} berhasil dihubungkan!");
+    }
+
+    /**
+     * Back up the citizen's uploaded identity documents to their connected Google Drive folder.
+     */
+    public function syncGoogleDrive(GoogleDriveService $driveService): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        $accessToken = $driveService->getValidAccessToken($user);
+        if (! $accessToken) {
+            return redirect()->to(route('profile') . '#biodata')
+                ->with('error', 'Akun Google Drive belum terhubung atau sesi otorisasi telah habis. Silakan hubungkan ulang.');
+        }
+
+        $warga = $user->warga ?? Warga::where('user_id', $user->id_user)->first();
+        if (! $warga) {
+            return redirect()->to(route('profile') . '#biodata')
+                ->with('warning', 'Belum ada berkas kependudukan untuk dicadangkan. Silakan lengkapi biodata terlebih dahulu.');
+        }
+
+        $folderId = $user->google_drive_folder_id ?: $driveService->ensureFolder($accessToken);
+        if ($folderId && $folderId !== $user->google_drive_folder_id) {
+            $user->update(['google_drive_folder_id' => $folderId]);
+        }
+
+        $docs = [
+            'KTP' => $warga->foto_ktp,
+            'Kartu_Keluarga' => $warga->foto_keluarga,
+            'Pas_Foto' => $warga->pas_foto,
+            'Akta_Kelahiran' => $warga->foto_akte_kelahiran,
+        ];
+
+        $uploadedCount = 0;
+        foreach ($docs as $label => $relativePath) {
+            if (empty($relativePath)) {
+                continue;
+            }
+
+            $disk = Storage::disk('local')->exists($relativePath)
+                ? 'local'
+                : (Storage::disk('public')->exists($relativePath) ? 'public' : null);
+
+            if (! $disk) {
+                continue;
+            }
+
+            $fullPath = Storage::disk($disk)->path($relativePath);
+            $ext = pathinfo($fullPath, PATHINFO_EXTENSION) ?: 'dat';
+            $mime = Storage::disk($disk)->mimeType($relativePath) ?: 'application/octet-stream';
+            $fileName = "{$label}_{$warga->nik}.{$ext}";
+
+            $res = $driveService->uploadFile($accessToken, $fullPath, $fileName, $mime, $folderId);
+            if ($res['success']) {
+                $uploadedCount++;
+            }
+        }
+
+        if ($uploadedCount === 0) {
+            return redirect()->to(route('profile') . '#biodata')
+                ->with('warning', 'Belum ada berkas kependudukan yang tersimpan untuk dicadangkan ke Google Drive.');
+        }
+
+        return redirect()->to(route('profile') . '#biodata')
+            ->with('success', "{$uploadedCount} berkas kependudukan berhasil dicadangkan ke Google Drive Anda!");
+    }
+
+    /**
+     * Disconnect and revoke the citizen's Google Drive integration.
+     */
+    public function disconnectGoogleDrive(GoogleDriveService $driveService): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        $driveService->revokeAndDisconnect($user);
+
+        return redirect()->to(route('profile') . '#biodata')
+            ->with('success', 'Koneksi Google Drive berhasil diputuskan.');
     }
 }
 

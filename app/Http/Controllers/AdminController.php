@@ -11,6 +11,7 @@ use App\Models\SiteSetting;
 use App\Models\User;
 use App\Models\Warga;
 use App\Services\FonnteService;
+use App\Services\GoogleDriveService;
 use App\Services\JwtService;
 use App\Support\HtmlSanitizer;
 use Carbon\Carbon;
@@ -20,6 +21,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -225,12 +227,27 @@ class AdminController extends Controller
         // Kirim notifikasi WhatsApp pembaruan status ke pemohon
         $waResult = FonnteService::notifyLetterStatusUpdated($surat);
 
+        $driveNote = '';
+        if ($validated['status'] === 'selesai') {
+            try {
+                $html = app(LayananSuratController::class)->renderApprovedLetterHtml($surat);
+                $driveResult = app(GoogleDriveService::class)->syncApprovedLetter($surat, $html);
+                if ($driveResult['synced']) {
+                    $driveNote = ' Salinan surat otomatis tersimpan ke Google Drive pemohon.';
+                } elseif ($driveResult['connected'] && ! empty($driveResult['error'])) {
+                    $driveNote = ' (Cadangan Google Drive gagal: ' . $driveResult['error'] . ')';
+                }
+            } catch (\Throwable $e) {
+                Log::error('Auto sync surat to Google Drive failed: ' . $e->getMessage());
+            }
+        }
+
         $msgType = $validated['status'] === 'ditolak' ? 'warning' : 'success';
         $waNote = $waResult['success']
             ? ' Notifikasi WhatsApp Fonnte telah dikirim ke pemohon.'
             : ' (WhatsApp tidak terkirim: ' . ($waResult['error'] ?? 'gagal') . ')';
 
-        return redirect()->back()->with($msgType, "Status permohonan surat #{$id} berhasil diperbarui menjadi '{$validated['status']}'.{$waNote}");
+        return redirect()->back()->with($msgType, "Status permohonan surat #{$id} berhasil diperbarui menjadi '{$validated['status']}'.{$waNote}{$driveNote}");
     }
 
     /**

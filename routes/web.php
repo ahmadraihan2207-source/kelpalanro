@@ -66,6 +66,10 @@ Route::middleware('jwt.actor')->group(function () {
     Route::delete('/profil-saya/foto', [ProfileController::class, 'deletePhoto'])->name('profile.photo.delete')->middleware('throttle:15,1');
     Route::put('/profil-saya/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update')->middleware('throttle:5,1');
     Route::post('/profil-saya/logout-semua', [ProfileController::class, 'logoutOtherSessions'])->name('profile.sessions.logout')->middleware('throttle:5,1');
+    Route::get('/profil-saya/google-drive/connect', [ProfileController::class, 'connectGoogleDrive'])->name('profile.google_drive.connect');
+    Route::get('/profil-saya/google-drive/callback', [ProfileController::class, 'callbackGoogleDrive'])->name('profile.google_drive.callback');
+    Route::post('/profil-saya/google-drive/sync', [ProfileController::class, 'syncGoogleDrive'])->name('profile.google_drive.sync')->middleware('throttle:10,1');
+    Route::delete('/profil-saya/google-drive/disconnect', [ProfileController::class, 'disconnectGoogleDrive'])->name('profile.google_drive.disconnect')->middleware('throttle:10,1');
     Route::get('/berkas-privasi/{path}', [ProfileController::class, 'showPrivateFile'])->where('path', '.*')->name('private.file');
 });
 

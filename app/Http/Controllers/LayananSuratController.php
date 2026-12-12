@@ -1373,17 +1373,40 @@ class LayananSuratController extends Controller
                 ->with('error', $reason);
         }
 
+        $letterData = $this->buildLetterViewData(
+            $pengajuan,
+            $authUser->role === 'admin' ? $request->query('format') : null,
+            $request->query('sub')
+        );
+
+        return view('surat.cetak', $letterData);
+    }
+
+    /**
+     * Render the approved official letter view into HTML for automated archiving (e.g. Google Drive).
+     */
+    public function renderApprovedLetterHtml(PengajuanSurat $pengajuan): string
+    {
+        $letterData = $this->buildLetterViewData($pengajuan);
+
+        return view('surat.cetak', $letterData)->render();
+    }
+
+    /**
+     * Build the view payload used for rendering an official letter.
+     *
+     * @return array<string, mixed>
+     */
+    private function buildLetterViewData(PengajuanSurat $pengajuan, ?string $overrideFormat = null, ?string $overrideSub = null): array
+    {
+        $pengajuan->loadMissing('warga');
         $warga = $pengajuan->warga;
 
         // Parse structured form data from getParsedData
         $detail = $pengajuan->getParsedData();
         $pasangan = $detail['pasangan'] ?? $this->parsePartnerFromKeperluan($pengajuan->keperluan);
 
-        // Determine default template based on jenis_surat (only admin may preview alternate format)
-        $template = ($authUser->role === 'admin' ? $request->query('format') : null);
-        if (! $template) {
-            $template = $detail['template_slug'] ?? $this->detectTemplate($pengajuan->jenis_surat);
-        }
+        $template = $overrideFormat ?: ($detail['template_slug'] ?? $this->detectTemplate($pengajuan->jenis_surat));
 
         $pejabatAndSignatures = $this->getSignatureAndPejabatData();
 
@@ -1399,8 +1422,8 @@ class LayananSuratController extends Controller
             default => '472.2.21 /                 / Kel. Palanro',
         };
 
-        $rawSub = $request->query('sub') ?? ($detail['sktm']['subformat'] ?? ($detail['sku']['subformat'] ?? null));
-        $subformat = match($rawSub) {
+        $rawSub = $overrideSub ?? ($detail['sktm']['subformat'] ?? ($detail['sku']['subformat'] ?? null));
+        $subformat = match ($rawSub) {
             'pelajar', 'dengan_ortu' => 'pelajar',
             'umum', 'perorangan' => 'umum',
             'bpjs', 'keluarga' => 'bpjs',
@@ -1409,7 +1432,7 @@ class LayananSuratController extends Controller
             default => null,
         };
 
-        $letterData = array_merge([
+        return array_merge([
             'is_preview' => false,
             'template' => $template,
             'subformat' => $subformat,
@@ -1420,8 +1443,6 @@ class LayananSuratController extends Controller
             'nomor_surat' => $nomorSurat,
             'tanggal_surat' => Carbon::parse($pengajuan->tanggal_pengajuan)->translatedFormat('d F Y'),
         ], $pejabatAndSignatures);
-
-        return view('surat.cetak', $letterData);
     }
 
     /**

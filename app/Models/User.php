@@ -55,6 +55,11 @@ class User extends Authenticatable
         'password',
         'role',
         'foto_profil',
+        'google_drive_email',
+        'google_drive_access_token',
+        'google_drive_refresh_token',
+        'google_drive_token_expires_at',
+        'google_drive_folder_id',
     ];
 
     /**
@@ -65,6 +70,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'google_drive_access_token',
+        'google_drive_refresh_token',
     ];
 
     /**
@@ -77,7 +84,18 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'google_drive_token_expires_at' => 'datetime',
+            'google_drive_access_token' => 'encrypted',
+            'google_drive_refresh_token' => 'encrypted',
         ];
+    }
+
+    /**
+     * Determine whether the user has connected a Google Drive account.
+     */
+    public function isGoogleDriveConnected(): bool
+    {
+        return ! empty($this->google_drive_refresh_token) || ! empty($this->google_drive_access_token);
     }
 
     /**

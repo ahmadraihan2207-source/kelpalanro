@@ -241,6 +241,11 @@
                                                 </a>
                                             @endif
                                             @if($surat->status === 'selesai')
+                                                @if($surat->google_drive_file_id)
+                                                    <a href="https://drive.google.com/file/d/{{ $surat->google_drive_file_id }}/view" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-bold px-3 py-1.5 rounded-lg transition">
+                                                        <i class="fa-brands fa-google-drive"></i> Tersimpan di Drive
+                                                    </a>
+                                                @endif
                                                 <a href="{{ route('layanan.cetak', $surat->id_pengajuan) }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-white bg-sky-600 hover:bg-sky-700 font-bold px-3.5 py-1.5 rounded-lg shadow-xs transition">
                                                     <i class="fa-solid fa-print"></i> Pratinjau /
                                                      Cetak Surat Resmi

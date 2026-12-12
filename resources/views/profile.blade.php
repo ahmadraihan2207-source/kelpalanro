@@ -261,6 +261,12 @@
                                     </a>
                                 @endif
                                 @if($surat->status === 'selesai')
+                                    @if($surat->google_drive_file_id)
+                                        <a href="https://drive.google.com/file/d/{{ $surat->google_drive_file_id }}/view" target="_blank" rel="noopener noreferrer"
+                                           class="inline-flex items-center justify-center gap-1.5 text-xs text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-bold px-3.5 py-2 rounded-xl transition w-full sm:w-auto text-center">
+                                            <i class="fa-brands fa-google-drive"></i> Tersimpan di Drive
+                                        </a>
+                                    @endif
                                     <a href="{{ route('layanan.cetak', $surat->id_pengajuan) }}" target="_blank"
                                        class="inline-flex items-center justify-center gap-1.5 text-xs text-white bg-sky-600 hover:bg-sky-700 font-bold px-4 py-2 rounded-xl shadow-xs transition w-full sm:w-auto text-center">
                                         <i class="fa-solid fa-print"></i> Pratinjau / Cetak Surat Resmi
@@ -773,6 +779,76 @@
                     </button>
                 </div>
             </form>
+
+            <!-- SECTION 5: CADANGAN BERKAS KE GOOGLE DRIVE -->
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-7 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center text-sm font-bold shrink-0">
+                            <i class="fa-brands fa-google-drive"></i>
+                        </span>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900">5. Hubungkan Google Drive</h3>
+                            <p class="text-[11px] text-slate-500">Simpan salinan berkas kependudukan serta surat resmi yang telah disetujui petugas secara otomatis ke Google Drive pribadi Anda.</p>
+                        </div>
+                    </div>
+
+                    @if($user->isGoogleDriveConnected())
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold self-start sm:self-center">
+                            <i class="fa-solid fa-circle-check"></i> Terhubung
+                        </span>
+                    @else
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold self-start sm:self-center">
+                            <i class="fa-regular fa-circle"></i> Belum Terhubung
+                        </span>
+                    @endif
+                </div>
+
+                @if($user->isGoogleDriveConnected())
+                    <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <p class="text-xs font-bold text-slate-800">
+                                Akun Google Drive Terhubung
+                            </p>
+                            <p class="text-xs text-slate-600">
+                                Email Google: <span class="font-bold text-slate-900">{{ $user->google_drive_email ?: 'Terhubung' }}</span>
+                            </p>
+                            <p class="text-[11px] text-slate-500">
+                                Salinan berkas kependudukan dan surat yang telah disetujui akan disimpan di folder <span class="font-semibold text-slate-700">Kelurahan Palanro - Berkas Warga</span> pada Google Drive Anda.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <form action="{{ route('profile.google_drive.sync') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Cadangkan Berkas Sekarang
+                                </button>
+                            </form>
+
+                            <form action="{{ route('profile.google_drive.disconnect') }}" method="POST" data-confirm="Apakah Anda yakin ingin memutuskan hubungan akun Google Drive dari profil ini?">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-link-slash"></i> Putuskan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <p class="text-xs font-bold text-slate-800">Cadangkan Berkas & Surat Resmi Anda</p>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">
+                                Hubungkan akun Google Drive Anda agar berkas kependudukan dan setiap surat yang telah disetujui petugas otomatis tersimpan ke penyimpanan pribadi Anda.
+                            </p>
+                        </div>
+                        <a href="{{ route('profile.google_drive.connect') }}" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs shadow-2xs transition inline-flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-brands fa-google-drive text-blue-600"></i> Hubungkan Google Drive
+                        </a>
+                    </div>
+                @endif
+            </div>
         </div>
 
         <!-- ============================================================== -->

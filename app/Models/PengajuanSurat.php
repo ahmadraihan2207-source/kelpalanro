@@ -53,6 +53,8 @@ class PengajuanSurat extends Model
         'status',
         'catatan',
         'tanggal_pengajuan',
+        'google_drive_file_id',
+        'google_drive_synced_at',
     ];
 
     /**
@@ -64,6 +66,7 @@ class PengajuanSurat extends Model
     {
         return [
             'tanggal_pengajuan' => 'date',
+            'google_drive_synced_at' => 'datetime',
         ];
     }
 
